@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Header from '@/components/Header';
 import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import Toolbar from '@/components/Toolbar';
@@ -59,7 +58,6 @@ export default function Journal() {
 
   return (
     <>
-      <Header />
       <main className={`page ${styles.page}`}>
         <div className={styles.top}>
           <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
@@ -79,15 +77,15 @@ export default function Journal() {
           <aside className={styles.sidebar}>
             <img src={game.cover} alt={game.title} className={styles.cover} />
             <div className={styles.genres}>{game.genres.map((g) => <Icon key={g} name={`genre-${g}`} size={48} label={g} />)}</div>
-            <p className="t-title-semi-bold-36">{game.title} <span className={`t-note-semi-bold-16 ${styles.muted}`}>{game.year ?? ''}</span></p>
+            <p className={styles.gameTitle}><span className="t-title-semi-bold-28">{game.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{game.year ?? ''}</span></p>
             <dl className={styles.summary}>
-              <p className={`t-note-semi-bold-12 ${styles.muted}`}>carried over from quick log</p>
-              <div><dt className="t-title-semi-bold-24">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[draft.status]}`}>{draft.status}</dd></div>
-              <div><dt className="t-title-semi-bold-24">rating:</dt><dd className={styles.stars}>
-                {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={24} />) : <span className="t-note-bold-24">–</span>}
+              <div className={styles.summaryHead}><p className={`t-note-semi-bold-12 ${styles.muted}`}>carried over from quick log</p><button className={styles.editBtn} aria-label="edit in quick log" onClick={backToLog}><Icon name="edit" size={36} /></button></div>
+              <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[draft.status]}`}>{draft.status}</dd></div>
+              <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>
+                {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={22} />) : <span className="t-note-semi-bold-20">–</span>}
               </dd></div>
-              <div><dt className="t-title-semi-bold-24">platform:</dt><dd className="t-note-bold-24">{draft.platform ?? '–'}</dd></div>
-              <div><dt className="t-title-semi-bold-24">duration:</dt><dd className="t-note-bold-24">{draft.hours ? `${draft.hours} hours` : '–'}</dd></div>
+              <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{draft.platform ?? '–'}</dd></div>
+              <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{draft.hours ? `${draft.hours} hours` : '–'}</dd></div>
             </dl>
           </aside>
 

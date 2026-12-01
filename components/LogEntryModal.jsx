@@ -18,7 +18,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const [query, setQuery] = useState('');
   const dialog = useRef(null);
   const router = useRouter();
-  const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: null, quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
+  const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: '1', quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
   const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
   const submit = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
@@ -93,7 +93,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
               <div className={styles.picked}>
                 <img src={game.cover} alt="" />
                 <div>
-                  <p className="t-title-semi-bold-24">{game.title} <span className={`t-note-semi-bold-12 ${styles.muted}`}>{game.year ?? ''}</span></p>
+                  <p className={styles.titleRow}><span className="t-title-semi-bold-24">{game.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{game.year ?? ''}</span></p>
                   <p className="t-note-semi-bold-12">12 hrs logged so far</p>
                 </div>
               </div>

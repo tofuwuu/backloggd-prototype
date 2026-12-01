@@ -1,4 +1,4 @@
-.page { display: flex; flex-direction: column; gap: var(--space-48); padding-top: var(--space-48); padding-bottom: var(--space-48); }
+.page { display: flex; flex-direction: column; gap: var(--space-48); padding-top: 49px; padding-bottom: var(--space-48); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); }
 .meta { display: flex; gap: var(--space-48); margin: 0; }
 .muted { color: var(--text-light-tertiary); }
@@ -9,8 +9,13 @@
 .sidebar p { margin: 0; }
 .cover { width: 398px; height: 398px; object-fit: cover; object-position: top; }
 .genres { display: flex; }
-.summary { margin: 0; padding: var(--space-24); background: var(--background-surface); display: flex; flex-direction: column; gap: var(--space-12); }
-.summary div { display: flex; align-items: center; gap: var(--space-12); }
+.summary { position: relative; margin: 0; padding: 20px 24px 24px; background: var(--background-surface); display: flex; flex-direction: column; gap: 10px; }
+.summary div { display: flex; align-items: center; gap: 9px; min-height: 27px; }
+.summary dt, .summary dd { white-space: nowrap; }
+.summary .summaryHead { min-height: 0; }
+.editBtn { position: absolute; top: 24px; right: 24px; display: grid; color: var(--icon-light); transition: color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease); }
+.editBtn:hover { color: var(--brand-lavender); filter: drop-shadow(0 0 6px var(--brand-lavender)); }
+.gameTitle { display: flex; align-items: flex-end; gap: 6px; }
 .summary dt, .summary dd { margin: 0; }
 .stars { display: flex; }
 .status { padding: 4px 6px; background: var(--c); }

@@ -1,6 +1,6 @@
 .group { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 .chip {
-  padding: 4px 6px; background: var(--dim); color: var(--dim-text);
+  padding: 8px 6px; background: var(--dim); color: var(--dim-text);
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .chip:hover { background: var(--c); color: var(--text-light); box-shadow: 0 0 8px var(--c); }
