@@ -16,10 +16,13 @@ export default function AiPanel() {
   const [busy, setBusy] = useState(false);
   const [next, setNext] = useState([]);
   const [draft, setDraft] = useState('');
+  const [wide, setWide] = useState(false);
+  const [file, setFile] = useState(null);
+  const fileInput = useRef(null);
   const scroller = useRef(null);
   const laterTimer = useRef(null);
 
-  useEffect(() => { document.body.classList.toggle('ai-open', aiOpen); }, [aiOpen]);
+  useEffect(() => { document.body.classList.toggle('ai-open', aiOpen); document.body.classList.toggle('ai-wide', aiOpen && wide); }, [aiOpen, wide]);
   useEffect(() => { scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' }); }, [chat, busy, next]);
 
   const context = path.startsWith('/u/') ? "juno's journal" : (getGame(path.split('/').pop())?.title || 'home');
@@ -46,35 +49,40 @@ export default function AiPanel() {
   const send = (e) => {
     e.preventDefault(); if (!draft.trim()) return;
     const go = next[0]?.go || (chat.length ? null : 'start');
-    const text = draft; setDraft('');
+    const text = draft; setDraft(''); setFile(null);
     if (go) run(go, text); else setChat((c) => [...c, { from: 'user', v: text }, { from: 'ai', t: 'text', v: "in this prototype i can only follow the demo script. try one of the suggestions." }]);
   };
 
   return (
-    <aside className={`${styles.panel} ${aiOpen ? styles.open : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
+    <aside className={`${styles.panel} ${aiOpen ? styles.open : ''} ${wide ? styles.wide : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
       <header className={styles.head}>
-        <span className={styles.brand}><Spark /><span className="t-title-semi-bold-36">loggd ai</span></span>
+        <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={61} height={57} /><span className="t-title-semi-bold-36">loggd ai</span></span>
         <div className={styles.headBtns}>
           {chat.length > 0 && <button className={`t-note-semi-bold-12 ${styles.newChat}`} onClick={() => { resetAi(); setNext([]); }}>new chat</button>}
-          <button aria-label="close loggd ai" onClick={() => setAiOpen(false)}><Icon name="close" size={28} /></button>
+          <button aria-label={wide ? 'shrink loggd ai' : 'expand loggd ai'} aria-pressed={wide} onClick={() => setWide((w) => !w)}><Icon name={wide ? 'collapse' : 'expand'} size={36} /></button>
+          <button aria-label="close loggd ai" onClick={() => setAiOpen(false)}><Icon name="close" size={36} /></button>
         </div>
       </header>
 
       <div className={styles.scroll} ref={scroller}>
         {chat.length === 0 ? (
           <div className={styles.empty}>
+            <section className={styles.block}>
             <h2 className="t-title-semi-bold-24">how can i help?</h2>
             <div className={styles.cards}>
               {STARTERS.map((s) => (
                 <button key={s.title} className={styles.card} onClick={() => s.go && run(s.go)} disabled={!s.go}>
-                  <span className={styles.cardIcon}><Icon name={s.icon} size={24} /></span>
+                  <span className={styles.cardIcon}><Icon name={s.icon} size={32} /></span>
                   <span><span className="t-title-semi-bold-16">{s.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{s.sub}</span></span>
-                  <Icon name="arrow-right" size={24} />
+                  <Icon name="arrow-right" size={20} />
                 </button>
               ))}
             </div>
-            <h2 className="t-title-semi-bold-24">questions while you play? ask away!</h2>
-            <div className={styles.chips}>{CHIPS.map((c) => <span key={c} className={`t-title-semi-bold-16 ${styles.chip} ${styles.chipStatic}`}>{c}</span>)}</div>
+            </section>
+            <section className={styles.block}>
+              <h2 className="t-title-semi-bold-24">questions while you play? ask away!</h2>
+              <div className={styles.chips}>{CHIPS.map((c) => <button key={c.label} className={`t-title-semi-bold-24 ${styles.chip}`} onClick={() => run(c.go)}>{c.label}</button>)}</div>
+            </section>
           </div>
         ) : (
           <div className={styles.chat}>
@@ -87,7 +95,11 @@ export default function AiPanel() {
             {next.length > 0 && (
               <div className={styles.next}>
                 {next.map((n) => (
-                  <button key={n.label} className={`t-title-semi-bold-16 ${n.primary ? styles.primary : styles.chip}`} onClick={() => run(n.go)}>{n.label}</button>
+                  <button key={n.label} className={`t-title-semi-bold-16 ${n.primary ? styles.primary : styles.outline}`} onClick={() => run(n.go)}>
+                    {!n.primary && n.label === 'quick summary' && <Icon name="expand" size={24} />}
+                    <span>{n.label}</span>
+                    {n.primary && <Icon name="arrow-right" size={24} />}
+                  </button>
                 ))}
               </div>
             )}
@@ -99,7 +111,12 @@ export default function AiPanel() {
         <span className={`t-note-semi-bold-12 ${styles.context}`}>looking at: {context}</span>
         <div className={styles.inputRow}>
           <input className="t-body-regular-18" placeholder="ask loggd ai…" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="ask loggd ai" />
-          <button type="submit" className={styles.send} aria-label="send"><Icon name="arrow-right" size={24} /></button>
+          <button type="submit" className={styles.send} aria-label="send"><Icon name="arrow-up" size={28} /></button>
+        </div>
+        <div className={styles.attachRow}>
+          <button type="button" className={styles.attach} aria-label="attach a screenshot" onClick={() => fileInput.current?.click()}><Icon name="add" size={36} /></button>
+          {file && <span className={`t-note-semi-bold-12 ${styles.file}`}>{file}<button type="button" aria-label="remove attachment" onClick={() => setFile(null)}><Icon name="close" size={16} /></button></span>}
+          <input ref={fileInput} type="file" accept="image/*,video/*" hidden onChange={(e) => setFile(e.target.files?.[0]?.name || null)} />
         </div>
       </form>
     </aside>
@@ -134,7 +151,7 @@ function Message({ m, router }) {
       <img src={g.cover} alt="" />
       <div>
         <p className="t-title-semi-bold-24">{g.title}</p>
-        <p className={`t-note-semi-bold-16 ${styles.lav}`}>★ {g.rating} ({g.ratings})</p>
+        <p className={`t-note-semi-bold-16 ${styles.lav}`}>{'★'.repeat(Math.floor(Math.round(g.rating * 2) / 2))}{Math.round(g.rating * 2) % 2 ? '½' : ''}&nbsp; {g.rating} ({g.ratings})</p>
         <p className={`t-note-semi-bold-12 ${styles.sub}`}>{g.genres.join(' · ')} · ~{g.hours} hrs to beat</p>
       </div>
     </div>

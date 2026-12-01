@@ -11,6 +11,21 @@ export const TOP5 = [
 ];
 
 export const STEPS = {
+  rating: {
+    user: 'why is this rated a 4.2?',
+    thinking: 'reading 2.8k ratings and 1.1k reviews of control resonant…',
+    ai: [
+      { t: 'text', v: 'most players rate it 4 or 5 stars. they love the switch to fast melee combat and how manhattan folds and rearranges itself between fights.' },
+      { t: 'text', v: "the lower scores mostly say the same two things: they miss the service weapon from control, and the last few bosses spike in difficulty." },
+      { t: 'source', v: 'from 2.8k ratings · 1.1k written reviews · spoilers hidden' },
+    ],
+    next: [{ label: 'similar games?', go: 'similar' }, { label: 'would i like this game?', go: 'likeit' }],
+  },
+  likeit: {
+    user: 'would i like this game?',
+    ai: [{ t: 'text', v: "probably. you rated elden ring and hollow knight 5 stars, and players who loved those rate resonant 4.4 on average. the late difficulty spikes are the part you'd most likely notice." }],
+    next: [{ label: 'similar games?', go: 'similar' }],
+  },
   start: {
     user: 'find games like control resonant',
     thinking: 'matching control resonant against your top rated and 2.8k player logs…',
@@ -21,6 +36,7 @@ export const STEPS = {
     ],
     next: [{ label: 'what are these about?', go: 'about' }, { label: 'which is shortest?', go: 'shortest' }],
   },
+  get similar() { return { ...STEPS.start, user: 'similar games?' }; },
   shortest: {
     user: 'which is shortest?',
     ai: [{ t: 'text', v: 'hi-fi rush, at about 10 hours. devil may cry 5 is close behind at about 15 and has the combat closest to resonant.' }, { t: 'source', v: 'hours from player logs' }],
@@ -133,4 +149,4 @@ export const STARTERS = [
   { title: 'find games like control resonant', sub: 'based on your top rated', icon: 'game', go: 'start' },
   { title: "log today's session", sub: 'silksong · 2 days ago', icon: 'add', go: null },
 ];
-export const CHIPS = ['why is this rated a 4.2?', 'similar games?', 'would i like this game?'];
+export const CHIPS = [{ label: 'why is this rated a 4.2?', go: 'rating' }, { label: 'similar games?', go: 'similar' }, { label: 'would i like this game?', go: 'likeit' }];
