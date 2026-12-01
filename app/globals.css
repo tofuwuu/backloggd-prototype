@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--background-dark);
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+
+/* Focus ring: one rule for every interactive element (keyboard users) */
+:focus-visible { outline: 2px solid var(--brand-lavender); outline-offset: 2px; }
+
+/* Content column: 1664 wide at 1920, centred; tighter margins at the breakpoints */
+.page { width: 100%; max-width: 1664px; margin: 0 auto; padding: 0 var(--space-48); }
+@media (max-width: 1440px) { .page { padding: 0 64px; } }
+@media (max-width: 1024px) { .page { padding: 0 var(--space-32); } }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

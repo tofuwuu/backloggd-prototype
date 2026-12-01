@@ -1,0 +1,51 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 30;
+  display: grid; place-items: center;
+  background: rgb(0 0 0 / 0.45);
+  animation: fade var(--dur) var(--ease);
+}
+.modal {
+  width: 514px; height: 664px; max-height: calc(100vh - 32px);
+  display: flex; flex-direction: column; gap: var(--space-24);
+  padding: var(--space-32); overflow: auto;
+  background: var(--background-surface);
+  animation: rise var(--dur) var(--ease);
+}
+.header { display: flex; align-items: center; gap: var(--space-16); }
+.titles { display: flex; flex-direction: column; gap: var(--space-4); margin-right: auto; }
+.titles h2 { margin: 0; }
+.iconBtn { display: grid; place-items: center; color: var(--icon-light); transition: color var(--dur-fast) var(--ease); }
+.iconBtn:hover { color: var(--brand-lavender); }
+.body { display: flex; flex-direction: column; gap: var(--space-24); }
+
+/* input/search · md — no hover; lavender ring on focus */
+.search {
+  display: flex; align-items: center; gap: var(--space-12);
+  padding: 10px var(--space-16); background: var(--background-dark-30);
+}
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; }
+.search input::placeholder { color: var(--text-light-tertiary); }
+.search:focus-within { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
+
+.section { display: flex; flex-direction: column; gap: var(--space-12); }
+.section h3 { margin: 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-12); }
+
+/* card/sm-game — hover: 75% lavender wash + "+" */
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tileHover {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: var(--translucent-lavender); color: var(--brand-green);
+  opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.tile:hover .tileHover, .tile:focus-visible .tileHover { opacity: 1; }
+.empty, .muted { color: var(--text-light-tertiary); margin: 0; }
+
+.picked { display: flex; gap: var(--space-16); align-items: center; }
+.picked img { width: 64px; height: 64px; object-fit: cover; }
+.picked p { margin: 0 0 var(--space-8); }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .modal { animation: none; } }

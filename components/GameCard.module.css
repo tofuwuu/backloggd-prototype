@@ -1,0 +1,8 @@
+.card { position: relative; display: block; flex: none; overflow: hidden; background: var(--background-surface); }
+.cover { width: 100%; height: 100%; object-fit: cover; }
+.genres { position: absolute; top: 0; left: 0; display: flex; }
+.card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.card:hover::after, .card:focus-visible::after { opacity: 1; }

@@ -1,0 +1,8 @@
+.button {
+  position: fixed; right: 51px; bottom: 51px; z-index: 20;
+  width: 88px; height: 88px; border-radius: var(--radius-full);
+  display: grid; place-items: center;
+  background: var(--brand-lavender); color: var(--icon-dark);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.button:hover { box-shadow: 0 0 24px 4px var(--brand-lavender); transform: scale(1.04); }

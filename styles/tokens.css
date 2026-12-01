@@ -1,0 +1,202 @@
+/* Generated from the Figma file (backloggd design system). Do not edit by hand: re-export instead.
+   Naming: Figma "brand/lavender" → --brand-lavender, "space/24" → --space-24, text style "title/semi-bold-24" → .t-title-semi-bold-24 */
+:root {
+
+  /* palette */
+  --blue-50: #dcf4ff;
+  --blue-100: #cbeeff;
+  --blue-200: #a6e3ff;
+  --blue-300: #7cd8ff;
+  --blue-400: #4ecbfc;
+  --blue-500: #33bdef;
+  --blue-600: #009ac7;
+  --blue-700: #00779c;
+  --blue-800: #005772;
+  --blue-900: #00384b;
+  --blue-950: #00222f;
+  --green-50: #dbe5e2;
+  --green-100: #c3d1ce;
+  --green-200: #96aca6;
+  --green-300: #6d8781;
+  --green-400: #47635d;
+  --green-500: #25413b;
+  --green-600: #1c3732;
+  --green-700: #142e29;
+  --green-800: #0e2520;
+  --green-900: #091b18;
+  --green-950: #061411;
+  --lavender-50: #f5edff;
+  --lavender-100: #f1e6ff;
+  --lavender-200: #e9d8ff;
+  --lavender-300: #e1c9ff;
+  --lavender-400: #d9baff;
+  --lavender-500: #d0adf9;
+  --lavender-600: #aa89d1;
+  --lavender-700: #8567a8;
+  --lavender-800: #62477f;
+  --lavender-900: #402a57;
+  --lavender-950: #271638;
+  --mint-50: #d1fedf;
+  --mint-100: #bbfed0;
+  --mint-200: #8ffbb6;
+  --mint-300: #65f49f;
+  --mint-400: #39ec8d;
+  --mint-500: #00e180;
+  --mint-600: #00b666;
+  --mint-700: #008d4e;
+  --mint-800: #006637;
+  --mint-900: #004221;
+  --mint-950: #002811;
+  --neutral-dark-50: #5f5f63;
+  --neutral-dark-100: #555559;
+  --neutral-dark-200: #4b4b4f;
+  --neutral-dark-300: #414145;
+  --neutral-dark-400: #38383b;
+  --neutral-dark-500: #2f2f32;
+  --neutral-dark-600: #262629;
+  --neutral-dark-700: #1d1d20;
+  --neutral-dark-800: #151517;
+  --neutral-dark-900: #0f0f10;
+  --neutral-dark-950: #08080a;
+  --neutral-light-50: #f6f6fb;
+  --neutral-light-100: #e5e5e5;
+  --neutral-light-200: #d6d6da;
+  --neutral-light-300: #c7c7cb;
+  --neutral-light-400: #b8b8bd;
+  --neutral-light-500: #aaaaaf;
+  --neutral-light-600: #9c9ca1;
+  --neutral-light-700: #8f8f93;
+  --neutral-light-800: #818185;
+  --neutral-light-900: #747478;
+  --neutral-light-950: #69696d;
+  --orange-50: #ffe9e0;
+  --orange-100: #ffded0;
+  --orange-200: #ffc7b0;
+  --orange-300: #ffb08d;
+  --orange-400: #ff9667;
+  --orange-500: #ff7936;
+  --orange-600: #d95905;
+  --orange-700: #ab4300;
+  --orange-800: #7e2f00;
+  --orange-900: #541c00;
+  --orange-950: #360e00;
+  --red-50: #ffe5e2;
+  --red-100: #ffd7d2;
+  --red-200: #ffb8b1;
+  --red-300: #ff988e;
+  --red-400: #ff7268;
+  --red-500: #fe3e3e;
+  --red-600: #db1222;
+  --red-700: #af0014;
+  --red-800: #83000c;
+  --red-900: #590005;
+  --red-950: #3c0002;
+  --translucent-lavender: rgb(208 173 249 / 0.75);
+  --violet-50: #e9e6ff;
+  --violet-100: #dcd7ff;
+  --violet-200: #c3b7ff;
+  --violet-300: #ab97ff;
+  --violet-400: #9673ff;
+  --violet-500: #8346ff;
+  --violet-600: #6e28e1;
+  --violet-700: #5903c0;
+  --violet-800: #420094;
+  --violet-900: #2d0069;
+  --violet-950: #1d004a;
+  --yellow-50: #fff1d7;
+  --yellow-100: #ffecc9;
+  --yellow-200: #ffe2ac;
+  --yellow-300: #ffd88d;
+  --yellow-400: #ffce6a;
+  --yellow-500: #ffc33a;
+  --yellow-600: #d29c00;
+  --yellow-700: #a37700;
+  --yellow-800: #755500;
+  --yellow-900: #4b3500;
+  --yellow-950: #2d1e00;
+
+  /* semantic */
+  --background-dark: var(--neutral-dark-800);
+  --background-dark-30: rgb(0 0 0 / 0.3);
+  --background-deep: var(--neutral-dark-950);
+  --background-hover: var(--neutral-dark-400);
+  --background-raised: var(--neutral-dark-700);
+  --background-sunken: var(--neutral-dark-900);
+  --background-surface: var(--neutral-dark-600);
+  --border-default: var(--neutral-dark-200);
+  --border-divider: var(--neutral-light-950);
+  --border-subtle: var(--neutral-dark-300);
+  --brand-green: var(--green-500);
+  --brand-lavender: var(--lavender-500);
+  --effect-shadow: rgb(0 0 0 / 0.65);
+  --genre-adventure: var(--mint-500);
+  --genre-arcade: var(--yellow-500);
+  --genre-combat: var(--red-500);
+  --genre-simulation: var(--blue-500);
+  --genre-tabletop: var(--violet-500);
+  --genre-tactical: var(--orange-500);
+  --icon-dark: var(--background-dark);
+  --icon-light: var(--text-light);
+  --status-abandoned: var(--red-700);
+  --status-backlog: var(--yellow-600);
+  --status-completed: var(--mint-600);
+  --status-playing: var(--violet-700);
+  --status-shelved: var(--orange-600);
+  --status-wishlist: var(--blue-700);
+  --text-dark: var(--background-dark);
+  --text-light: var(--neutral-light-100);
+  --text-light-disabled: var(--neutral-dark-200);
+  --text-light-secondary: var(--neutral-light-500);
+  --text-light-tertiary: var(--neutral-light-800);
+
+  /* spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
+  /* dimension */
+  --radius-none: 0px;
+  --radius-full: 999px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 24px;
+  --size-icon-lg: 36px;
+  --size-button-sm: 32px;
+  --size-button-lg: 48px;
+
+  /* fonts */
+  --font-display: 'Funnel Display', sans-serif;
+  --font-sans: 'Funnel Sans', sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  /* interaction rules (from the Figma hover states) */
+  --glow-lavender: 0 0 16px var(--brand-lavender), inset 0 0 12px var(--brand-lavender);
+  --glow-card: inset 0 0 16px 2px var(--brand-lavender);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 300ms;
+}
+
+/* text styles */
+.t-title-semi-bold-36 { font-family: var(--font-display); font-weight: 600; font-size: 36px; line-height: 38px; text-transform: lowercase; }
+.t-title-semi-bold-24 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 26px; text-transform: lowercase; }
+.t-note-semi-bold-12 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; line-height: 14px; }
+.t-body-regular-18 { font-family: var(--font-sans); font-weight: 400; font-size: 18px; line-height: 20px; }
+.t-note-underline-12 { font-family: var(--font-mono); font-weight: 600; font-size: 12px; line-height: 14px; text-decoration: underline; }
+.t-title-semi-bold-underline-24 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 26px; text-decoration: underline; }
+.t-note-bold-24 { font-family: var(--font-mono); font-weight: 600; font-size: 24px; line-height: 26px; }
+.t-body-regular-24 { font-family: var(--font-sans); font-weight: 400; font-size: 24px; line-height: 26px; }
+.t-title-semi-bold-16 { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 18px; }
+.t-note-semi-bold-16 { font-family: var(--font-mono); font-weight: 600; font-size: 16px; line-height: 18px; }
+.t-body-regular-14 { font-family: var(--font-sans); font-weight: 400; font-size: 14px; line-height: 16px; }
+.t-hero-semi-bold-64 { font-family: var(--font-display); font-weight: 600; font-size: 64px; line-height: 64px; }
+.t-title-semi-bold-32 { font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 26px; }
+.t-title-semi-bold-48 { font-family: var(--font-display); font-weight: 600; font-size: 48px; line-height: 50px; text-transform: lowercase; }
+.t-toolbar-bold-24 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: normal; }
+.t-toolbar-italic-24 { font-family: var(--font-sans); font-weight: 600; font-size: 24px; line-height: normal; font-style: italic; }
+.t-toolbar-strikethrough-24 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: normal; text-decoration: line-through; }
