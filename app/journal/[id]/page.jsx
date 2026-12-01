@@ -77,7 +77,7 @@ export default function EntryDetail({ params }) {
               <div className={styles.game}>
                 <Link href={`/game/${g.id}`}><img src={g.cover} alt={g.title} /></Link>
                 <div className={styles.genres}>{g.genres.map((x) => <Icon key={x} name={`genre-${x}`} size={48} label={x} />)}</div>
-                <p className={styles.gameTitle}><span className="t-title-semi-bold-20">{g.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{g.year ?? ''}</span></p>
+                <p className={styles.gameTitle}><span className="t-title-semi-bold-28">{g.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{g.year ?? ''}</span></p>
                 <dl className={styles.card}>
                   <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
                   <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={22} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
