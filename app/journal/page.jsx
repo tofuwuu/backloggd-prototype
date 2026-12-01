@@ -1,25 +1,102 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
+import Icon from '@/components/Icon';
+import Button from '@/components/Button';
+import Toolbar from '@/components/Toolbar';
+import Dropdown from '@/components/inputs/Dropdown';
+import Dropzone from '@/components/inputs/Dropzone';
 import { getGame } from '@/lib/data';
+import styles from './journal.module.css';
 
-// 2.1.0 Journal — full editor comes in the next push; this shows what carried over from the quick log.
+const FALLBACK = { gameId: 'resident-evil-2', status: 'playing', rating: 5, platform: 'windows pc', hours: '2', playedOn: 'today', privacy: 'public' };
+
+// 2.1.0 Journal: everything from the quick log carries over; title + body + media are new
 export default function Journal() {
+  const router = useRouter();
   const [draft, setDraft] = useState(null);
+  const [title, setTitle] = useState('');
+  const [hasBody, setHasBody] = useState(false);
+  const [media, setMedia] = useState([]);
+  const [saved, setSaved] = useState('draft saved');
+  const body = useRef(null);
+
   useEffect(() => {
-    try { setDraft(JSON.parse(sessionStorage.getItem('backloggd:draft'))); } catch {}
+    let d = null;
+    try { d = JSON.parse(sessionStorage.getItem('backloggd:draft')); } catch {}
+    setDraft(d || FALLBACK);
   }, []);
-  const game = draft && getGame(draft.gameId);
+
+  // "draft saved" feedback while typing
+  useEffect(() => {
+    if (!draft) return;
+    setSaved('saving…');
+    const t = setTimeout(() => setSaved('draft saved'), 700);
+    return () => clearTimeout(t);
+  }, [title, hasBody, media.length]);
+
+  if (!draft) return null;
+  const game = getGame(draft.gameId);
+  const setPrivacy = (privacy) => setDraft((d) => ({ ...d, privacy }));
+
+  const backToLog = () => {
+    sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
+    router.push('/?log=2');
+  };
+  const save = () => {
+    sessionStorage.removeItem('backloggd:draft');
+    router.push(`/?saved=${draft.gameId}&status=${draft.status}`);
+  };
+  const stars = Math.floor(draft.rating ?? 0), half = (draft.rating ?? 0) % 1 !== 0;
+
   return (
     <>
       <Header />
-      <main className="page" style={{ paddingTop: 48 }}>
-        <a href="/" className="t-title-semi-bold-16" style={{ color: 'var(--brand-lavender)' }}>← back to quick log</a>
-        <h1 className="t-title-semi-bold-36">journal</h1>
-        {game ? (
-          <p className="t-note-semi-bold-16">carried over: {game.title} · {draft.status} · {draft.rating ?? '–'} stars · {draft.platform ?? 'no platform'} · {draft.hours ?? '–'} hrs</p>
-        ) : <p className="t-body-regular-18">No draft yet. Start from the log button on home.</p>}
-        <p className="t-body-regular-14" style={{ color: 'var(--text-light-tertiary)' }}>The journal editor is the next push.</p>
+      <main className={`page ${styles.page}`}>
+        <div className={styles.top}>
+          <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
+          <p className={`t-note-semi-bold-16 ${styles.meta}`}>
+            <span>log #03</span><span>11/30/2026</span><span className={styles.muted}>{saved}</span>
+          </p>
+          <div className={styles.actions}>
+            <Dropdown label="privacy" size="sm" align="right" value={draft.privacy}
+              icon={{ public: 'globe', friends: 'friends', private: 'lock' }[draft.privacy]}
+              options={[{ value: 'public', icon: 'globe' }, { value: 'friends', icon: 'friends' }, { value: 'private', icon: 'lock' }]}
+              onChange={setPrivacy} />
+            <Button size="lg" iconRight="arrow-right" onClick={save}>save entry</Button>
+          </div>
+        </div>
+
+        <div className={styles.body}>
+          <aside className={styles.sidebar}>
+            <img src={game.cover} alt={game.title} className={styles.cover} />
+            <div className={styles.genres}>{game.genres.map((g) => <Icon key={g} name={`genre-${g}`} size={48} label={g} />)}</div>
+            <p className="t-title-semi-bold-36">{game.title} <span className={`t-note-semi-bold-16 ${styles.muted}`}>{game.year ?? ''}</span></p>
+            <dl className={styles.summary}>
+              <p className={`t-note-semi-bold-12 ${styles.muted}`}>carried over from quick log</p>
+              <div><dt className="t-title-semi-bold-24">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[draft.status]}`}>{draft.status}</dd></div>
+              <div><dt className="t-title-semi-bold-24">rating:</dt><dd className={styles.stars}>
+                {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={24} />) : <span className="t-note-bold-24">–</span>}
+              </dd></div>
+              <div><dt className="t-title-semi-bold-24">platform:</dt><dd className="t-note-bold-24">{draft.platform ?? '–'}</dd></div>
+              <div><dt className="t-title-semi-bold-24">duration:</dt><dd className="t-note-bold-24">{draft.hours ? `${draft.hours} hours` : '–'}</dd></div>
+            </dl>
+          </aside>
+
+          <section className={styles.editor}>
+            <div className={styles.writing}>
+              <input className={`t-title-semi-bold-36 ${styles.title}`} placeholder="give this entry a title (optional)"
+                value={title} onChange={(e) => setTitle(e.target.value)} aria-label="entry title" />
+              <Toolbar editor={body} />
+              <hr className={styles.divider} />
+              <div ref={body} className={`t-body-regular-24 ${styles.text}`} contentEditable suppressContentEditableWarning
+                role="textbox" aria-multiline="true" aria-label="entry"
+                data-empty={!hasBody} onInput={(e) => setHasBody(e.currentTarget.textContent.trim().length > 0)} />
+            </div>
+            <Dropzone files={media} onChange={setMedia} />
+          </section>
+        </div>
       </main>
     </>
   );

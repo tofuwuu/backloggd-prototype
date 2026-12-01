@@ -1,0 +1,12 @@
+.row { display: flex; gap: var(--space-12); flex-wrap: wrap; }
+.zone, .filled { width: 313px; height: 176px; position: relative; }
+.zone {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-12);
+  background: var(--background-hover); color: var(--text-light);
+  border: 1px dashed var(--brand-lavender);
+  transition: background var(--dur) var(--ease);
+}
+.zone:hover, .over { border-style: solid; background: linear-gradient(rgb(208 173 249 / 0.12), rgb(208 173 249 / 0.12)), var(--background-hover); }
+.filled img { width: 100%; height: 100%; object-fit: cover; }
+.remove { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: var(--radius-full); display: grid; place-items: center; background: rgb(0 0 0 / 0.9); color: var(--icon-light); }
+.remove:hover { color: var(--brand-lavender); }

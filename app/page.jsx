@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import GameCard from '@/components/GameCard';
 import LogButton from '@/components/LogButton';
@@ -12,13 +12,21 @@ export default function Home() {
   const [shelfGames, setShelfGames] = useState(shelf);
   const [justAdded, setJustAdded] = useState(null);
   const [toast, setToast] = useState(null);
+  const [reopen, setReopen] = useState(null);
   const hero = getGame('hollow-knight-silksong');
 
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('saved')) { const g = getGame(q.get('saved')); if (g) setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 250); }
+    if (q.get('log') === '2') { try { setReopen(JSON.parse(sessionStorage.getItem('backloggd:draft'))); setLogging(true); } catch {} }
+    if (q.toString()) window.history.replaceState(null, '', '/');
+  }, []);
+
   // "log game": the game slots into the front of your shelf (neighbours shift over)
-  const onLogged = (game, log) => {
+  const onLogged = (game, log, verb = 'logged') => {
     setShelfGames((s) => [game, ...s.filter((g) => g.id !== game.id)]);
     setJustAdded(game.id);
-    setToast(`logged ${game.title} · ${log.status}`);
+    setToast(`${verb} · ${game.title} · ${log.status}`);
     setTimeout(() => setToast(null), 2600);
   };
 
@@ -59,7 +67,7 @@ export default function Home() {
       </main>
 
       <LogButton onClick={() => setLogging(true)} />
-      {logging && <LogEntryModal onClose={() => setLogging(false)} onLogged={onLogged} />}
+      {logging && <LogEntryModal draft={reopen} onClose={() => { setLogging(false); setReopen(null); }} onLogged={onLogged} />}
       {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
   );

@@ -12,13 +12,13 @@ import Upload from './inputs/Upload';
 import Button from './Button';
 import styles from './LogEntryModal.module.css';
 
-export default function LogEntryModal({ onClose, onLogged }) {
-  const [step, setStep] = useState(1);
-  const [game, setGame] = useState(null);
+export default function LogEntryModal({ onClose, onLogged, draft }) {
+  const [step, setStep] = useState(draft ? 2 : 1);
+  const [game, setGame] = useState(draft ? games.find((g) => g.id === draft.gameId) : null);
   const [query, setQuery] = useState('');
   const dialog = useRef(null);
   const router = useRouter();
-  const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: null, quickNote: '', media: [], privacy: 'public' });
+  const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: null, quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
   const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
   const submit = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
