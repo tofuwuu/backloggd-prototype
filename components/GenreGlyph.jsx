@@ -1,6 +1,6 @@
 import styles from './GenreGlyph.module.css';
 
-// The 64px genre icons inside button/genre, with the hover/press micro-animations from the Figma component
+// The 64px genre icons inside button/genre, with the hover micro-animations from the Figma component
 // (button/genre: hover, hover-2…hover-5 and pressed variants). The parent button sets :hover / :active.
 const ARCADE = [
   'M38.8804 52.2134L30.8804 57.5464L22.8804 52.2134V41.5464L38.8804 41.5464V52.2134ZM20.2134 38.8804H9.54639L4.21338 30.8804L9.54639 22.8804L20.2134 22.8804L20.2134 38.8804ZM57.5464 30.8804L52.2134 38.8804H41.5464L41.5464 22.8804L52.2134 22.8804L57.5464 30.8804ZM36.6401 10.2935V17.9731L25.1196 17.9731L25.1196 10.2935L30.8804 6.45361L36.6401 10.2935Z',
@@ -29,9 +29,9 @@ export default function GenreGlyph({ genre, size = 64 }) {
       return svg(<><path className={styles.a1} d={CHEVRON(9.72)} /><path className={styles.a2} d={CHEVRON(31)} /><path className={styles.a3} d={CHEVRON(64)} /></>);
     case 'tactical': // the mark zooms through and comes back inverted
       return svg(<><path className={styles.t1} d={TACTICAL} /><path className={styles.t2} d={TACTICAL_IN} /></>);
-    case 'simulation': // the blades burst outward from the centre
-      return svg(<path className={styles.s1} d={SIM} />, styles.inset);
-    case 'combat': // the two halves trade places when pressed
+    case 'simulation': // the blades spin a quarter turn
+      return svg(<path className={styles.s1} d={SIM} />);
+    case 'combat': // the two halves flip: >< becomes <>
       return svg(<><path className={styles.cl} d={COMBAT_L} /><path className={styles.cr} d={COMBAT_R} /></>);
     case 'arcade': // the d-pad gets pressed in a loop
       return svg(<><path className={styles.rest} d={ARCADE_REST} />{ARCADE.map((d, i) => <path key={i} className={`${styles.frame} ${styles['f' + i]}`} d={d} />)}</>, styles.loop4);
