@@ -93,8 +93,11 @@ export default function AiPanel() {
               </div>
             )}
             {next.length > 0 && (
-              <div className={styles.next}>
-                {next.map((n) => (
+              <div className={next.some((n) => n.primary) ? styles.next : styles.chips}>
+                {/* follow-up questions are chip/ai-prompt; actions are green + outline buttons */}
+                {!next.some((n) => n.primary) ? next.map((n) => (
+                  <button key={n.label} className={`t-title-semi-bold-24 ${styles.chip}`} onClick={() => run(n.go)}>{n.label}</button>
+                )) : next.map((n) => (
                   <button key={n.label} className={`t-title-semi-bold-16 ${n.primary ? styles.primary : styles.outline}`} onClick={() => run(n.go)}>
                     {!n.primary && n.label === 'quick summary' && <Icon name="expand" size={24} />}
                     <span>{n.label}</span>
