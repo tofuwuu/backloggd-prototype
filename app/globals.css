@@ -24,3 +24,6 @@ input { font: inherit; color: inherit; }
 .app { transition: margin-left var(--dur) var(--ease); }
 body.ai-open .app { margin-left: 528px; }
 @media (max-width: 1440px) { body.ai-open .app { margin-left: 0; } }
+
+.demo-reset { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; margin: 0; padding: 8px 12px; background: var(--brand-lavender); color: var(--text-dark); animation: demoReset 1600ms var(--ease) both; }
+@keyframes demoReset { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; } }

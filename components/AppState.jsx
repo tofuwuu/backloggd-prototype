@@ -1,5 +1,6 @@
 'use client';
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { journal as seed } from '@/lib/data';
 
 // App-wide state that has to survive page changes: the AI panel (open + conversation) and game statuses.
@@ -19,5 +20,27 @@ export function AppState({ children }) {
     entries,
     addEntry: (e) => setEntries((x) => [{ ...e, id: `new-${Date.now()}`, log: Math.max(...x.map((y) => y.log)) + 1 }, ...x]),
   };
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  const [flash, setFlash] = useState(false);
+  const router = useRouter();
+  // demo reset: back to a clean start between run-throughs
+  const resetAll = () => {
+    setAiOpen(false); setChat([]); setStep('start'); setStatuses({}); setEntries(seed);
+    try { sessionStorage.clear(); } catch {}
+    window.scrollTo(0, 0); router.push('/');
+    setFlash(true); setTimeout(() => setFlash(false), 1600);
+  };
+  value.resetAll = resetAll;
+  useEffect(() => {
+    // shift + option/alt + r, or open any page with ?reset
+    const key = (e) => { if (e.shiftKey && e.altKey && e.code === 'KeyR') { e.preventDefault(); resetAll(); } };
+    window.addEventListener('keydown', key);
+    if (new URLSearchParams(window.location.search).has('reset')) resetAll();
+    return () => window.removeEventListener('keydown', key);
+  }, []);
+  return (
+    <Ctx.Provider value={value}>
+      {children}
+      {flash && <p role="status" className="t-note-semi-bold-16 demo-reset">demo reset</p>}
+    </Ctx.Provider>
+  );
 }
