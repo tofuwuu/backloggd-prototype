@@ -191,6 +191,8 @@
 .t-title-semi-bold-underline-24 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 26px; text-decoration: underline; }
 .t-note-bold-24 { font-family: var(--font-mono); font-weight: 600; font-size: 24px; line-height: 26px; }
 .t-body-regular-24 { font-family: var(--font-sans); font-weight: 400; font-size: 24px; line-height: 26px; }
+.t-title-semi-bold-20 { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 22px; }
+.t-note-semi-bold-20 { font-family: var(--font-mono); font-weight: 600; font-size: 20px; line-height: 22px; }
 .t-title-semi-bold-16 { font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 18px; }
 .t-note-semi-bold-16 { font-family: var(--font-mono); font-weight: 600; font-size: 16px; line-height: 18px; }
 .t-body-regular-14 { font-family: var(--font-sans); font-weight: 400; font-size: 14px; line-height: 16px; }
@@ -202,4 +204,4 @@
 .t-toolbar-strikethrough-24 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: normal; text-decoration: line-through; }
 
 /* Figma text styles use vertical trim (cap height to baseline): the box hugs the letters */
-.t-title-semi-bold-36, .t-title-semi-bold-24, .t-note-semi-bold-12, .t-body-regular-18, .t-note-underline-12, .t-title-semi-bold-underline-24, .t-note-bold-24, .t-body-regular-24, .t-title-semi-bold-16, .t-note-semi-bold-16, .t-body-regular-14, .t-hero-semi-bold-64 { text-box: trim-both cap alphabetic; }
+.t-title-semi-bold-36, .t-title-semi-bold-24, .t-note-semi-bold-12, .t-body-regular-18, .t-note-underline-12, .t-title-semi-bold-underline-24, .t-note-bold-24, .t-body-regular-24, .t-title-semi-bold-16, .t-note-semi-bold-16, .t-title-semi-bold-20, .t-note-semi-bold-20, .t-body-regular-14, .t-hero-semi-bold-64 { text-box: trim-both cap alphabetic; }

@@ -214,8 +214,8 @@ function Review({ r, game }) {
         <p className={styles.line}><span className={`t-note-semi-bold-16 ${styles.statusChip} ${styles[r.status]}`}>{r.status}</span><span className={`t-note-semi-bold-16 ${styles.secondary}`}>on {r.platform}</span></p>
         <div className={styles.stack8}>
           <div className={styles.between}>
-            <p className={styles.line8}><span className="t-title-semi-bold-24">{r.user}</span><span className={`${styles.mono20} ${styles.tertiary}`}>reviewed</span><Link href={`/game/${game.id}`} className={`${styles.mono20} ${styles.u}`}>{game.title}</Link></p>
-            <span className={styles.date}>{r.date}</span>
+            <p className={styles.line8}><span className="t-title-semi-bold-24">{r.user}</span><span className={`t-note-semi-bold-20 ${styles.tertiary}`}>reviewed</span><Link href={`/game/${game.id}`} className={`t-note-semi-bold-20 ${styles.u}`}>{game.title}</Link></p>
+            <span className={`t-note-semi-bold-20 ${styles.date}`}>{r.date}</span>
           </div>
           <Stars rating={r.stars} size={36} />
         </div>
