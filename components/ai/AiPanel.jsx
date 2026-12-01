@@ -50,17 +50,17 @@ export default function AiPanel() {
     e.preventDefault(); if (!draft.trim()) return;
     const go = next[0]?.go || (chat.length ? null : 'start');
     const text = draft; setDraft(''); setFile(null);
-    if (go) run(go, text); else setChat((c) => [...c, { from: 'user', v: text }, { from: 'ai', t: 'text', v: "in this prototype i can only follow the demo script. try one of the suggestions." }]);
+    if (go) run(go, text); else setChat((c) => [...c, { from: 'user', v: text }, { from: 'ai', t: 'text', v: "In this prototype I can only follow the demo script. Try one of the suggestions." }]);
   };
 
   return (
     <aside className={`${styles.panel} ${aiOpen ? styles.open : ''} ${wide ? styles.wide : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
       <header className={styles.head}>
-        <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={61} height={57} /><span className="t-title-semi-bold-36">loggd ai</span></span>
+        <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={40} height={37} /><span className="t-title-semi-bold-28">loggd ai</span></span>
         <div className={styles.headBtns}>
           {chat.length > 0 && <button className={`t-note-semi-bold-12 ${styles.newChat}`} onClick={() => { resetAi(); setNext([]); }}>new chat</button>}
-          <button aria-label={wide ? 'shrink loggd ai' : 'expand loggd ai'} aria-pressed={wide} onClick={() => setWide((w) => !w)}><Icon name={wide ? 'collapse' : 'expand'} size={36} /></button>
-          <button aria-label="close loggd ai" onClick={() => setAiOpen(false)}><Icon name="close" size={36} /></button>
+          <button aria-label={wide ? 'shrink loggd ai' : 'expand loggd ai'} aria-pressed={wide} onClick={() => setWide((w) => !w)}><Icon name={wide ? 'collapse' : 'expand'} size={28} /></button>
+          <button aria-label="close loggd ai" onClick={() => setAiOpen(false)}><Icon name="close" size={28} /></button>
         </div>
       </header>
 
@@ -68,11 +68,11 @@ export default function AiPanel() {
         {chat.length === 0 ? (
           <div className={styles.empty}>
             <section className={styles.block}>
-            <h2 className="t-title-semi-bold-24">how can i help?</h2>
+            <h2 className="t-title-semi-bold-20">how can i help?</h2>
             <div className={styles.cards}>
               {STARTERS.map((s) => (
                 <button key={s.title} className={styles.card} onClick={() => s.go && run(s.go)} disabled={!s.go}>
-                  <span className={styles.cardIcon}><Icon name={s.icon} size={32} /></span>
+                  <span className={styles.cardIcon}><Icon name={s.icon} size={24} /></span>
                   <span><span className="t-title-semi-bold-16">{s.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{s.sub}</span></span>
                   <Icon name="arrow-right" size={20} />
                 </button>
@@ -80,8 +80,8 @@ export default function AiPanel() {
             </div>
             </section>
             <section className={styles.block}>
-              <h2 className="t-title-semi-bold-24">questions while you play? ask away!</h2>
-              <div className={styles.chips}>{CHIPS.map((c) => <button key={c.label} className={`t-title-semi-bold-24 ${styles.chip}`} onClick={() => run(c.go)}>{c.label}</button>)}</div>
+              <h2 className="t-title-semi-bold-20">questions while you play? ask away!</h2>
+              <div className={styles.chips}>{CHIPS.map((c) => <button key={c.label} className={`t-title-semi-bold-16 ${styles.chip}`} onClick={() => run(c.go)}>{c.label}</button>)}</div>
             </section>
           </div>
         ) : (
@@ -89,14 +89,14 @@ export default function AiPanel() {
             {chat.map((m, i) => <Message key={i} m={m} router={router} />)}
             {busy && (
               <div className={styles.thinking}><span /><span /><span />
-                <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'thinking…'}</span>
+                <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'Thinking…'}</span>
               </div>
             )}
             {next.length > 0 && (
               <div className={next.some((n) => n.primary) ? styles.next : styles.chips}>
                 {/* follow-up questions are chip/ai-prompt; actions are green + outline buttons */}
                 {!next.some((n) => n.primary) ? next.map((n) => (
-                  <button key={n.label} className={`t-title-semi-bold-24 ${styles.chip}`} onClick={() => run(n.go)}>{n.label}</button>
+                  <button key={n.label} className={`t-title-semi-bold-16 ${styles.chip}`} onClick={() => run(n.go)}>{n.label}</button>
                 )) : next.map((n) => (
                   <button key={n.label} className={`t-title-semi-bold-16 ${n.primary ? styles.primary : styles.outline}`} onClick={() => run(n.go)}>
                     {!n.primary && n.label === 'quick summary' && <Icon name="expand" size={24} />}
@@ -114,10 +114,10 @@ export default function AiPanel() {
         <span className={`t-note-semi-bold-12 ${styles.context}`}>looking at: {context}</span>
         <div className={styles.inputRow}>
           <input className="t-body-regular-18" placeholder="ask loggd ai…" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="ask loggd ai" />
-          <button type="submit" className={styles.send} aria-label="send"><Icon name="arrow-up" size={28} /></button>
+          <button type="submit" className={styles.send} aria-label="send"><Icon name="arrow-up" size={24} /></button>
         </div>
         <div className={styles.attachRow}>
-          <button type="button" className={styles.attach} aria-label="attach a screenshot" onClick={() => fileInput.current?.click()}><Icon name="add" size={36} /></button>
+          <button type="button" className={styles.attach} aria-label="attach a screenshot" onClick={() => fileInput.current?.click()}><Icon name="add" size={24} /></button>
           {file && <span className={`t-note-semi-bold-12 ${styles.file}`}>{file}<button type="button" aria-label="remove attachment" onClick={() => setFile(null)}><Icon name="close" size={16} /></button></span>}
           <input ref={fileInput} type="file" accept="image/*,video/*" hidden onChange={(e) => setFile(e.target.files?.[0]?.name || null)} />
         </div>
