@@ -14,3 +14,20 @@
 .row { display: flex; gap: var(--space-24); overflow-x: auto; padding-bottom: var(--space-8); }
 @media (max-width: 1440px) { .row > *:nth-child(6) { display: none; } }
 @media (max-width: 1024px) { .row > *:nth-child(5) { display: none; } }
+
+/* shelf slotting: new game drops in from the right; the others glide over */
+.slot { transition: transform var(--dur) var(--ease); }
+.slotIn { animation: slotIn 600ms var(--ease) both; }
+@keyframes slotIn {
+  0% { opacity: 0; transform: translateX(80px) scale(0.85); }
+  60% { opacity: 1; transform: translateX(-6px) scale(1.03); box-shadow: 0 0 24px var(--brand-lavender); }
+  100% { transform: none; }
+}
+.toast {
+  position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 40; margin: 0;
+  padding: var(--space-12) var(--space-16); background: var(--background-raised);
+  box-shadow: inset 0 0 0 1px var(--brand-lavender), 0 0 16px var(--effect-shadow);
+  animation: toast 300ms var(--ease);
+}
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (prefers-reduced-motion: reduce) { .slotIn, .toast { animation: none; } }

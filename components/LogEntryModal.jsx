@@ -1,14 +1,30 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon';
-import { games, recentlyLogged } from '@/lib/data';
+import { games, recentlyLogged, options } from '@/lib/data';
+import { useRouter } from 'next/navigation';
+import StatusGroup from './inputs/StatusGroup';
+import Rating from './inputs/Rating';
+import Dropdown from './inputs/Dropdown';
+import DateMenu from './inputs/DateMenu';
+import Field from './inputs/Field';
+import Upload from './inputs/Upload';
+import Button from './Button';
 import styles from './LogEntryModal.module.css';
 
-export default function LogEntryModal({ onClose }) {
+export default function LogEntryModal({ onClose, onLogged }) {
   const [step, setStep] = useState(1);
   const [game, setGame] = useState(null);
   const [query, setQuery] = useState('');
   const dialog = useRef(null);
+  const router = useRouter();
+  const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: null, quickNote: '', media: [], privacy: 'public' });
+  const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
+  const submit = () => { onLogged?.(game, log); onClose(); };
+  const writeMore = () => {
+    sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [] }));
+    router.push('/journal');
+  };
 
   // Escape closes; focus moves into the modal when it opens
   useEffect(() => {
@@ -44,7 +60,7 @@ export default function LogEntryModal({ onClose }) {
         </header>
 
         {step === 1 && (
-          <div className={styles.body}>
+          <div className={`${styles.body} ${styles.list}`}>
             <label className={styles.search}>
               <span className="visually-hidden">Search all games</span>
               <input
@@ -72,16 +88,55 @@ export default function LogEntryModal({ onClose }) {
         )}
 
         {step === 2 && game && (
-          <div className={styles.body}>
-            <div className={styles.picked}>
-              <img src={game.cover} alt="" />
-              <div>
-                <p className="t-title-semi-bold-24">{game.title} <span className={`t-note-semi-bold-12 ${styles.muted}`}>{game.year ?? ''}</span></p>
-                <p className={`t-note-semi-bold-12 ${styles.muted}`}>{game.studio}</p>
+          <>
+            <div className={`${styles.body} ${styles.form}`}>
+              <div className={styles.picked}>
+                <img src={game.cover} alt="" />
+                <div>
+                  <p className="t-title-semi-bold-24">{game.title} <span className={`t-note-semi-bold-12 ${styles.muted}`}>{game.year ?? ''}</span></p>
+                  <p className="t-note-semi-bold-12">12 hrs logged so far</p>
+                </div>
               </div>
+
+              <Field label="status">
+                <StatusGroup options={options.logStatuses} value={log.status} onChange={set('status')} />
+              </Field>
+
+              <div className={styles.details}>
+                <Field label="rating" optional><Rating value={log.rating} onChange={set('rating')} /></Field>
+                <Field label="platform" grow={1.3}>
+                  <Dropdown label="platform" value={log.platform} options={options.platforms} onChange={set('platform')} />
+                </Field>
+                <Field label="played on" grow={1}>
+                  <Dropdown label="played on" align="right" value={log.playedOn} onChange={set('playedOn')}
+                    renderMenu={(pick, value) => <DateMenu value={value} pick={pick} />} />
+                </Field>
+                <Field label="hours" grow={0.6}>
+                  <Dropdown label="hours" align="right" value={log.hours} placeholder="–" options={options.hours} onChange={set('hours')} scroll />
+                </Field>
+              </div>
+
+              <Field label="quick note" optional>
+                <input className={`t-body-regular-14 ${styles.note}`} placeholder="Write about today’s session…"
+                  value={log.quickNote} onChange={(e) => set('quickNote')(e.target.value)} />
+              </Field>
+
+              <Field label="upload media" optional>
+                <Upload files={log.media} onChange={set('media')} />
+              </Field>
             </div>
-            <p className={`t-body-regular-14 ${styles.muted}`}>Step 2 (status, rating, platform, hours, note, media) comes in the next push.</p>
-          </div>
+
+            <footer className={styles.footer}>
+              <Button variant="outline" icon="expand" onClick={writeMore}>write more</Button>
+              <div className={styles.footerRight}>
+                <Dropdown label="privacy" size="sm" up value={log.privacy}
+                  icon={{ public: 'globe', friends: 'friends', private: 'lock' }[log.privacy]}
+                  options={[{ value: 'public', icon: 'globe' }, { value: 'friends', icon: 'friends' }, { value: 'private', icon: 'lock' }]}
+                  onChange={set('privacy')} />
+                <Button iconRight="arrow-right" onClick={submit} disabled={!log.status}>log game</Button>
+              </div>
+            </footer>
+          </>
         )}
       </div>
     </div>

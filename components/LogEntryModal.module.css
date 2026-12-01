@@ -7,7 +7,7 @@
 .modal {
   width: 514px; height: 664px; max-height: calc(100vh - 32px);
   display: flex; flex-direction: column; gap: var(--space-24);
-  padding: var(--space-32); overflow: auto;
+  padding: var(--space-32); overflow: visible;
   background: var(--background-surface);
   animation: rise var(--dur) var(--ease);
 }
@@ -16,7 +16,8 @@
 .titles h2 { margin: 0; }
 .iconBtn { display: grid; place-items: center; color: var(--icon-light); transition: color var(--dur-fast) var(--ease); }
 .iconBtn:hover { color: var(--brand-lavender); }
-.body { display: flex; flex-direction: column; gap: var(--space-24); }
+.body { display: flex; flex-direction: column; gap: var(--space-24); min-height: 0; }
+.list { overflow-y: auto; }
 
 /* input/search · md — no hover; lavender ring on focus */
 .search {
@@ -49,3 +50,14 @@
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .backdrop, .modal { animation: none; } }
+
+.form { flex: 1; overflow: visible; margin: 0 calc(-1 * var(--space-8)); padding: 0 var(--space-8) var(--space-8); }
+.details { display: flex; gap: var(--space-12); align-items: flex-start; }
+.note { width: 100%; padding: var(--space-12); background: var(--background-raised); border: 0; outline: none; color: var(--text-light); }
+.note::placeholder { color: var(--text-light-disabled); }
+.note:focus { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
+.footer { display: flex; justify-content: space-between; align-items: center; flex: none; }
+.footerRight { display: flex; align-items: center; gap: var(--space-12); }
+
+/* short screens: the form scrolls inside the modal, footer stays pinned */
+@media (max-height: 760px) { .modal { overflow: hidden; } .form { overflow-y: auto; } }

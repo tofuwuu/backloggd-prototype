@@ -9,7 +9,18 @@ import styles from './page.module.css';
 
 export default function Home() {
   const [logging, setLogging] = useState(false);
+  const [shelfGames, setShelfGames] = useState(shelf);
+  const [justAdded, setJustAdded] = useState(null);
+  const [toast, setToast] = useState(null);
   const hero = getGame('hollow-knight-silksong');
+
+  // "log game": the game slots into the front of your shelf (neighbours shift over)
+  const onLogged = (game, log) => {
+    setShelfGames((s) => [game, ...s.filter((g) => g.id !== game.id)]);
+    setJustAdded(game.id);
+    setToast(`logged ${game.title} · ${log.status}`);
+    setTimeout(() => setToast(null), 2600);
+  };
 
   return (
     <>
@@ -27,7 +38,11 @@ export default function Home() {
               <p className="t-note-semi-bold-16">{hero.studio} / {hero.year}</p>
             </div>
             <ul className={styles.shelfRow}>
-              {shelf.map((g) => <li key={g.id}><GameCard game={g} size={120} showGenres={false} /></li>)}
+              {shelfGames.map((g) => (
+                <li key={g.id} className={g.id === justAdded ? styles.slotIn : styles.slot}>
+                  <GameCard game={g} size={120} showGenres={false} />
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -44,7 +59,8 @@ export default function Home() {
       </main>
 
       <LogButton onClick={() => setLogging(true)} />
-      {logging && <LogEntryModal onClose={() => setLogging(false)} />}
+      {logging && <LogEntryModal onClose={() => setLogging(false)} onLogged={onLogged} />}
+      {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
   );
 }

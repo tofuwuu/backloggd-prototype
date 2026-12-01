@@ -1,0 +1,13 @@
+.group { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.chip {
+  padding: 4px 6px; background: var(--dim); color: var(--dim-text);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.chip:hover { background: var(--c); color: var(--text-light); box-shadow: 0 0 8px var(--c); }
+.chip.on { background: var(--c); color: var(--text-light); box-shadow: none; }
+.playing   { --c: var(--status-playing);   --dim: var(--violet-800); --dim-text: var(--violet-900); }
+.completed { --c: var(--status-completed); --dim: var(--mint-700);   --dim-text: var(--mint-800); }
+.shelved   { --c: var(--status-shelved);   --dim: var(--orange-700); --dim-text: var(--orange-800); }
+.abandoned { --c: var(--status-abandoned); --dim: var(--red-800);    --dim-text: var(--red-900); }
+.backlog   { --c: var(--status-backlog);   --dim: var(--yellow-700); --dim-text: var(--yellow-800); }
+.wishlist  { --c: var(--status-wishlist);  --dim: var(--blue-800);   --dim-text: var(--blue-900); }

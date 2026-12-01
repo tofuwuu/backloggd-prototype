@@ -1,0 +1,13 @@
+.menu { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-12); width: 236px; }
+.chips { display: flex; gap: var(--space-8); }
+.chip { padding: 4px 8px; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-light); }
+.chip:hover { background: var(--background-hover); }
+.chip.on { background: var(--brand-lavender); color: var(--text-dark); box-shadow: none; }
+.chip.on:hover { background: var(--lavender-300); }
+.month { margin: 0; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(7, 26px); gap: 4px; justify-content: space-between; }
+.wd { text-align: center; color: var(--text-light-disabled); line-height: 26px; }
+.day { width: 26px; height: 26px; color: var(--text-light); }
+.day:hover:not(:disabled) { background: var(--background-hover); }
+.day:disabled { color: var(--text-light-disabled); cursor: default; }
+.day.on { background: var(--brand-lavender); color: var(--text-dark); }

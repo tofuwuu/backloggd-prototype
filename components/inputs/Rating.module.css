@@ -1,0 +1,2 @@
+.stars { display: flex; cursor: pointer; width: max-content; }
+.star { display: block; }
