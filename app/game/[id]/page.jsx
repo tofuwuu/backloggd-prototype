@@ -25,16 +25,22 @@ export default function GamePage({ params }) {
   const [logging, setLogging] = useState(false);
   const [myRating, setMyRating] = useState(null);
   const [liked, setLiked] = useState(false);
-  // sticky sidebar: pin at the top when it fits the window, otherwise let it
-  // scroll until its bottom edge reaches the window's bottom and pin it there
+  // sticky sidebar: on short windows the poster shrinks (keeping its ratio) so
+  // the whole sidebar stays on screen; below the poster's minimum size the
+  // sidebar scrolls until its bottom edge meets the window, then pins there
   const sideRef = useRef(null);
   useEffect(() => {
     const el = sideRef.current;
     if (!el) return;
+    const poster = el.querySelector('[data-poster]');
+    const PAD = 156, DESIGNED_TOP = 107 + 29 - PAD, GAP = 48, MAX = 391, MIN = 200;
     const fit = () => {
-      const designed = 107 + 29 - 156; // figma: poster sits 29px under the header
-      const bottomFit = window.innerHeight - el.offsetHeight - 48;
-      el.style.setProperty('--side-top', `${Math.min(designed, bottomFit)}px`);
+      const rest = el.offsetHeight - PAD - poster.offsetHeight;
+      const room = window.innerHeight - (DESIGNED_TOP + PAD) - rest - GAP;
+      const h = Math.max(MIN, Math.min(MAX, room));
+      el.style.setProperty('--poster-h', `${h}px`);
+      const total = PAD + h + rest;
+      el.style.setProperty('--side-top', `${Math.min(DESIGNED_TOP, window.innerHeight - total - GAP)}px`);
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -64,7 +70,7 @@ export default function GamePage({ params }) {
       <main className={`page ${styles.main}`} key={`m-${g.id}`}>
         <aside ref={sideRef} className={styles.side}>
           <div className={styles.sideTop}>
-            <div className={styles.poster}><img src={g.poster || g.cover} alt={g.title} /></div>
+            <div className={styles.poster} data-poster><img src={g.poster || g.cover} alt={g.title} /></div>
             <div className={styles.actions}>
               <button className={`t-title-semi-bold-24 ${styles.logBtn}`} onClick={() => setLogging(true)}>log game <Icon name="arrow-right" size={24} /></button>
               <button className={`${styles.square} ${status === 'wishlist' ? styles.squareOn : ''}`} aria-pressed={status === 'wishlist'} aria-label="add to wishlist"
