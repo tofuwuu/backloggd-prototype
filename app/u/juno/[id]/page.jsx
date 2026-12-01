@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { use } from 'react';
 import Header from '@/components/Header';
 import Icon from '@/components/Icon';
@@ -15,7 +16,7 @@ export default function JunoJournal({ params }) {
       <Header />
       <main className={`page ${styles.page}`}>
         <div className={styles.top}>
-          <a href={`/game/${g.id}`} className="t-title-semi-bold-24" style={{ color: 'var(--brand-lavender)' }}>← {g.title}</a>
+          <Link href={`/game/${g.id}`} className="t-title-semi-bold-24" style={{ color: 'var(--brand-lavender)' }}>← {g.title}</Link>
           <p className={`t-note-semi-bold-16 ${styles.meta}`}><span>{j.user}'s journal</span><span>entry 4 of {j.entries}</span><span>{j.date}</span></p>
           <span className="t-note-semi-bold-16"><Icon name="globe" size={20} /> public</span>
         </div>

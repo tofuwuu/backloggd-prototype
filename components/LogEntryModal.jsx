@@ -23,7 +23,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const submit = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [] }));
-    router.push('/journal');
+    router.push('/journal/new');
   };
 
   // Escape closes; focus moves into the modal when it opens

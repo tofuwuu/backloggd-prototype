@@ -1,9 +1,10 @@
+import Link from 'next/link';
 import Icon from './Icon';
 import styles from './GameCard.module.css';
 
 // card/default-game: cover + genre icons; hover = lavender inner glow (from Figma)
 export default function GameCard({ game, size = 260, onClick, href, showGenres = true }) {
-  const Tag = href ? 'a' : onClick ? 'button' : 'div';
+  const Tag = href ? Link : onClick ? 'button' : 'div';
   const linked = href || onClick;
   return (
     <Tag className={styles.card} style={{ width: size, height: size }} onClick={onClick} href={href} aria-label={linked ? game.title : undefined}>
