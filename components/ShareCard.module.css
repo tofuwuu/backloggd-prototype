@@ -34,7 +34,7 @@
 }
 .url > span { min-width: 0; }
 /* button/hover sm: lavender, green once copied */
-.copy {
+.copy { white-space: nowrap;
   height: var(--size-button-sm); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; flex: none;
   background: var(--brand-lavender); color: var(--text-dark);
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);

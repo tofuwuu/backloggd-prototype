@@ -104,7 +104,7 @@ a.card:hover::after, .clipCard:hover::after, .activity:hover::after, .gem:hover:
 }
 .tileOn .tileInfo { opacity: 1; transition-delay: 150ms; }
 .about { font-family: var(--font-sans); font-size: 20px; line-height: 24px; }
-.view {
+.view { white-space: nowrap;
   height: var(--size-button-lg); display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px;
   background: var(--brand-green); color: var(--text-light); text-decoration: none;
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);

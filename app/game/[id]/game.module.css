@@ -12,8 +12,9 @@
 .poster img { width: 100%; height: 100%; object-fit: cover; }
 .poster::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.2); }
 .actions { display: flex; gap: var(--space-12); height: 40px; }
+.actions > * { flex: none; }
 .logBtn {
-  width: 152px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
+  min-width: 152px; flex: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px;
   background: var(--brand-lavender); color: var(--text-dark); transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .logBtn:hover { background: var(--lavender-200); box-shadow: 0 0 10px 2px var(--brand-lavender); }

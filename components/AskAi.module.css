@@ -1,4 +1,4 @@
-.btn {
+.btn { white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-full); color: var(--text-dark);
   background: linear-gradient(135deg, var(--lavender-300), var(--lavender-500) 60%, var(--violet-300));
   box-shadow: 0 0 10px rgb(208 173 249 / 0.5);

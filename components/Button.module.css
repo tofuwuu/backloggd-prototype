@@ -1,4 +1,4 @@
-.btn {
+.btn { white-space: nowrap;
   height: var(--size-button-sm); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);
 }
