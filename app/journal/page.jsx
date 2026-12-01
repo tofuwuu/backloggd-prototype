@@ -8,6 +8,7 @@ import Toolbar from '@/components/Toolbar';
 import Dropdown from '@/components/inputs/Dropdown';
 import Dropzone from '@/components/inputs/Dropzone';
 import { getGame } from '@/lib/data';
+import { labelToDate, shortDate } from '@/lib/today';
 import styles from './journal.module.css';
 
 const FALLBACK = { gameId: 'resident-evil-2', status: 'playing', rating: 5, platform: 'windows pc', hours: '2', playedOn: 'today', privacy: 'public' };
@@ -57,7 +58,7 @@ export default function Journal() {
         <div className={styles.top}>
           <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
           <p className={`t-note-semi-bold-16 ${styles.meta}`}>
-            <span>log #03</span><span>11/30/2026</span><span className={styles.muted}>{saved}</span>
+            <span>log #03</span><span>{shortDate(labelToDate(draft.playedOn))}</span><span className={styles.muted}>{saved}</span>
           </p>
           <div className={styles.actions}>
             <Dropdown label="privacy" size="sm" align="right" value={draft.privacy}

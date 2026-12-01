@@ -1,14 +1,8 @@
 'use client';
+import { TODAY, dateLabel as label } from '@/lib/today';
 import styles from './DateMenu.module.css';
 
 // date menu inside input/dropdown type=date: quick picks (input/date-chip) + a month grid.
-const TODAY = new Date(2026, 10, 30); // prototype "today": nov 30, 2026
-const label = (d) => {
-  const diff = Math.round((TODAY - d) / 864e5);
-  if (diff === 0) return 'today';
-  if (diff === 1) return 'yesterday';
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
-};
 
 export default function DateMenu({ value, pick }) {
   const y = TODAY.getFullYear(), m = TODAY.getMonth();

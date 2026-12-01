@@ -5,61 +5,320 @@
     "Colors and genre/status names match the Figma variables (status/*, genre/*), so code can map them straight to CSS variables.",
     "null = not set yet (the player hasn't filled it in)."
   ],
-
   "user": {
     "id": "u_01",
     "username": "katelyn",
     "avatar": "/avatars/katelyn.png",
-    "topRated": ["elden-ring", "hollow-knight"],
+    "topRated": [
+      "elden-ring",
+      "hollow-knight"
+    ],
     "backlogCount": 124
   },
-
   "options": {
     "statuses": [
-      { "id": "playing",   "label": "playing",   "token": "status/playing" },
-      { "id": "completed", "label": "completed", "token": "status/completed" },
-      { "id": "shelved",   "label": "shelved",   "token": "status/shelved" },
-      { "id": "abandoned", "label": "abandoned", "token": "status/abandoned" },
-      { "id": "backlog",   "label": "backlog",   "token": "status/backlog" },
-      { "id": "wishlist",  "label": "wishlist",  "token": "status/wishlist" }
+      {
+        "id": "playing",
+        "label": "playing",
+        "token": "status/playing"
+      },
+      {
+        "id": "completed",
+        "label": "completed",
+        "token": "status/completed"
+      },
+      {
+        "id": "shelved",
+        "label": "shelved",
+        "token": "status/shelved"
+      },
+      {
+        "id": "abandoned",
+        "label": "abandoned",
+        "token": "status/abandoned"
+      },
+      {
+        "id": "backlog",
+        "label": "backlog",
+        "token": "status/backlog"
+      },
+      {
+        "id": "wishlist",
+        "label": "wishlist",
+        "token": "status/wishlist"
+      }
     ],
-    "logStatuses": ["playing", "completed", "shelved", "abandoned"],
-    "genres": ["combat", "adventure", "tactical", "simulation", "tabletop", "arcade"],
-    "platforms": ["windows pc", "mac", "playstation 5", "xbox series x | s", "nintendo switch", "steam deck"],
-    "hours": ["< 1", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24"],
-    "playedOn": ["today", "yesterday", "pick a date"],
-    "privacy": ["public", "friends", "private"],
-    "rating": { "min": 0, "max": 5, "step": 0.5 }
+    "logStatuses": [
+      "playing",
+      "completed",
+      "shelved",
+      "abandoned"
+    ],
+    "genres": [
+      "combat",
+      "adventure",
+      "tactical",
+      "simulation",
+      "tabletop",
+      "arcade"
+    ],
+    "platforms": [
+      "windows pc",
+      "mac",
+      "playstation 5",
+      "xbox series x | s",
+      "nintendo switch",
+      "steam deck"
+    ],
+    "hours": [
+      "< 1",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "playedOn": [
+      "today",
+      "yesterday",
+      "pick a date"
+    ],
+    "privacy": [
+      "public",
+      "friends",
+      "private"
+    ],
+    "rating": {
+      "min": 0,
+      "max": 5,
+      "step": 0.5
+    }
   },
-
   "games": [
-    { "id": "resident-evil-2", "title": "resident evil 2", "studio": "Capcom", "year": 2019, "genres": ["combat", "adventure"], "cover": "/covers/resident-evil-2.jpg" },
-    { "id": "hollow-knight-silksong", "title": "hollow knight: silksong", "studio": "Team Cherry", "year": 2025, "genres": ["adventure", "combat"], "cover": "/covers/hollow-knight-silksong.jpg" },
-    { "id": "resident-evil-4", "title": "resident evil 4", "studio": "Capcom", "year": 2023, "genres": ["combat", "adventure"], "cover": "/covers/resident-evil-4.jpg" },
-    { "id": "gears-of-war-e-day", "title": "gears of war: e-day", "studio": "The Coalition", "year": null, "genres": ["combat"], "cover": "/covers/gears-of-war-e-day.jpg" },
-    { "id": "control-resonant", "title": "control resonant", "studio": "Remedy Entertainment", "year": 2026, "releaseDate": "2026-09-24", "genres": ["adventure", "combat"], "cover": "/covers/control-resonant.jpg",
-      "rating": 4.2, "_placeholder": ["releaseDate", "rating", "stats"],
-      "stats": { "plays": 7100, "playing": 7100, "backlogs": 7100, "wishlists": 7100, "ratings": 7100 } },
-    { "id": "call-of-duty-modern-warfare-4", "title": "call of duty: modern warfare 4", "studio": "Infinity Ward", "year": null, "genres": ["combat"], "cover": "/covers/call-of-duty-modern-warfare-4.jpg" },
-    { "id": "elden-ring", "title": "elden ring", "studio": "FromSoftware", "year": 2022, "genres": ["combat", "adventure"], "cover": "/covers/elden-ring.jpg" },
-    { "id": "minecraft", "title": "minecraft", "studio": "Mojang Studios", "year": 2011, "genres": ["simulation", "adventure"], "cover": "/covers/minecraft.jpg" },
-    { "id": "hollow-knight", "title": "hollow knight", "studio": "Team Cherry", "year": 2017, "genres": ["adventure", "combat"], "cover": "/covers/hollow-knight.jpg" },
-    { "id": "hades", "title": "hades", "studio": "Supergiant Games", "year": 2020, "genres": ["combat", "arcade"], "cover": "/covers/hades.jpg" },
-    { "id": "super-smash-bros-ultimate", "title": "super smash bros. ultimate", "studio": "Nintendo", "year": 2018, "genres": ["combat", "arcade"], "cover": "/covers/super-smash-bros-ultimate.jpg" },
-    { "id": "mario-kart-8-deluxe", "title": "mario kart 8 deluxe", "studio": "Nintendo", "year": 2017, "genres": ["arcade"], "cover": "/covers/mario-kart-8-deluxe.jpg" },
-    { "id": "baldurs-gate-3", "title": "baldur's gate 3", "studio": "Larian Studios", "year": 2023, "genres": ["tactical", "adventure"], "cover": "/covers/baldurs-gate-3.jpg" },
-    { "id": "stardew-valley", "title": "stardew valley", "studio": "ConcernedApe", "year": 2016, "genres": ["simulation"], "cover": "/covers/stardew-valley.jpg" },
-    { "id": "red-dead-redemption-2", "title": "red dead redemption 2", "studio": "Rockstar Games", "year": 2018, "genres": ["adventure", "combat"], "cover": "/covers/red-dead-redemption-2.jpg" },
-    { "id": "lies-of-p", "title": "lies of p", "studio": "Round8 Studio", "year": 2023, "genres": ["combat", "adventure"], "cover": "/covers/lies-of-p.jpg" }
+    {
+      "id": "resident-evil-2",
+      "title": "resident evil 2",
+      "studio": "Capcom",
+      "year": 2019,
+      "genres": [
+        "combat",
+        "adventure"
+      ],
+      "cover": "/covers/resident-evil-2.jpg"
+    },
+    {
+      "id": "hollow-knight-silksong",
+      "title": "hollow knight: silksong",
+      "studio": "Team Cherry",
+      "year": 2025,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/hollow-knight-silksong.jpg"
+    },
+    {
+      "id": "resident-evil-4",
+      "title": "resident evil 4",
+      "studio": "Capcom",
+      "year": 2023,
+      "genres": [
+        "combat",
+        "adventure"
+      ],
+      "cover": "/covers/resident-evil-4.jpg"
+    },
+    {
+      "id": "gears-of-war-e-day",
+      "title": "gears of war: e-day",
+      "studio": "The Coalition",
+      "year": null,
+      "genres": [
+        "combat"
+      ],
+      "cover": "/covers/gears-of-war-e-day.jpg"
+    },
+    {
+      "id": "control-resonant",
+      "title": "control resonant",
+      "studio": "Remedy Entertainment",
+      "year": 2026,
+      "releaseDate": "2026-09-24",
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/control-resonant.jpg",
+      "rating": 4.2,
+      "_placeholder": [
+        "releaseDate",
+        "rating",
+        "stats"
+      ],
+      "stats": {
+        "plays": 7100,
+        "playing": 7100,
+        "backlogs": 7100,
+        "wishlists": 7100,
+        "ratings": 7100
+      }
+    },
+    {
+      "id": "call-of-duty-modern-warfare-4",
+      "title": "call of duty: modern warfare 4",
+      "studio": "Infinity Ward",
+      "year": null,
+      "genres": [
+        "combat"
+      ],
+      "cover": "/covers/call-of-duty-modern-warfare-4.jpg"
+    },
+    {
+      "id": "elden-ring",
+      "title": "elden ring",
+      "studio": "FromSoftware",
+      "year": 2022,
+      "genres": [
+        "combat",
+        "adventure"
+      ],
+      "cover": "/covers/elden-ring.jpg"
+    },
+    {
+      "id": "minecraft",
+      "title": "minecraft",
+      "studio": "Mojang Studios",
+      "year": 2011,
+      "genres": [
+        "simulation",
+        "adventure"
+      ],
+      "cover": "/covers/minecraft.jpg"
+    },
+    {
+      "id": "hollow-knight",
+      "title": "hollow knight",
+      "studio": "Team Cherry",
+      "year": 2017,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/hollow-knight.jpg"
+    },
+    {
+      "id": "hades",
+      "title": "hades",
+      "studio": "Supergiant Games",
+      "year": 2020,
+      "genres": [
+        "combat",
+        "arcade"
+      ],
+      "cover": "/covers/hades.jpg"
+    },
+    {
+      "id": "super-smash-bros-ultimate",
+      "title": "super smash bros. ultimate",
+      "studio": "Nintendo",
+      "year": 2018,
+      "genres": [
+        "combat",
+        "arcade"
+      ],
+      "cover": "/covers/super-smash-bros-ultimate.jpg"
+    },
+    {
+      "id": "mario-kart-8-deluxe",
+      "title": "mario kart 8 deluxe",
+      "studio": "Nintendo",
+      "year": 2017,
+      "genres": [
+        "arcade"
+      ],
+      "cover": "/covers/mario-kart-8-deluxe.jpg"
+    },
+    {
+      "id": "baldurs-gate-3",
+      "title": "baldur's gate 3",
+      "studio": "Larian Studios",
+      "year": 2023,
+      "genres": [
+        "tactical",
+        "adventure"
+      ],
+      "cover": "/covers/baldurs-gate-3.jpg"
+    },
+    {
+      "id": "stardew-valley",
+      "title": "stardew valley",
+      "studio": "ConcernedApe",
+      "year": 2016,
+      "genres": [
+        "simulation"
+      ],
+      "cover": "/covers/stardew-valley.jpg"
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "title": "red dead redemption 2",
+      "studio": "Rockstar Games",
+      "year": 2018,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/red-dead-redemption-2.jpg"
+    },
+    {
+      "id": "lies-of-p",
+      "title": "lies of p",
+      "studio": "Round8 Studio",
+      "year": 2023,
+      "genres": [
+        "combat",
+        "adventure"
+      ],
+      "cover": "/covers/lies-of-p.jpg"
+    }
   ],
-
   "recentlyLogged": [
-    "resident-evil-2", "hollow-knight-silksong", "resident-evil-4", "gears-of-war-e-day",
-    "control-resonant", "call-of-duty-modern-warfare-4", "elden-ring", "minecraft",
-    "hollow-knight", "hades", "super-smash-bros-ultimate", "mario-kart-8-deluxe",
-    "baldurs-gate-3", "stardew-valley", "red-dead-redemption-2", "lies-of-p"
+    "resident-evil-2",
+    "hollow-knight-silksong",
+    "resident-evil-4",
+    "gears-of-war-e-day",
+    "control-resonant",
+    "call-of-duty-modern-warfare-4",
+    "elden-ring",
+    "minecraft",
+    "hollow-knight",
+    "hades",
+    "super-smash-bros-ultimate",
+    "mario-kart-8-deluxe",
+    "baldurs-gate-3",
+    "stardew-valley",
+    "red-dead-redemption-2",
+    "lies-of-p"
   ],
-
   "logs": [
     {
       "_comment": "One log = one play session. This is what log entry step 2 creates.",
@@ -69,7 +328,7 @@
       "status": "playing",
       "rating": null,
       "platform": null,
-      "playedOn": "2026-11-21",
+      "playedOn": "2026-12-12",
       "hours": null,
       "quickNote": "",
       "media": [],
@@ -78,7 +337,6 @@
       "journalEntryId": null
     }
   ],
-
   "journalEntries": [
     {
       "_comment": "Created when the player taps 'write more'. Fields from log step 2 carry over.",
@@ -88,13 +346,18 @@
       "body": "",
       "media": [],
       "privacy": "public",
-      "createdAt": "2026-11-21",
+      "createdAt": "2026-12-12",
       "isDraft": true
     }
   ],
-
   "shelf": {
     "_comment": "Home's 'your shelf'. Saving an entry slots the game in here (the slotting animation).",
-    "gameIds": ["hollow-knight-silksong", "elden-ring", "hades", "stardew-valley", "baldurs-gate-3"]
+    "gameIds": [
+      "hollow-knight-silksong",
+      "elden-ring",
+      "hades",
+      "stardew-valley",
+      "baldurs-gate-3"
+    ]
   }
 }
