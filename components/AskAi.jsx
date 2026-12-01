@@ -8,7 +8,7 @@ export default function AskAi({ size = 'lg', label = 'ask ai' }) {
   const { setAiOpen } = useApp();
   return (
     <button className={`${size === 'lg' ? 't-title-semi-bold-24' : 't-title-semi-bold-16'} ${styles.btn} ${styles[size]}`} onClick={() => setAiOpen(true)}>
-      {label}<Spark size={size === 'lg' ? 28 : 20} />
+      {label}<Spark size={size === 'lg' ? 28 : 20} color="currentColor" />
     </button>
   );
 }

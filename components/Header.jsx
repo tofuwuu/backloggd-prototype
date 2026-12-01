@@ -22,7 +22,8 @@ export default function Header() {
         </label>
         <div className={styles.actions}>
           <AskAi size="sm" />
-          <button aria-label="profile" className={styles.avatar}>k</button>
+          <button aria-label="notifications" className={styles.iconBtn}><Icon name="notification" size={36} /></button>
+          <button aria-label="profile" className={styles.iconBtn}><Icon name="profile" size={36} /></button>
         </div>
       </div>
     </header>

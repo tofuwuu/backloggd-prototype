@@ -67,7 +67,7 @@ export default function AiPanel() {
             <div className={styles.cards}>
               {STARTERS.map((s) => (
                 <button key={s.title} className={styles.card} onClick={() => s.go && run(s.go)} disabled={!s.go}>
-                  <span className={styles.cardIcon}><Icon name={s.icon === 'add' ? 'add' : 'search'} size={24} /></span>
+                  <span className={styles.cardIcon}><Icon name={s.icon} size={24} /></span>
                   <span><span className="t-title-semi-bold-16">{s.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{s.sub}</span></span>
                   <Icon name="arrow-right" size={24} />
                 </button>
@@ -142,10 +142,6 @@ function Message({ m, router }) {
   return null;
 }
 
-export function Spark({ size = 40 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2c.6 4.8 2.7 7.4 8 8-5.3.6-7.4 3.2-8 10-.6-6.8-2.7-9.4-8-10 5.3-.6 7.4-3.2 8-8z" fill="var(--brand-lavender)" />
-    </svg>
-  );
+export function Spark({ size = 40, color = 'var(--brand-lavender)' }) {
+  return <span style={{ display: 'inline-flex', color }}><Icon name="ai" size={size} /></span>;
 }

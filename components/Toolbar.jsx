@@ -13,7 +13,7 @@ const TOOLS = [
   { id: 'link', icon: 'link' },
   { id: 'strike', label: 'S', cls: 't-toolbar-strikethrough-24', cmd: 'strikeThrough' },
   { id: 'sup', label: 'x²', cls: 't-title-semi-bold-24', cmd: 'superscript' },
-  { id: 'size', label: 'TT', cls: 't-title-semi-bold-16', block: 'h3' },
+  { id: 'size', icon: 'text-size', block: 'h3' },
   { id: 'list', icon: 'list', cmd: 'insertUnorderedList' },
 ];
 
@@ -55,14 +55,10 @@ export default function Toolbar({ editor }) {
         <button key={t.id} type="button" aria-label={t.id} aria-pressed={!!active[t.id]}
           className={`${styles.tool} ${t.wide ? styles.wide : ''} ${active[t.id] ? styles.on : ''} ${t.cls || ''}`}
           onMouseDown={(e) => e.preventDefault()} onClick={() => run(t)}>
-          {t.icon ? <ToolIcon name={t.icon} /> : t.label}
+          {t.icon ? <Icon name={t.icon} /> : t.label}
         </button>
       ))}
     </div>
   );
 }
 
-function ToolIcon({ name }) {
-  if (name === 'link') return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>;
-  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4 6h.01M4 12h.01M4 18h.01" strokeWidth="3" strokeLinecap="square" /></svg>;
-}

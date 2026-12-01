@@ -58,7 +58,7 @@ export default function EntryDetail({ params }) {
               <p className="t-note-semi-bold-16"><span>log #{e.log}</span><span>{fmt(e.date)}</span></p>
               <div className={styles.metaRight}>
                 <span className="t-note-semi-bold-12"><Icon name={{ public: 'globe', friends: 'friends', private: 'lock' }[e.privacy] || 'globe'} size={20} /> {e.privacy}</span>
-                <button className={styles.icon} aria-label="edit entry" onClick={edit}><EditIcon /></button>
+                <button className={styles.icon} aria-label="edit entry" onClick={edit}><Icon name="edit" size={28} /></button>
               </div>
             </div>
             <div className={styles.row}>
@@ -95,6 +95,3 @@ export default function EntryDetail({ params }) {
   );
 }
 
-function EditIcon() {
-  return <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4M12 20h8" /></svg>;
-}
