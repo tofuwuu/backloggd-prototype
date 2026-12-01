@@ -120,3 +120,6 @@ a.card:hover::after, .clipCard:hover::after, .activity:hover::after, .gem:hover:
 }
 
 .about, .chipLg { text-box: trim-both cap alphabetic; }
+/* trimmed text + clipping: give ascenders/descenders room without changing layout */
+.clip { padding-block: 0.3em; margin-block: -0.3em; }
+.clamp5 { text-box: none; }

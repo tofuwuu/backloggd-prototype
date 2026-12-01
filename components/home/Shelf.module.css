@@ -59,3 +59,4 @@
   100% { transform: none; box-shadow: 0 0 0 transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } .arrive .card { animation: none; } }
+.name { text-box: none; }

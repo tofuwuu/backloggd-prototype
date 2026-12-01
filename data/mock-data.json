@@ -1218,9 +1218,12 @@
       "title": "the city keeps moving",
       "body": "First proper session. Manhattan folds over itself every few blocks and I keep stopping just to look. The melee takes a minute to click if you're used to the service weapon, but throwing a taxi into a crowd of hiss never gets old.",
       "media": [
+        "/game/cr-hero.jpg",
+        "/game/cr-trailer.jpg",
         "/heroes/control-resonant.jpg"
       ],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "9:12:04 pm"
     },
     {
       "id": "e11",
@@ -1233,8 +1236,12 @@
       "hours": "2",
       "title": "finally got past mr. x",
       "body": "Spent most of tonight in the police station. Mr. X kept finding me every time I backtracked for a key, so I started mapping routes around him. Two hours in and the puzzles are finally clicking.",
-      "media": [],
-      "privacy": "public"
+      "media": [
+        "/game/cr-rel-re2.jpg",
+        "/home/resident-evil-2.jpg"
+      ],
+      "privacy": "public",
+      "time": "10:31:45 pm"
     },
     {
       "id": "e10",
@@ -1248,7 +1255,8 @@
       "title": "lost in the citadel",
       "body": "I have no idea where I'm going and I love it. Died to the same boss six times, then beat it with one mask left. The music in this area is unreal.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "11:48:20 pm"
     },
     {
       "id": "e9",
@@ -1262,9 +1270,11 @@
       "title": "finally beat malenia",
       "body": "Took me 40 tries. Switched to bleed and a shield halfway through and it was a different fight. Rolled credits right after. One of the best games I've played.",
       "media": [
+        "/home/clip-elden-ring.jpg",
         "/covers/elden-ring.jpg"
       ],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "8:05:51 pm"
     },
     {
       "id": "e8",
@@ -1277,8 +1287,11 @@
       "hours": "2",
       "title": "greenhouse unlocked",
       "body": "Community center is almost done. Planted ancient fruit everywhere in the greenhouse. This is my comfort game for weeknights.",
-      "media": [],
-      "privacy": "public"
+      "media": [
+        "/home/stardew-valley.jpg"
+      ],
+      "privacy": "public",
+      "time": "7:40:12 pm"
     },
     {
       "id": "e7",
@@ -1291,8 +1304,13 @@
       "hours": "1",
       "title": "escaped with the rail",
       "body": "First clear with the Adamant Rail. Zeus + Poseidon boons were ridiculous. Ten minutes from start to the surface.",
-      "media": [],
-      "privacy": "public"
+      "media": [
+        "/home/clip-hades.jpg",
+        "/home/gem-hades.jpg",
+        "/covers/hades.jpg"
+      ],
+      "privacy": "public",
+      "time": "10:02:33 pm"
     },
     {
       "id": "e6",
@@ -1306,7 +1324,8 @@
       "title": "act 2 burnout",
       "body": "Act 2 is beautiful but I'm running out of steam. Shelving it for now and coming back with a fresh party over winter break.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "11:15:09 pm"
     },
     {
       "id": "e5",
@@ -1320,7 +1339,8 @@
       "title": "not for me right now",
       "body": "The parry timing is too strict for how much time I have this month. Gorgeous world, but I keep bouncing off the second boss.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "9:58:41 pm"
     },
     {
       "id": "e4",
@@ -1334,7 +1354,8 @@
       "title": "chapter 2 sunsets",
       "body": "Did nothing but go fishing and hunt for a legendary bear. The camp conversations are the best part.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "6:22:17 pm"
     },
     {
       "id": "e3",
@@ -1348,7 +1369,8 @@
       "title": "the end, at last",
       "body": "Our server finally beat the ender dragon. Six of us, one bed explosion, a lot of screaming.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "8:47:30 pm"
     },
     {
       "id": "e2",
@@ -1361,8 +1383,12 @@
       "hours": "3",
       "title": "replay before silksong",
       "body": "Speed-ran back through to get ready for Silksong. Still the best map design I've seen.",
-      "media": [],
-      "privacy": "public"
+      "media": [
+        "/home/act-hollow-knight.jpg",
+        "/home/feat-hollow-knight.jpg"
+      ],
+      "privacy": "public",
+      "time": "10:39:02 pm"
     },
     {
       "id": "e1",
@@ -1376,7 +1402,8 @@
       "title": "rainbow road rage",
       "body": "Blue shell on the last turn. Again.",
       "media": [],
-      "privacy": "public"
+      "privacy": "public",
+      "time": "9:26:55 pm"
     }
   ]
 }

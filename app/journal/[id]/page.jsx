@@ -7,11 +7,15 @@ import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import EntryCard from '@/components/EntryCard';
 import ShareCard from '@/components/ShareCard';
+import Dropdown from '@/components/inputs/Dropdown';
+import LogButton from '@/components/LogButton';
+import LogEntryModal from '@/components/LogEntryModal';
 import { useApp } from '@/components/AppState';
 import { getGame } from '@/lib/data';
 import styles from './entry.module.css';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const PRIV = { public: 'globe', friends: 'friends', private: 'lock' };
 const fmt = (d) => `${d.slice(5, 7)}/${d.slice(8)}/${d.slice(0, 4)}`;
 
 // 2.2.0 Entry Detail: browse the month's entries on the left, read the selected one on the right. ← / → also move between entries.
@@ -20,12 +24,14 @@ export default function EntryDetail({ params }) {
   const router = useRouter();
   const { entries } = useApp();
   const [toast, setToast] = useState(null);
+  const [privMap, setPrivMap] = useState({});
+  const [logging, setLogging] = useState(false);
   const i = entries.findIndex((e) => e.id === id);
   const e = entries[i];
 
   useEffect(() => {
     const key = (ev) => {
-      if (ev.target.closest('input, textarea, [contenteditable]')) return;
+      if (ev.target.closest('input, textarea, [contenteditable], [role=dialog], [role=listbox]') || document.querySelector('[aria-modal=true]')) return;
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') entries[i + 1] && router.push(`/journal/${entries[i + 1].id}`);
       if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') entries[i - 1] && router.push(`/journal/${entries[i - 1].id}`);
     };
@@ -34,6 +40,8 @@ export default function EntryDetail({ params }) {
 
   if (!e) return <><Header /><main className="page"><p>Entry not found.</p></main></>;
   const g = getGame(e.gameId);
+  const privacy = privMap[e.id] ?? e.privacy ?? 'public';
+  const setPrivacy = (v) => setPrivMap((m) => ({ ...m, [e.id]: v }));
   const month = e.date.slice(0, 7);
   const sameMonth = entries.filter((x) => x.date.slice(0, 7) === month);
   const full = Math.floor(e.rating ?? 0), half = (e.rating ?? 0) % 1 !== 0;
@@ -57,23 +65,24 @@ export default function EntryDetail({ params }) {
 
           <section className={styles.detail} key={e.id}>
             <div className={styles.meta}>
-              <p className="t-note-semi-bold-16"><span>log #{e.log}</span><span>{fmt(e.date)}</span></p>
+              <p className="t-note-semi-bold-16"><span>log #{e.log}</span><span>{fmt(e.date)}</span>{e.time && <span>{e.time}</span>}</p>
               <div className={styles.metaRight}>
-                <span className="t-note-semi-bold-12"><Icon name={{ public: 'globe', friends: 'friends', private: 'lock' }[e.privacy] || 'globe'} size={20} /> {e.privacy}</span>
-                <button className={styles.icon} aria-label="edit entry" onClick={edit}><Icon name="edit" size={28} /></button>
+                <div className={styles.privacy}><Dropdown size="sm" label="who can see this" icon={PRIV[privacy] || 'globe'} value={privacy} align="right"
+                  options={['public', 'friends', 'private']} onChange={setPrivacy} /></div>
+                <button className={styles.icon} aria-label="edit entry" onClick={edit}><Icon name="edit" size={36} /></button>
                 <ShareCard entry={e} game={g} onShared={(t) => { setToast(`shared to ${t} · ${e.title}`); setTimeout(() => setToast(null), 2600); }} />
               </div>
             </div>
             <div className={styles.row}>
               <div className={styles.game}>
                 <Link href={`/game/${g.id}`}><img src={g.cover} alt={g.title} /></Link>
-                <div className={styles.genres}>{g.genres.map((x) => <Icon key={x} name={`genre-${x}`} size={36} label={x} />)}</div>
-                <p className="t-title-semi-bold-36">{g.title} <span className={`t-note-semi-bold-12 ${styles.muted}`}>{g.year ?? ''}</span></p>
+                <div className={styles.genres}>{g.genres.map((x) => <Icon key={x} name={`genre-${x}`} size={48} label={x} />)}</div>
+                <p className={styles.gameTitle}><span className="t-title-semi-bold-36">{g.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{g.year ?? ''}</span></p>
                 <dl className={styles.card}>
                   <div><dt className="t-title-semi-bold-24">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={22} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">platform:</dt><dd className="t-note-semi-bold-16">{e.platform ?? '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">duration:</dt><dd className="t-note-semi-bold-16">{e.hours ? `${e.hours} hours` : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-24">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={24} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-24">platform:</dt><dd className="t-note-bold-24">{e.platform ?? '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-24">duration:</dt><dd className="t-note-bold-24">{e.hours ? `${e.hours} hours` : '–'}</dd></div>
                 </dl>
               </div>
               <article className={styles.entry}>
@@ -84,16 +93,17 @@ export default function EntryDetail({ params }) {
                 </div>
                 {e.media?.length > 0 && (
                   <div>
-                    <p className="t-note-semi-bold-12">media</p>
+                    <p className="t-note-semi-bold-16">media</p>
                     <div className={styles.media}>{e.media.map((m) => <img key={m} src={m} alt="" />)}</div>
                   </div>
                 )}
               </article>
             </div>
-            <p className={`t-note-semi-bold-12 ${styles.muted}`}>tip: use ↑ ↓ to move between entries</p>
           </section>
         </div>
       </main>
+      <LogButton onClick={() => setLogging(true)} />
+      {logging && <LogEntryModal onClose={() => setLogging(false)} />}
       {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
   );
