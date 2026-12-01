@@ -13,13 +13,17 @@
 :global(button:hover) > .tactical .t1 { transform: scale(10); }
 :global(button:hover) > .tactical .t2 { opacity: 1; transform: none; }
 
-/* simulation: the blades spin a quarter turn */
-:global(button:hover) > .simulation .s1 { transform: rotate(90deg); }
+/* simulation (figma hover): the blades turn 180° while zooming 10× through their centre,
+   clipped to the 53.3px inner frame */
+:global(button:hover) > .simulation .s1 { transform: rotate(180deg) scale(10); }
 
-/* combat: the two halves flip, >< becomes <> */
-:global(button:hover) > .combat .cl { transform: scaleX(-1); }
-:global(button:hover) > .combat .cr { transform: scaleX(-1); }
-.combat .cl { transform-origin: 18.3px 32px; } .combat .cr { transform-origin: 45.3px 32px; }
+/* combat (figma button/genre combat hover, smart animate 300ms ease-out):
+   the > slides right and the < slides left, past each other and out of the frame,
+   while a fresh > enters from the left edge and a fresh < from the right */
+.combat .clIn { transform: translateX(-32px); } .combat .crIn { transform: translateX(32px); }
+:global(button:hover) > .combat .cl { transform: translateX(59px); }
+:global(button:hover) > .combat .cr { transform: translateX(-59px); }
+:global(button:hover) > .combat .clIn, :global(button:hover) > .combat .crIn { transform: none; }
 
 /* arcade (4 frames × 180ms) and tabletop (5 frames × 150ms) loop while hovered */
 .frame { opacity: 0; transition: none !important; }

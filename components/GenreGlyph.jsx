@@ -29,10 +29,13 @@ export default function GenreGlyph({ genre, size = 64 }) {
       return svg(<><path className={styles.a1} d={CHEVRON(9.72)} /><path className={styles.a2} d={CHEVRON(31)} /><path className={styles.a3} d={CHEVRON(64)} /></>);
     case 'tactical': // the mark zooms through and comes back inverted
       return svg(<><path className={styles.t1} d={TACTICAL} /><path className={styles.t2} d={TACTICAL_IN} /></>);
-    case 'simulation': // the blades spin a quarter turn
-      return svg(<path className={styles.s1} d={SIM} />);
-    case 'combat': // the two halves flip: >< becomes <>
-      return svg(<><path className={styles.cl} d={COMBAT_L} /><path className={styles.cr} d={COMBAT_R} /></>);
+    case 'simulation': // figma hover: the blades turn 180° and zoom 10× through the 53.3px inner frame
+      return svg(<path className={styles.s1} d={SIM} />, styles.inset);
+    case 'combat': // figma hover: the > and < clash, slide past each other and out, a fresh pair slides in
+      return svg(<>
+        <path className={styles.cl} d={COMBAT_L} /><path className={styles.cr} d={COMBAT_R} />
+        <path className={styles.clIn} d={COMBAT_L} /><path className={styles.crIn} d={COMBAT_R} />
+      </>);
     case 'arcade': // the d-pad gets pressed in a loop
       return svg(<><path className={styles.rest} d={ARCADE_REST} />{ARCADE.map((d, i) => <path key={i} className={`${styles.frame} ${styles['f' + i]}`} d={d} />)}</>, styles.loop4);
     case 'tabletop': // the die rolls through its faces
