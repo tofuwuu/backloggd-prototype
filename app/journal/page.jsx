@@ -149,7 +149,7 @@ export default function JournalList() {
         )}
       </main>
       <Footer />
-      <LogButton onClick={() => setLogging(true)} />
+      <LogButton open={logging} onClick={() => setLogging((x) => !x)} />
       {logging && <LogEntryModal onClose={() => setLogging(false)} />}
     </>
   );

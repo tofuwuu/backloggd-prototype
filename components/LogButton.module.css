@@ -1,8 +1,12 @@
 .button { white-space: nowrap;
-  position: fixed; right: 51px; bottom: 51px; z-index: 20;
+  position: fixed; right: 51px; bottom: 51px; z-index: 31; /* above the log modal, so it stays put while it's open */
   width: 88px; height: 88px; border-radius: var(--radius-full);
   display: grid; place-items: center;
   background: var(--brand-lavender); color: var(--icon-dark);
-  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition: background 300ms var(--ease), box-shadow 300ms var(--ease);
 }
-.button:hover { box-shadow: 0 0 24px 4px var(--brand-lavender); transform: scale(1.04); }
+.button svg { transition: transform 300ms var(--ease); }
+/* figma button/log state=hover (smart animate 300ms ease-out) */
+.button:hover, .button[aria-expanded='true'] { background: var(--lavender-300); box-shadow: 0 0 10px 2px var(--brand-lavender); }
+.button:hover svg, .button[aria-expanded='true'] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .button svg { transition: none; } }

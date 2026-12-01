@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Icon from '../Icon';
 import { TODAY, shortDate } from '@/lib/today';
@@ -14,7 +13,8 @@ const played = (iso) => {
 };
 
 // "your shelf": a turning row of shelf cards. Auto-advances; pause, or click a side card to bring it forward.
-export default function Shelf({ items, start = 0, justAdded }) {
+// Clicking the front card opens log entry for that game.
+export default function Shelf({ items, start = 0, justAdded, onLog }) {
   const [active, setActive] = useState(start);
   const [paused, setPaused] = useState(false);
   const n = items.length;
@@ -46,7 +46,7 @@ export default function Shelf({ items, start = 0, justAdded }) {
             return (
               <div key={it.game.id} className={`${styles.slot} ${it.game.id === justAdded ? styles.arrive : ''}`} data-d={a > 2 ? 'far' : d}
                 aria-hidden={a > 2}>
-                <ShelfCard it={it} p={p} front={d === 0} onPick={() => setActive(i)} />
+                <ShelfCard it={it} p={p} front={d === 0} onPick={() => setActive(i)} onLog={() => { setPaused(true); onLog?.(it.game); }} />
               </div>
             );
           })}
@@ -60,7 +60,7 @@ export default function Shelf({ items, start = 0, justAdded }) {
   );
 }
 
-function ShelfCard({ it, p, front, onPick }) {
+function ShelfCard({ it, p, front, onPick, onLog }) {
   const { game, status } = it;
   const inner = (
     <>
@@ -77,6 +77,7 @@ function ShelfCard({ it, p, front, onPick }) {
     </>
   );
   return front
-    ? <Link href={`/game/${game.id}`} className={styles.card} aria-label={`${game.title}, ${status}`}>{inner}</Link>
+    // front card: clicking it opens log entry for that game (step 2)
+    ? <button className={styles.card} onClick={onLog} aria-label={`log ${game.title}, ${status}`}>{inner}</button>
     : <button className={styles.card} onClick={onPick} tabIndex={-1} aria-label={`show ${game.title}`}>{inner}</button>;
 }

@@ -4,15 +4,15 @@
   animation: fade var(--dur) var(--ease);
 }
 .modal {
-  /* sits bottom-right, lined up with the floating log button it opens from */
-  position: absolute; right: 51px; bottom: clamp(16px, calc((100vh - 664px) / 2), 51px);
+  /* figma: overlay sits up-left of button/log (offset -514, -664), so the + stays visible.
+     right = 51 + 88; bottom drops on short windows so the modal still fits */
+  position: absolute; right: 139px; bottom: clamp(16px, calc(100vh - 664px - 16px), 139px);
   width: 514px; height: 664px; max-height: calc(100vh - 32px);
   display: flex; flex-direction: column; gap: var(--space-24);
   padding: var(--space-32); overflow: visible;
   background: var(--background-surface);
-  box-shadow: 0 16px 48px rgb(0 0 0 / 0.5);
-  transform-origin: bottom right;
-  animation: rise var(--dur) var(--ease);
+  box-shadow: inset 0 0 0 1px var(--brand-lavender);
+  animation: fade 300ms var(--ease);
   view-transition-name: log-sheet;
 }
 .header { display: flex; align-items: center; gap: var(--space-16); }
@@ -54,7 +54,6 @@
 .titleRow { display: flex; align-items: flex-end; gap: 6px; view-transition-name: log-game-title; width: fit-content; }
 
 @keyframes fade { from { opacity: 0; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .backdrop, .modal { animation: none; } }
 
 .form { flex: 1; overflow: visible; margin: 0 calc(-1 * var(--space-8)); padding: 0 var(--space-8) var(--space-8); }
@@ -68,4 +67,4 @@
 /* short screens: the form scrolls inside the modal, footer stays pinned */
 @media (max-height: 760px) { .modal { overflow: hidden; } .form { overflow-y: auto; } }
 
-@media (max-width: 600px) { .modal { right: 8px; left: 8px; width: auto; } }
+@media (max-width: 700px) { .modal { right: 8px; left: 8px; width: auto; bottom: 147px; } }

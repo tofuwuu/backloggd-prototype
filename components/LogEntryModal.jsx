@@ -11,6 +11,7 @@ import Field from './inputs/Field';
 import Upload from './inputs/Upload';
 import Button from './Button';
 import { navigateWithTransition } from '@/lib/viewTransition';
+import { useApp } from './AppState';
 import styles from './LogEntryModal.module.css';
 
 export default function LogEntryModal({ onClose, onLogged, draft }) {
@@ -19,11 +20,15 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const [query, setQuery] = useState('');
   const dialog = useRef(null);
   const router = useRouter();
+  const { entries } = useApp();
+  // real numbers from your journal: the next log number, and hours already logged for this game
+  const nextLog = Math.max(0, ...entries.map((e) => e.log || 0)) + 1;
+  const hoursSoFar = game ? entries.filter((e) => e.gameId === game.id).reduce((t, e) => t + (Number(e.hours) || 0), 0) : 0;
   const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: '1', quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
   const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
   const submit = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
-    sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [] }));
+    sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [], logNumber: nextLog }));
     // the sheet grows into the editor; cover and title glide to the sidebar
     navigateWithTransition(router, '/journal/new', '[data-editor]');
   };
@@ -55,7 +60,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
           )}
           <div className={styles.titles}>
             <span className="t-note-semi-bold-12">step {step} of 2</span>
-            <h2 id="log-title" className="t-title-semi-bold-24">{step === 1 ? 'log entry' : 'log #03'}</h2>
+            <h2 id="log-title" className="t-title-semi-bold-24">{step === 1 ? 'log entry' : `log #${String(nextLog).padStart(2, '0')}`}</h2>
           </div>
           <button className={styles.iconBtn} onClick={onClose} aria-label="close">
             <Icon name="close" size={36} />
@@ -97,7 +102,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
                 <img src={game.cover} alt="" />
                 <div>
                   <p className={styles.titleRow}><span className="t-title-semi-bold-24">{game.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{game.year ?? ''}</span></p>
-                  <p className="t-note-semi-bold-12">12 hrs logged so far</p>
+                  <p className="t-note-semi-bold-12">{hoursSoFar ? `${hoursSoFar} ${hoursSoFar === 1 ? 'hr' : 'hrs'} logged so far` : 'first log for this game'}</p>
                 </div>
               </div>
 

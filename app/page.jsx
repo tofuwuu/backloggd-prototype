@@ -53,7 +53,8 @@ export default function Home() {
     <>
       <Header />
       <main className={`page ${styles.main}`}>
-        <Shelf items={shelf} start={justAdded ? 0 : home.shelf.start} justAdded={justAdded} />
+        <Shelf items={shelf} start={justAdded ? 0 : home.shelf.start} justAdded={justAdded}
+          onLog={(g) => { setReopen({ gameId: g.id }); setLogging(true); }} />
         <div className={styles.sections}>
           {home.order.map((key) => (
             <Fragment key={key}>
@@ -65,8 +66,8 @@ export default function Home() {
       </main>
       <Footer />
 
-      <LogButton onClick={() => setLogging(true)} />
-      {logging && <LogEntryModal draft={reopen} onClose={() => { setLogging(false); setReopen(null); }} onLogged={onLogged} />}
+      <LogButton open={logging} onClick={() => { if (logging) { setLogging(false); setReopen(null); } else setLogging(true); }} />
+      {logging && <LogEntryModal key={reopen?.gameId || 'new'} draft={reopen} onClose={() => { setLogging(false); setReopen(null); }} onLogged={onLogged} />}
       {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
   );

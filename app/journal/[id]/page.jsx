@@ -102,7 +102,7 @@ export default function EntryDetail({ params }) {
           </section>
         </div>
       </main>
-      <LogButton onClick={() => setLogging(true)} />
+      <LogButton open={logging} onClick={() => setLogging((x) => !x)} />
       {logging && <LogEntryModal onClose={() => setLogging(false)} />}
       {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>

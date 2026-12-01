@@ -12,6 +12,7 @@ import Rating from '@/components/inputs/Rating';
 import { Stars } from '@/components/home/Sections';
 import { useApp } from '@/components/AppState';
 import { getGame, reviewsFor } from '@/lib/data';
+import { avatarFor } from '@/lib/avatars';
 import styles from './game.module.css';
 
 const STAT_ROWS = [['plays', 'Plays', 'game'], ['playing', 'Playing', 'play-line'], ['backlogs', 'Backlogs', 'backlog'], ['wishlists', 'Wishlists', 'wishlist'], ['ratings', 'Ratings', 'star-solid']];
@@ -210,7 +211,7 @@ export default function GamePage({ params }) {
       </main>
       <Footer />
 
-      <LogButton onClick={() => setLogging(true)} />
+      <LogButton open={logging} onClick={() => setLogging((x) => !x)} />
       {logging && <LogEntryModal draft={{ gameId: g.id }} onClose={() => setLogging(false)}
         onLogged={(game, log) => { setStatus(game.id, log.status); say(`logged · ${game.title} · ${log.status}`); }} />}
       {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
@@ -235,7 +236,7 @@ function Review({ r, game }) {
   const [open, setOpen] = useState(false);
   return (
     <article className={styles.lrg}>
-      <img src="/game/cr-avatar.jpg" alt="" className={styles.avatar} />
+      <img src={avatarFor(r.user)} alt="" className={styles.avatar} />
       <div className={styles.lrgBody}>
         <p className={styles.line}><span className={`t-note-semi-bold-16 ${styles.statusChip} ${styles[r.status]}`}>{r.status}</span><span className={`t-note-semi-bold-16 ${styles.secondary}`}>on {r.platform}</span></p>
         <div className={styles.stack8}>
