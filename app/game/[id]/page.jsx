@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { use, useState } from 'react';
+import { use, useState, useRef, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Icon from '@/components/Icon';
@@ -25,6 +25,23 @@ export default function GamePage({ params }) {
   const [logging, setLogging] = useState(false);
   const [myRating, setMyRating] = useState(null);
   const [liked, setLiked] = useState(false);
+  // sticky sidebar: pin at the top when it fits the window, otherwise let it
+  // scroll until its bottom edge reaches the window's bottom and pin it there
+  const sideRef = useRef(null);
+  useEffect(() => {
+    const el = sideRef.current;
+    if (!el) return;
+    const fit = () => {
+      const designed = 107 + 29 - 156; // figma: poster sits 29px under the header
+      const bottomFit = window.innerHeight - el.offsetHeight - 48;
+      el.style.setProperty('--side-top', `${Math.min(designed, bottomFit)}px`);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener('resize', fit);
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, [id]);
   const [tabPick, setTab] = useState(null);
   const [toast, setToast] = useState(null);
   if (!g) return <><Header /><main className="page"><p>Game not found.</p></main></>;
@@ -45,7 +62,7 @@ export default function GamePage({ params }) {
         <img src={g.hero || g.cover} alt="" />
       </div>
       <main className={`page ${styles.main}`} key={`m-${g.id}`}>
-        <aside className={styles.side}>
+        <aside ref={sideRef} className={styles.side}>
           <div className={styles.sideTop}>
             <div className={styles.poster}><img src={g.poster || g.cover} alt={g.title} /></div>
             <div className={styles.actions}>
