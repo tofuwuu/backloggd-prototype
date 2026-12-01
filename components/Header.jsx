@@ -9,10 +9,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={`page ${styles.inner}`}>
         <Link href="/" className={styles.logo} aria-label="backloggd home">
-          <span className={styles.mark} aria-hidden="true">
-            <i /><i /><i /><i /><i />
-          </span>
-          <span className={`t-title-semi-bold-24 ${styles.word}`}>back<br />loggd</span>
+          <img src="/logo.svg" alt="" width={180} height={79} className={styles.logoImg} />
         </Link>
         <nav className={styles.nav}>
           <Link href="/journal" className="t-title-semi-bold-24">journal</Link>
