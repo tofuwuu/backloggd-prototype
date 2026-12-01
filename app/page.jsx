@@ -61,7 +61,7 @@ export default function Home() {
             <a href="#" className="t-title-semi-bold-underline-24">see all</a>
           </div>
           <div className={styles.row}>
-            {recentlyLogged.slice(0, 6).map((g) => <GameCard key={g.id} game={g} />)}
+            {recentlyLogged.slice(0, 6).map((g) => <GameCard key={g.id} game={g} href={`/game/${g.id}`} />)}
           </div>
         </section>
       </main>

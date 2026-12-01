@@ -1,4 +1,6 @@
+'use client';
 import Icon from './Icon';
+import AskAi from './AskAi';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -21,6 +23,7 @@ export default function Header() {
           <Icon name="search" />
         </label>
         <div className={styles.actions}>
+          <AskAi size="sm" />
           <button aria-label="profile" className={styles.avatar}>k</button>
         </div>
       </div>

@@ -1,5 +1,7 @@
 import '@/styles/tokens.css';
 import './globals.css';
+import { AppState } from '@/components/AppState';
+import AiPanel from '@/components/ai/AiPanel';
 
 export const metadata = {
   title: 'backloggd — prototype',
@@ -17,7 +19,12 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&family=Funnel+Sans:ital,wght@0,400;0,600;1,600&family=Geist+Mono:wght@600&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppState>
+          <AiPanel />
+          <div className="app">{children}</div>
+        </AppState>
+      </body>
     </html>
   );
 }

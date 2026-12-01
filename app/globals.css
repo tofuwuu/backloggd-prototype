@@ -19,3 +19,8 @@ input { font: inherit; color: inherit; }
 @media (max-width: 1024px) { .page { padding: 0 var(--space-32); } }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the AI panel docks left and pushes the page over (1440+); below that it slides over the page */
+.app { transition: margin-left var(--dur) var(--ease); }
+body.ai-open .app { margin-left: 528px; }
+@media (max-width: 1440px) { body.ai-open .app { margin-left: 0; } }

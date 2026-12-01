@@ -162,7 +162,7 @@
       "title": "control resonant",
       "studio": "Remedy Entertainment",
       "year": 2026,
-      "releaseDate": "2026-09-24",
+      "releaseDate": "Sep 24, 2026",
       "genres": [
         "adventure",
         "combat"
@@ -180,7 +180,19 @@
         "backlogs": 7100,
         "wishlists": 7100,
         "ratings": 7100
-      }
+      },
+      "hero": "/heroes/control-resonant.jpg",
+      "trailer": "/heroes/control-resonant-trailer.jpg",
+      "ratings": "2.8k",
+      "hours": 20,
+      "platforms": [
+        "windows pc",
+        "mac",
+        "playstation 5",
+        "xbox series x | s"
+      ],
+      "about": "Explore a warped Manhattan on the brink of paranatural annihilation in this action RPG. Unleash Dylan Faden's powers as he fights for his humanity against a reality-bending cosmic threat.",
+      "usersSay": "Players love the switch to fast melee combat and the strange version of New York. Some miss the original's gunplay, and a few found the late game's difficulty uneven."
     },
     {
       "id": "call-of-duty-modern-warfare-4",
@@ -299,6 +311,107 @@
         "adventure"
       ],
       "cover": "/covers/lies-of-p.jpg"
+    },
+    {
+      "id": "control",
+      "title": "control",
+      "studio": "Remedy Entertainment",
+      "year": 2019,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/control.jpg",
+      "hours": 12,
+      "rating": 4.3,
+      "ratings": "9.6k",
+      "platforms": [
+        "windows pc",
+        "playstation 5",
+        "xbox series x | s"
+      ],
+      "about": "Jesse Faden takes over a secret government agency inside a building that rearranges itself, fighting with telekinesis and a shape-shifting service weapon."
+    },
+    {
+      "id": "devil-may-cry-5",
+      "title": "devil may cry 5",
+      "studio": "Capcom",
+      "year": 2019,
+      "releaseDate": "Mar 8, 2019",
+      "genres": [
+        "combat",
+        "arcade"
+      ],
+      "cover": "/covers/devil-may-cry-5.jpg",
+      "hero": "/heroes/devil-may-cry-5.jpg",
+      "hours": 15,
+      "rating": 4.4,
+      "ratings": "11.2k",
+      "platforms": [
+        "windows pc",
+        "playstation 5",
+        "xbox series x | s"
+      ],
+      "about": "Nero, Dante and V take on a demon invasion in a ruined city, each with their own way to fight. Chain combos, earn style ranks and take on huge bosses."
+    },
+    {
+      "id": "alan-wake",
+      "title": "alan wake",
+      "studio": "Remedy Entertainment",
+      "year": 2010,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/alan-wake.jpg",
+      "hours": 11,
+      "rating": 4.0,
+      "ratings": "6.8k",
+      "platforms": [
+        "windows pc",
+        "xbox series x | s"
+      ],
+      "about": "A writer searches a small mountain town for his missing wife while the story he can't remember writing comes true around him."
+    },
+    {
+      "id": "hi-fi-rush",
+      "title": "hi-fi rush",
+      "studio": "Tango Gameworks",
+      "year": 2023,
+      "genres": [
+        "combat",
+        "arcade"
+      ],
+      "cover": "/covers/hi-fi-rush.jpg",
+      "hours": 10,
+      "rating": 4.5,
+      "ratings": "7.4k",
+      "platforms": [
+        "windows pc",
+        "playstation 5",
+        "xbox series x | s"
+      ],
+      "about": "A wannabe rockstar fights a robot corporation, and every attack lands on the beat of the music."
+    },
+    {
+      "id": "prey",
+      "title": "prey",
+      "studio": "Arkane Studios",
+      "year": 2017,
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/covers/prey.jpg",
+      "hours": 16,
+      "rating": 4.2,
+      "ratings": "5.9k",
+      "platforms": [
+        "windows pc",
+        "playstation 4",
+        "xbox one"
+      ],
+      "about": "You wake up on a space station overrun by shape-shifting aliens and learn to use their powers against them."
     }
   ],
   "recentlyLogged": [
@@ -359,5 +472,67 @@
       "stardew-valley",
       "baldurs-gate-3"
     ]
+  },
+  "reviews": {
+    "_comment": "Placeholder reviews and friends for the loggd ai demo.",
+    "devil-may-cry-5": [
+      {
+        "user": "juno",
+        "stars": 5,
+        "status": "completed",
+        "platform": "playstation 5",
+        "text": "Took three weekends and I'd do it again. Once Dante's style switching clicked, every fight felt like a little dance."
+      },
+      {
+        "user": "kat_m",
+        "stars": 4.5,
+        "status": "completed",
+        "platform": "windows pc",
+        "text": "Combat is the best in the genre. The story is there to get you to the next boss, and that's fine."
+      },
+      {
+        "user": "elias.plays",
+        "stars": 4,
+        "status": "playing",
+        "platform": "xbox series x | s",
+        "text": "V is weird to learn but by mission 10 I was hooked. Replaying on son of sparda next."
+      }
+    ],
+    "control-resonant": [
+      {
+        "user": "nova.sav",
+        "stars": 4.5,
+        "status": "completed",
+        "platform": "playstation 5",
+        "text": "The melee shift works. Throwing a taxi at a hiss swarm never gets old."
+      },
+      {
+        "user": "juno",
+        "stars": 4,
+        "status": "playing",
+        "platform": "windows pc",
+        "text": "Manhattan zones are gorgeous. Boss fights are the highlight so far."
+      },
+      {
+        "user": "kat_m",
+        "stars": 3.5,
+        "status": "completed",
+        "platform": "windows pc",
+        "text": "Loved the world, missed the service weapon. Difficulty spikes near the end."
+      }
+    ]
+  },
+  "friendsJournals": {
+    "devil-may-cry-5": {
+      "user": "juno",
+      "entries": 6,
+      "rating": 5,
+      "title": "entry 4: it finally clicked",
+      "body": "Third weekend in. I stopped mashing and started learning Dante's style switching, and the fights finally make sense. Took the Cavaliere boss on my first try after that. Next run is on son of sparda.",
+      "status": "completed",
+      "platform": "playstation 5",
+      "hours": "15",
+      "date": "12/06/2026"
+    }
   }
 }

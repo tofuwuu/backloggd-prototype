@@ -1,0 +1,19 @@
+'use client';
+import { createContext, useContext, useState } from 'react';
+
+// App-wide state that has to survive page changes: the AI panel (open + conversation) and game statuses.
+const Ctx = createContext(null);
+export const useApp = () => useContext(Ctx);
+
+export function AppState({ children }) {
+  const [aiOpen, setAiOpen] = useState(false);
+  const [chat, setChat] = useState([]);       // rendered messages
+  const [step, setStep] = useState('start');  // where we are in the script
+  const [statuses, setStatuses] = useState({}); // gameId → status (e.g. wishlist)
+  const value = {
+    aiOpen, setAiOpen, chat, setChat, step, setStep,
+    statuses, setStatus: (id, s) => setStatuses((x) => ({ ...x, [id]: s })),
+    resetAi: () => { setChat([]); setStep('start'); },
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

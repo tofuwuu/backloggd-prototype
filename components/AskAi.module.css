@@ -1,0 +1,10 @@
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: var(--radius-full); color: var(--text-dark);
+  background: linear-gradient(135deg, var(--lavender-300), var(--lavender-500) 60%, var(--violet-300));
+  box-shadow: 0 0 10px rgb(208 173 249 / 0.5);
+  transition: box-shadow var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.btn svg path { fill: var(--text-dark); }
+.lg { height: var(--size-button-lg); padding: 6px 12px 6px 18px; }
+.sm { height: var(--size-button-sm); padding: 4px 8px 4px 12px; }
+.btn:hover { filter: brightness(1.08); box-shadow: inset 0 0 0 1px var(--lavender-100), 0 0 20px 2px var(--brand-lavender), inset 0 0 12px var(--brand-lavender); }

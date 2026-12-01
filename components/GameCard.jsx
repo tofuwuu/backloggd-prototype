@@ -2,11 +2,12 @@ import Icon from './Icon';
 import styles from './GameCard.module.css';
 
 // card/default-game: cover + genre icons; hover = lavender inner glow (from Figma)
-export default function GameCard({ game, size = 260, onClick, showGenres = true }) {
-  const Tag = onClick ? 'button' : 'div';
+export default function GameCard({ game, size = 260, onClick, href, showGenres = true }) {
+  const Tag = href ? 'a' : onClick ? 'button' : 'div';
+  const linked = href || onClick;
   return (
-    <Tag className={styles.card} style={{ width: size, height: size }} onClick={onClick} aria-label={onClick ? game.title : undefined}>
-      <img src={game.cover} alt={onClick ? '' : game.title} className={styles.cover} />
+    <Tag className={styles.card} style={{ width: size, height: size }} onClick={onClick} href={href} aria-label={linked ? game.title : undefined}>
+      <img src={game.cover} alt={linked ? '' : game.title} className={styles.cover} />
       {showGenres && (
         <span className={styles.genres}>
           {game.genres.slice(0, 3).map((g) => <Icon key={g} name={`genre-${g}`} size={24} label={g} />)}
