@@ -1,0 +1,61 @@
+.section { display: flex; flex-direction: column; gap: var(--space-24); }
+.head { display: flex; align-items: center; justify-content: space-between; }
+.head h2 { margin: 0; }
+.seeAll { color: var(--text-light); transition: color var(--dur-fast) var(--ease); }
+.seeAll:hover { color: var(--brand-lavender); }
+
+.stage {
+  position: relative; height: 482px; overflow: hidden; border-radius: 24px;
+  border: 1px solid var(--lavender-400); background: linear-gradient(180deg, #0a080d 0%, #473d57 100%);
+}
+.title, .count { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--text-light); z-index: 5; }
+.title { top: 30px; }
+.count { bottom: 22px; }
+
+.ring { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 45%; }
+.slot {
+  position: absolute; left: 50%; top: 72px; width: 348px; height: 345px; margin-left: -174px;
+  transition: transform 700ms var(--ease), opacity 500ms var(--ease), filter 700ms var(--ease);
+  transform-style: preserve-3d;
+}
+.slot[data-d='0'] { transform: none; z-index: 4; }
+.slot[data-d='-1'] { transform: translateX(-385px) translateZ(-150px) rotateY(24deg); z-index: 3; filter: brightness(0.85); }
+.slot[data-d='1'] { transform: translateX(385px) translateZ(-150px) rotateY(-24deg); z-index: 3; filter: brightness(0.85); }
+.slot[data-d='-2'] { transform: translateX(-600px) translateZ(-380px) rotateY(58deg); z-index: 2; filter: brightness(0.6); }
+.slot[data-d='2'] { transform: translateX(600px) translateZ(-380px) rotateY(-58deg); z-index: 2; filter: brightness(0.6); }
+.slot[data-d='far'] { transform: translateZ(-800px); opacity: 0; pointer-events: none; }
+
+.card { position: relative; display: block; width: 100%; height: 100%; padding: 0; color: inherit; text-decoration: none; }
+.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card::after { content: ''; position: absolute; inset: 0; box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease); pointer-events: none; }
+.card:hover::after { opacity: 1; }
+
+.genres { position: absolute; top: 0; left: 0; display: flex; }
+.played {
+  position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  padding: 6px 8px; background: var(--genre-arcade); color: var(--text-dark);
+}
+.date { font-family: var(--font-mono); font-weight: 600; font-size: 10px; line-height: 10px; }
+.bottom { position: absolute; left: 4px; right: 6px; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
+.meta { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.status { padding: 2px 6px; background: var(--c); color: var(--text-light); }
+.playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }
+.abandoned { --c: var(--status-abandoned); } .wishlist { --c: var(--status-wishlist); } .backlog { --c: var(--status-backlog); }
+.name { padding: 4px 8px; background: var(--genre-arcade); color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 290px; }
+.go { width: 38px; height: 38px; flex: none; margin-bottom: 0; display: grid; place-items: center; background: var(--genre-arcade); color: var(--text-dark); }
+
+.pause {
+  position: absolute; left: 34px; bottom: 34px; z-index: 5; width: 48px; height: 48px; border-radius: var(--radius-full);
+  display: grid; place-items: center; background: var(--brand-lavender); color: var(--text-dark);
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.pause:hover { background: var(--lavender-200); box-shadow: 0 0 10px 2px var(--brand-lavender); }
+
+/* a game you just logged drops onto the shelf */
+.arrive .card { animation: arrive 900ms var(--ease) both; }
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(-120px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(8px) scale(1.02); box-shadow: 0 0 32px var(--brand-lavender); }
+  100% { transform: none; box-shadow: 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .slot { transition: none; } .arrive .card { animation: none; } }

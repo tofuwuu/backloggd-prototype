@@ -123,7 +123,7 @@
         "combat",
         "adventure"
       ],
-      "cover": "/covers/resident-evil-2.jpg"
+      "cover": "/home/resident-evil-2.jpg"
     },
     {
       "id": "hollow-knight-silksong",
@@ -134,7 +134,7 @@
         "adventure",
         "combat"
       ],
-      "cover": "/covers/hollow-knight-silksong.jpg"
+      "cover": "/home/hollow-knight-silksong.jpg"
     },
     {
       "id": "resident-evil-4",
@@ -167,7 +167,7 @@
         "adventure",
         "combat"
       ],
-      "cover": "/covers/control-resonant.jpg",
+      "cover": "/home/control-resonant.jpg",
       "rating": 4.2,
       "_placeholder": [
         "releaseDate",
@@ -278,7 +278,7 @@
         "tactical",
         "adventure"
       ],
-      "cover": "/covers/baldurs-gate-3.jpg"
+      "cover": "/home/baldurs-gate-3.jpg"
     },
     {
       "id": "stardew-valley",
@@ -288,7 +288,7 @@
       "genres": [
         "simulation"
       ],
-      "cover": "/covers/stardew-valley.jpg"
+      "cover": "/home/stardew-valley.jpg"
     },
     {
       "id": "red-dead-redemption-2",
@@ -299,7 +299,7 @@
         "adventure",
         "combat"
       ],
-      "cover": "/covers/red-dead-redemption-2.jpg"
+      "cover": "/home/red-dead-redemption-2.jpg"
     },
     {
       "id": "lies-of-p",
@@ -310,7 +310,7 @@
         "combat",
         "adventure"
       ],
-      "cover": "/covers/lies-of-p.jpg"
+      "cover": "/home/lies-of-p.jpg"
     },
     {
       "id": "control",
@@ -342,7 +342,7 @@
         "combat",
         "arcade"
       ],
-      "cover": "/covers/devil-may-cry-5.jpg",
+      "cover": "/home/devil-may-cry-5.jpg",
       "hero": "/heroes/devil-may-cry-5.jpg",
       "hours": 15,
       "rating": 4.4,

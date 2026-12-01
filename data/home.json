@@ -1,0 +1,751 @@
+{
+ "_readme": "Home feed, copied 1:1 from the Figma frame 0.0.0 Home (Week 13 page). Images in /public/home were exported from that frame.",
+ "shelf": {
+  "title": "your shelf",
+  "items": [
+   {
+    "id": "control-resonant",
+    "status": "playing",
+    "lastPlayed": "2026-12-09"
+   },
+   {
+    "id": "baldurs-gate-3",
+    "status": "shelved",
+    "lastPlayed": "2026-11-26"
+   },
+   {
+    "id": "hollow-knight-silksong",
+    "status": "playing",
+    "lastPlayed": "2026-12-10"
+   },
+   {
+    "id": "stardew-valley",
+    "status": "playing",
+    "lastPlayed": "2026-12-07"
+   },
+   {
+    "id": "elden-ring",
+    "status": "completed",
+    "lastPlayed": "2026-11-30"
+   },
+   {
+    "id": "hades",
+    "status": "playing",
+    "lastPlayed": "2026-12-05"
+   },
+   {
+    "id": "lies-of-p",
+    "status": "abandoned",
+    "lastPlayed": "2026-11-22"
+   },
+   {
+    "id": "red-dead-redemption-2",
+    "status": "playing",
+    "lastPlayed": "2026-11-18"
+   },
+   {
+    "id": "resident-evil-2",
+    "status": "playing",
+    "lastPlayed": "2026-12-12"
+   },
+   {
+    "id": "devil-may-cry-5",
+    "status": "wishlist",
+    "lastPlayed": null
+   }
+  ],
+  "start": 2
+ },
+ "activity": {
+  "title": "friends activity",
+  "items": [
+   {
+    "user": "5tet",
+    "avatar": "/home/av-5tet.jpg",
+    "action": "reviewed",
+    "game": "World of Warcraft: Forever",
+    "art": "/home/act-wow.jpg",
+    "date": "12.10.26",
+    "badge": "star-line",
+    "badgeColor": "playing"
+   },
+   {
+    "user": "shynamu",
+    "avatar": "/home/av-shynamu.jpg",
+    "action": "favorited",
+    "game": "Wuthering Waves (2024)",
+    "art": "/home/act-wuthering-waves.jpg",
+    "date": "12.10.26",
+    "badge": "heart",
+    "badgeColor": "playing"
+   },
+   {
+    "user": "discidia",
+    "avatar": "/home/av-discidia.jpg",
+    "action": "completed",
+    "game": "Hollow Knight (2017)",
+    "gameId": "hollow-knight",
+    "art": "/home/act-hollow-knight.jpg",
+    "date": "12.10.26",
+    "badge": "mastered",
+    "badgeColor": "completed"
+   },
+   {
+    "user": "shaniuhhh",
+    "avatar": "/home/av-shaniuhhh.jpg",
+    "action": "logged",
+    "game": "Potion Craft Alchemist Simulator",
+    "art": "/home/act-potion-craft.jpg",
+    "date": "12.10.26",
+    "badge": "journal",
+    "badgeColor": "playing"
+   }
+  ]
+ },
+ "genres": {
+  "title": "browse by genre",
+  "items": [
+   "arcade",
+   "adventure",
+   "combat",
+   "simulation",
+   "tabletop",
+   "tactical"
+  ]
+ },
+ "hiddenGems": {
+  "title": "hidden gems for arcade fans",
+  "items": [
+   {
+    "title": "cuphead",
+    "by": "StudioMDHR",
+    "year": 2017,
+    "rating": 4.5,
+    "count": "9.8k",
+    "about": "A 1930s cartoon brought to life, one brutally hard boss fight at a time. Every frame is hand-drawn, and every loss teaches you something.",
+    "genres": [
+     "arcade",
+     "combat"
+    ],
+    "art": "/home/gem-cuphead.jpg"
+   },
+   {
+    "title": "celeste",
+    "by": "Maddy Makes Games",
+    "year": 2018,
+    "rating": 4.6,
+    "count": "11.2k",
+    "about": "Climb a mountain that doesn't want to be climbed. Tight, forgiving platforming wrapped around a quiet story about anxiety and self-doubt.",
+    "genres": [
+     "arcade",
+     "adventure"
+    ],
+    "art": "/home/gem-celeste.jpg"
+   },
+   {
+    "title": "hades",
+    "id": "hades",
+    "by": "Supergiant Games",
+    "year": 2020,
+    "rating": 4.7,
+    "count": "15.1k",
+    "about": "Fight your way out of the underworld, again and again. Every run gets stronger, and every death moves the story forward.",
+    "genres": [
+     "arcade",
+     "combat"
+    ],
+    "art": "/home/gem-hades.jpg"
+   }
+  ]
+ },
+ "clips": {
+  "title": "trending clips",
+  "items": [
+   {
+    "user": "juno",
+    "date": "dec 11, 2026",
+    "game": "celeste",
+    "likes": 128,
+    "comments": 12,
+    "art": "/home/clip-celeste.jpg"
+   },
+   {
+    "user": "kat_m",
+    "date": "dec 10, 2026",
+    "game": "hades",
+    "gameId": "hades",
+    "likes": 342,
+    "comments": 41,
+    "art": "/home/clip-hades.jpg"
+   },
+   {
+    "user": "elias.plays",
+    "date": "dec 10, 2026",
+    "game": "elden ring",
+    "gameId": "elden-ring",
+    "likes": 97,
+    "comments": 8,
+    "art": "/home/clip-elden-ring.jpg"
+   },
+   {
+    "user": "nova.sav",
+    "date": "dec 9, 2026",
+    "game": "rocket league",
+    "likes": 56,
+    "comments": 5,
+    "art": "/home/clip-rocket-league.jpg"
+   }
+  ]
+ },
+ "reviews": {
+  "title": "popular reviews",
+  "items": [
+   {
+    "user": "mrprog",
+    "game": "The Legend of Zelda: Ocarina of Time",
+    "date": "oct 26, 2026",
+    "rating": 4.5,
+    "genres": [
+     "combat",
+     "adventure",
+     "arcade"
+    ],
+    "art": "/home/review-zelda-oot.jpg",
+    "body": "You know, I could write paragraph after paragraph about why this remake is resonating with me so much but I don’t think I need to. Because I think many people who played this game as a kid and now get to experience this remake years later as an adult are feeling the exact same way I am. And goddess, it’s just such a deeply wonderful and happy feeling, isn’t it? What else can I say other than thank you for making me feel like a kid again?"
+   },
+   {
+    "user": "cortz",
+    "game": "Final Fantasy Resonance",
+    "date": "oct 26, 2026",
+    "rating": 4.5,
+    "genres": [
+     "combat",
+     "adventure",
+     "arcade"
+    ],
+    "art": "/home/review-ff-resonance.jpg",
+    "body": "Final Fantasy Resonance was a game I knew I would like but never would have imagined how much I would end up loving it. I knew I would like it because I love JRPGs. I knew I would like it because Final Fantasy is far and away my favorite series of all time. I saw all the \"visions\" that were in the game like Cloud, Terra, Tidus, Clive, Zidane, and all the other main line games main protagonist and thought oh this is going to be just a fan service game."
+   },
+   {
+    "user": "radioactivecatt",
+    "game": "Dark Souls II: Scholar of the First Sin",
+    "date": "oct 26, 2026",
+    "rating": 4.5,
+    "genres": [
+     "combat",
+     "adventure",
+     "arcade"
+    ],
+    "art": "/home/review-dark-souls-2.jpg",
+    "body": "I always did like Dark Souls II y'know. I was never one of those people who hated it when it came out and then came around on it later. Even as far back as 2014, something about the game spoke to me. I just couldn't express what it was. As time has passed and I've finally found my voice through learning to articulate myself here and elsewhere, I've subsequently managed to piece together why that is."
+   },
+   {
+    "user": "detectivefail",
+    "game": "The Legend of Heroes: Trails Through Daybreak II",
+    "date": "oct 26, 2026",
+    "rating": 4.5,
+    "genres": [
+     "combat",
+     "adventure",
+     "arcade"
+    ],
+    "art": "/home/review-trails-daybreak-2.jpg",
+    "body": "There’s a key element in Daybreak 2 I won’t spoil, but for those who are VERY familiar with a certain cool JRPG (Japanese Role-Playing Game) from Atlus, a specific Final Fantasy title, a classic masterpiece from a dream team in Squaresoft and perhaps have seen a 2014 film with Emily Blunt or 1993 film with Chris Elliot or love a certain film trilogy in the late 90s with Christopher Lloyd."
+   }
+  ]
+ },
+ "featured": {
+  "title": "featured hidden gems",
+  "items": [
+   {
+    "title": "hollow knight",
+    "id": "hollow-knight",
+    "by": "team cherry",
+    "year": 2017,
+    "rating": 4.6,
+    "count": "12.4k",
+    "genres": [
+     "adventure",
+     "combat"
+    ],
+    "art": "/home/feat-hollow-knight.jpg",
+    "about": "Descend into Hallownest, a vast ruined kingdom of bugs and heroes. Explore winding caverns, forgotten cities and deadly wastes, battle tainted creatures, and uncover the secrets at the kingdom's heart."
+   },
+   {
+    "title": "ghost of tsushima",
+    "by": "Sucker Punch Productions",
+    "year": 2020,
+    "rating": 4.4,
+    "count": "9.8k",
+    "genres": [
+     "adventure",
+     "combat"
+    ],
+    "art": "/home/feat-ghost-of-tsushima.jpg",
+    "about": "In 1274, the Mongol Empire invades the island of Tsushima. As Jin Sakai, one of the last surviving samurai, you'll set aside the traditions that shaped you and wage an unconventional war, freeing the island one village, duel and windswept field at a time."
+   },
+   {
+    "title": "outer wilds",
+    "by": "Mobius Digital",
+    "year": 2019,
+    "rating": 4.6,
+    "count": "8.1k",
+    "genres": [
+     "adventure",
+     "simulation"
+    ],
+    "art": "/home/feat-outer-wilds.jpg",
+    "about": "You're the newest recruit of Outer Wilds Ventures, a fledgling space program in a solar system trapped in a 22-minute time loop. Explore strange planets, piece together the story of an ancient civilization, and figure out why the sun keeps exploding."
+   },
+   {
+    "title": "the witness",
+    "by": "Thekla, Inc.",
+    "year": 2016,
+    "rating": 4.0,
+    "count": "4.3k",
+    "genres": [
+     "tactical",
+     "adventure"
+    ],
+    "art": "/home/feat-the-witness.jpg",
+    "about": "You wake up alone on a strange island full of puzzles, with no memory of how you got there. Wander ruins, gardens and abandoned structures, solving hundreds of line puzzles that slowly reveal the island's secrets and change the way you see everything around you."
+   }
+  ]
+ },
+ "rows": {
+  "jump": {
+   "title": "jump back in",
+   "games": [
+    {
+     "id": "baldurs-gate-3",
+     "title": "baldur's gate 3",
+     "genres": [
+      "tactical",
+      "adventure"
+     ]
+    },
+    {
+     "id": "stardew-valley",
+     "title": "stardew valley",
+     "genres": [
+      "simulation"
+     ]
+    },
+    {
+     "id": "balatro",
+     "title": "balatro",
+     "genres": [
+      "tabletop",
+      "tactical"
+     ]
+    },
+    {
+     "id": "cult-of-the-lamb",
+     "title": "cult of the lamb",
+     "genres": [
+      "simulation",
+      "combat"
+     ]
+    },
+    {
+     "id": "control-resonant",
+     "title": "control resonant",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "satisfactory",
+     "title": "satisfactory",
+     "genres": [
+      "simulation"
+     ]
+    }
+   ]
+  },
+  "since": {
+   "title": "since you finished hollow knight",
+   "games": [
+    {
+     "id": "hollow-knight-silksong",
+     "title": "hollow knight: silksong",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "ori-will-of-the-wisps",
+     "title": "ori and the will of the wisps",
+     "genres": [
+      "adventure",
+      "arcade"
+     ]
+    },
+    {
+     "id": "dead-cells",
+     "title": "dead cells",
+     "genres": [
+      "arcade",
+      "combat"
+     ]
+    },
+    {
+     "id": "katana-zero",
+     "title": "katana zero",
+     "genres": [
+      "arcade",
+      "combat"
+     ]
+    },
+    {
+     "id": "tunic",
+     "title": "tunic",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "animal-well",
+     "title": "animal well",
+     "genres": [
+      "arcade",
+      "adventure"
+     ]
+    }
+   ]
+  },
+  "friends": {
+   "title": "your friends are playing right now",
+   "games": [
+    {
+     "id": "helldivers-2",
+     "title": "helldivers 2",
+     "genres": [
+      "tactical",
+      "combat"
+     ]
+    },
+    {
+     "id": "among-us",
+     "title": "among us",
+     "genres": [
+      "tabletop",
+      "tactical"
+     ]
+    },
+    {
+     "id": "rocket-league",
+     "title": "rocket league",
+     "genres": [
+      "arcade",
+      "simulation"
+     ]
+    },
+    {
+     "id": "it-takes-two",
+     "title": "it takes two",
+     "genres": [
+      "adventure",
+      "arcade"
+     ]
+    },
+    {
+     "id": "monster-hunter-wilds",
+     "title": "monster hunter wilds",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "vampire-survivors",
+     "title": "vampire survivors",
+     "genres": [
+      "arcade",
+      "combat"
+     ]
+    }
+   ]
+  },
+  "lastofus": {
+   "title": "players who loved the last of us also loved",
+   "games": [
+    {
+     "id": "red-dead-redemption-2",
+     "title": "red dead redemption 2",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "ghost-of-tsushima",
+     "title": "ghost of tsushima",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "death-stranding",
+     "title": "death stranding",
+     "genres": [
+      "adventure",
+      "simulation"
+     ]
+    },
+    {
+     "id": "god-of-war",
+     "title": "god of war",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "detroit-become-human",
+     "title": "detroit: become human",
+     "genres": [
+      "adventure",
+      "simulation"
+     ]
+    },
+    {
+     "id": "horizon-zero-dawn",
+     "title": "horizon zero dawn",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    }
+   ]
+  },
+  "eldenring": {
+   "title": "more like elden ring",
+   "games": [
+    {
+     "id": "sekiro",
+     "title": "sekiro: shadows die twice",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "lies-of-p",
+     "title": "lies of p",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "bloodborne",
+     "title": "bloodborne",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "dark-souls-3",
+     "title": "dark souls iii",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "black-myth-wukong",
+     "title": "black myth: wukong",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "elden-ring-nightreign",
+     "title": "elden ring nightreign",
+     "genres": [
+      "combat",
+      "tactical"
+     ]
+    }
+   ]
+  },
+  "re4": {
+   "title": "because you recently logged resident evil 4",
+   "games": [
+    {
+     "id": "resident-evil-2",
+     "title": "resident evil 2",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "resident-evil-7",
+     "title": "resident evil 7",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "inside",
+     "title": "inside",
+     "genres": [
+      "adventure",
+      "arcade"
+     ]
+    },
+    {
+     "id": "left-4-dead-2",
+     "title": "left 4 dead 2",
+     "genres": [
+      "combat",
+      "arcade"
+     ]
+    },
+    {
+     "id": "devil-may-cry-5",
+     "title": "devil may cry 5",
+     "genres": [
+      "combat",
+      "arcade"
+     ]
+    },
+    {
+     "id": "doom",
+     "title": "doom",
+     "genres": [
+      "combat",
+      "arcade"
+     ]
+    }
+   ]
+  },
+  "portal": {
+   "title": "if you liked portal 2, don’t miss",
+   "games": [
+    {
+     "id": "stray",
+     "title": "stray",
+     "genres": [
+      "adventure",
+      "arcade"
+     ]
+    },
+    {
+     "id": "journey",
+     "title": "journey",
+     "genres": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "inscryption",
+     "title": "inscryption",
+     "genres": [
+      "tabletop",
+      "adventure"
+     ]
+    },
+    {
+     "id": "into-the-breach",
+     "title": "into the breach",
+     "genres": [
+      "tactical"
+     ]
+    },
+    {
+     "id": "unpacking",
+     "title": "unpacking",
+     "genres": [
+      "simulation"
+     ]
+    },
+    {
+     "id": "firewatch",
+     "title": "firewatch",
+     "genres": [
+      "adventure"
+     ]
+    }
+   ]
+  },
+  "anticipated": {
+   "title": "highly anticipated games",
+   "games": [
+    {
+     "id": "witchbrook",
+     "title": "witchbrook",
+     "genres": [
+      "simulation",
+      "adventure"
+     ]
+    },
+    {
+     "id": "fable",
+     "title": "fable",
+     "genres": [
+      "adventure",
+      "combat"
+     ]
+    },
+    {
+     "id": "clockwork-revolution",
+     "title": "clockwork revolution",
+     "genres": [
+      "combat",
+      "adventure"
+     ]
+    },
+    {
+     "id": "state-of-decay-3",
+     "title": "state of decay 3",
+     "genres": [
+      "combat",
+      "simulation"
+     ]
+    },
+    {
+     "id": "light-no-fire",
+     "title": "light no fire",
+     "genres": [
+      "adventure",
+      "simulation"
+     ]
+    },
+    {
+     "id": "ark-2",
+     "title": "ark 2",
+     "genres": [
+      "simulation",
+      "combat"
+     ]
+    }
+   ]
+  }
+ },
+ "order": [
+  "activity",
+  "jump",
+  "genres",
+  "since",
+  "hiddenGems",
+  "friends",
+  "lastofus",
+  "clips",
+  "reviews",
+  "eldenring",
+  "re4",
+  "featured",
+  "portal",
+  "anticipated"
+ ]
+}

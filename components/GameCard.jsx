@@ -7,7 +7,7 @@ export default function GameCard({ game, size = 260, onClick, href, showGenres =
   const Tag = href ? Link : onClick ? 'button' : 'div';
   const linked = href || onClick;
   return (
-    <Tag className={styles.card} style={{ width: size, height: size }} onClick={onClick} href={href} aria-label={linked ? game.title : undefined}>
+    <Tag className={styles.card} style={size ? { width: size, height: size } : undefined} onClick={onClick} href={href} aria-label={linked ? game.title : undefined}>
       <img src={game.cover} alt={linked ? '' : game.title} className={styles.cover} />
       {showGenres && (
         <span className={styles.genres}>

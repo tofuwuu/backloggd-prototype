@@ -1,28 +1,6 @@
-.main { display: flex; flex-direction: column; gap: var(--space-48); padding-top: var(--space-48); padding-bottom: 160px; }
-.section { display: flex; flex-direction: column; gap: var(--space-24); }
-.sectionHead { display: flex; align-items: baseline; justify-content: space-between; }
-.sectionHead h2 { margin: 0; }
-.sectionHead a { color: var(--text-light); }
-.sectionHead a:hover { color: var(--brand-lavender); }
-
-.shelf { position: relative; height: 482px; overflow: hidden; background: var(--background-raised); }
-.shelfArt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45); }
-.shelfInfo { position: absolute; left: var(--space-48); bottom: 180px; }
-.shelfInfo p { margin: 0 0 var(--space-8); }
-.shelfRow { position: absolute; left: var(--space-48); bottom: var(--space-32); display: flex; gap: var(--space-12); list-style: none; margin: 0; padding: 0; }
-
-.row { display: flex; gap: var(--space-24); overflow-x: auto; padding-bottom: var(--space-8); }
-@media (max-width: 1440px) { .row > *:nth-child(6) { display: none; } }
-@media (max-width: 1024px) { .row > *:nth-child(5) { display: none; } }
-
-/* shelf slotting: new game drops in from the right; the others glide over */
-.slot { transition: transform var(--dur) var(--ease); }
-.slotIn { animation: slotIn 600ms var(--ease) both; }
-@keyframes slotIn {
-  0% { opacity: 0; transform: translateX(80px) scale(0.85); }
-  60% { opacity: 1; transform: translateX(-6px) scale(1.03); box-shadow: 0 0 24px var(--brand-lavender); }
-  100% { transform: none; }
-}
+.main { display: flex; flex-direction: column; gap: var(--space-48); padding-top: var(--space-48); padding-bottom: 51px; }
+.sections { display: flex; flex-direction: column; gap: 36px; }
+.divider { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-divider); }
 .toast {
   position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 40; margin: 0;
   padding: var(--space-12) var(--space-16); background: var(--background-raised);
@@ -30,4 +8,4 @@
   animation: toast 300ms var(--ease);
 }
 @keyframes toast { from { opacity: 0; transform: translate(-50%, 12px); } }
-@media (prefers-reduced-motion: reduce) { .slotIn, .toast { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
