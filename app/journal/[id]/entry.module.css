@@ -22,7 +22,8 @@
 .genres { display: flex; }
 .gameTitle { display: flex; align-items: flex-end; gap: 6px; }
 .card { padding: 24px 16px; background: var(--background-surface); display: flex; flex-direction: column; gap: var(--space-12); }
-.card div { height: 27px; display: flex; align-items: center; gap: 11px; }
+.card div { height: 27px; display: flex; align-items: center; gap: 8px; }
+.card dt, .card dd { white-space: nowrap; }
 .stars { display: flex; }
 .status { padding: 8px 6px; line-height: 11px; background: var(--c); }
 .playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }

@@ -79,10 +79,10 @@ export default function EntryDetail({ params }) {
                 <div className={styles.genres}>{g.genres.map((x) => <Icon key={x} name={`genre-${x}`} size={48} label={x} />)}</div>
                 <p className={styles.gameTitle}><span className="t-title-semi-bold-36">{g.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{g.year ?? ''}</span></p>
                 <dl className={styles.card}>
-                  <div><dt className="t-title-semi-bold-24">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={24} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">platform:</dt><dd className="t-note-bold-24">{e.platform ?? '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-24">duration:</dt><dd className="t-note-bold-24">{e.hours ? `${e.hours} hours` : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-16">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
+                  <div><dt className="t-title-semi-bold-16">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={20} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-16">platform:</dt><dd className="t-note-semi-bold-16">{e.platform ?? '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-16">duration:</dt><dd className="t-note-semi-bold-16">{e.hours ? `${e.hours} hours` : '–'}</dd></div>
                 </dl>
               </div>
               <article className={styles.entry}>
