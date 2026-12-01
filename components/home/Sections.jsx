@@ -6,7 +6,6 @@ import GameCard from '../GameCard';
 import GenreGlyph from '../GenreGlyph';
 import { getGame } from '@/lib/data';
 import styles from './Sections.module.css';
-import { avatarFor } from '@/lib/avatars';
 
 // carousel header: title + "see all" (button/link)
 export function Head({ title }) {
@@ -68,7 +67,7 @@ export function Activity({ data }) {
             <Tag key={a.user} href={href} className={`${styles.card} ${styles.activity}`}>
               <img src={a.art} alt="" className={styles.activityArt} />
               <div className={styles.activityRow}>
-                <img src={avatarFor(a.user)} alt="" className={styles.avatar} />
+                <img src={a.avatar} alt="" className={styles.avatar} />
                 <div className={styles.activityText}>
                   <div className={styles.between}>
                     <span className="t-title-semi-bold-24">{a.user}</span>

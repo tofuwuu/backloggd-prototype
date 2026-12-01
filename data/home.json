@@ -61,6 +61,7 @@
   "items": [
    {
     "user": "5tet",
+    "avatar": "/home/av-5tet.jpg",
     "action": "reviewed",
     "game": "World of Warcraft: Forever",
     "art": "/home/act-wow.jpg",
@@ -70,6 +71,7 @@
    },
    {
     "user": "shynamu",
+    "avatar": "/home/av-shynamu.jpg",
     "action": "favorited",
     "game": "Wuthering Waves (2024)",
     "art": "/home/act-wuthering-waves.jpg",
@@ -79,6 +81,7 @@
    },
    {
     "user": "discidia",
+    "avatar": "/home/av-discidia.jpg",
     "action": "completed",
     "game": "Hollow Knight (2017)",
     "gameId": "hollow-knight",
@@ -89,6 +92,7 @@
    },
    {
     "user": "shaniuhhh",
+    "avatar": "/home/av-shaniuhhh.jpg",
     "action": "logged",
     "game": "Potion Craft Alchemist Simulator",
     "art": "/home/act-potion-craft.jpg",
