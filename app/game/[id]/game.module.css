@@ -28,7 +28,7 @@
 .platform { padding: 12px; background: var(--neutral-dark-600); }
 
 /* right column */
-.content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 36px; padding-top: 403px; }
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 36px; padding-top: 403px; container: content / inline-size; }
 .rule { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-divider); }
 .block { display: flex; flex-direction: column; gap: var(--space-24); }
 .block16 { display: flex; flex-direction: column; gap: var(--space-16); }
@@ -49,7 +49,10 @@
 /* title + tags overlap the hero */
 .intro { display: flex; flex-direction: column; gap: 23px; }
 .titleRow { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-24); }
-.title { align-self: flex-start; padding: 24px 12px; background: var(--background-dark); color: var(--text-light); }
+.title { align-self: flex-start; padding: 24px 12px; white-space: nowrap; background: var(--background-dark); color: var(--text-light); }
+/* breakpoint: when the content column is narrow (the AI panel is open, or a smaller screen) the title drops to 48, as in the 5.1.x frames */
+@container content (max-width: 1200px) { .titleRow .title { font-size: 48px; line-height: 50px; padding: 29px 12px; } }
+@container content (max-width: 880px) { .titleRow { flex-direction: column; align-items: flex-start; } .tags { padding-bottom: 0; justify-content: flex-start; } }
 .tags { display: flex; gap: var(--space-8); padding-bottom: 23px; flex-wrap: wrap; justify-content: flex-end; }
 .tag {
   height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--c); color: var(--text-dark);
@@ -154,7 +157,6 @@ button.like:hover :global(svg), .liked :global(svg) { color: var(--brand-lavende
   .main { gap: var(--space-32); }
   .stats { grid-template-columns: 1fr 1fr; } .lists { grid-column: 1 / -1; grid-template-columns: repeat(6, 1fr); }
   .clips { grid-template-columns: repeat(2, 1fr); }
-  .titleRow { flex-direction: column; align-items: flex-start; } .tags { padding-bottom: 0; justify-content: flex-start; }
 }
 @media (max-width: 1024px) {
   .main { flex-direction: column; } .side { position: static; width: 100%; padding-top: 140px; } .content { padding-top: 0; }
