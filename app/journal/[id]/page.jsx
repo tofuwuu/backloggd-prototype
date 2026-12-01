@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
-import { use, useEffect } from 'react';
+import { use, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import EntryCard from '@/components/EntryCard';
+import ShareCard from '@/components/ShareCard';
 import { useApp } from '@/components/AppState';
 import { getGame } from '@/lib/data';
 import styles from './entry.module.css';
@@ -18,6 +19,7 @@ export default function EntryDetail({ params }) {
   const { id } = use(params);
   const router = useRouter();
   const { entries } = useApp();
+  const [toast, setToast] = useState(null);
   const i = entries.findIndex((e) => e.id === id);
   const e = entries[i];
 
@@ -59,6 +61,7 @@ export default function EntryDetail({ params }) {
               <div className={styles.metaRight}>
                 <span className="t-note-semi-bold-12"><Icon name={{ public: 'globe', friends: 'friends', private: 'lock' }[e.privacy] || 'globe'} size={20} /> {e.privacy}</span>
                 <button className={styles.icon} aria-label="edit entry" onClick={edit}><Icon name="edit" size={28} /></button>
+                <ShareCard entry={e} game={g} onShared={(t) => { setToast(`shared to ${t} · ${e.title}`); setTimeout(() => setToast(null), 2600); }} />
               </div>
             </div>
             <div className={styles.row}>
@@ -91,6 +94,7 @@ export default function EntryDetail({ params }) {
           </section>
         </div>
       </main>
+      {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
   );
 }

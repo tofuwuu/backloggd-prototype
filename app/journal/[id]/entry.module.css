@@ -7,7 +7,7 @@
 .meta { display: flex; justify-content: space-between; align-items: center; }
 .meta p { margin: 0; display: flex; gap: var(--space-48); }
 .metaRight { display: flex; align-items: center; gap: var(--space-16); }
-.metaRight span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; background: rgb(0 0 0 / 0.3); }
+.metaRight > span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; background: rgb(0 0 0 / 0.3); }
 .icon { color: var(--icon-light); } .icon:hover { color: var(--brand-lavender); }
 .row { display: flex; gap: var(--space-24); align-items: flex-start; }
 .game { width: 330px; flex: none; display: flex; flex-direction: column; gap: var(--space-16); }
@@ -29,6 +29,13 @@
 .media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: var(--space-12); }
 .media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .muted { color: var(--text-light-tertiary); }
+.toast {
+  position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 40; margin: 0;
+  padding: var(--space-12) var(--space-16); background: var(--background-raised);
+  box-shadow: inset 0 0 0 1px var(--brand-lavender), 0 0 16px var(--effect-shadow);
+  animation: toast 300ms var(--ease);
+}
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 12px); } }
 @keyframes in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 1440px) { .row { flex-direction: column; } .game { width: 100%; flex-direction: row; flex-wrap: wrap; } .game > a img { width: 200px; } }
 @media (max-width: 1024px) { .cols { flex-direction: column; } .list { width: 100%; position: static; } }
