@@ -7,7 +7,7 @@
 .body { display: flex; gap: var(--space-48); align-items: flex-start; }
 .sidebar { width: 398px; flex: none; display: flex; flex-direction: column; gap: var(--space-24); }
 .sidebar p { margin: 0; }
-.cover { width: 398px; height: 398px; object-fit: cover; object-position: top; }
+.cover { width: 398px; height: 398px; object-fit: cover; object-position: top; view-transition-name: log-cover; }
 .genres { display: flex; }
 .summary { position: relative; margin: 0; padding: 20px 24px 24px; background: var(--background-surface); display: flex; flex-direction: column; gap: 10px; }
 .summary div { display: flex; align-items: center; gap: 9px; min-height: 27px; }
@@ -15,7 +15,7 @@
 .summary .summaryHead { min-height: 0; }
 .editBtn { position: absolute; top: 24px; right: 24px; display: grid; color: var(--icon-light); transition: color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease); }
 .editBtn:hover { color: var(--brand-lavender); filter: drop-shadow(0 0 6px var(--brand-lavender)); }
-.gameTitle { display: flex; align-items: flex-end; gap: 6px; }
+.gameTitle { display: flex; align-items: flex-end; gap: 6px; view-transition-name: log-game-title; width: fit-content; }
 .summary dt, .summary dd { margin: 0; }
 .stars { display: flex; }
 .status { padding: 4px 6px; background: var(--c); }
@@ -26,11 +26,20 @@
   flex: 1; min-width: 0; min-height: 755px; padding: var(--space-32);
   display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-48);
   background: var(--background-surface);
+  view-transition-name: log-sheet;
 }
 .writing { display: flex; flex-direction: column; gap: var(--space-24); }
 /* entry fields: no hover; focus shows the caret (lavender) */
 .title, .text { background: none; border: 0; outline: none; color: var(--text-light); caret-color: var(--brand-lavender); }
-.title::placeholder { color: var(--text-light-tertiary); }
+.title { cursor: text; min-height: 36px; }
+.title, .text { user-select: none; }
+.text[contenteditable='true'] { user-select: text; }
+.placeholder { color: var(--text-light-tertiary); }
+.text p { margin: 0 0 1em; } .text p:last-child { margin-bottom: 0; }
+/* typing caret: lavender bar that follows the typed text */
+.caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: var(--brand-lavender); animation: caret 1s steps(1) infinite; }
+.typing .caret, .text .caret { animation: none; }
+@keyframes caret { 50% { opacity: 0; } }
 .divider { border: 0; border-top: 2px solid var(--border-default); margin: 0; width: 100%; }
 .text { min-height: 280px; }
 .text[data-empty='true']::before { content: 'Start writing here… '; color: var(--text-light); pointer-events: none; }

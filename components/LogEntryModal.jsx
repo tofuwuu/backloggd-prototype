@@ -10,6 +10,7 @@ import DateMenu from './inputs/DateMenu';
 import Field from './inputs/Field';
 import Upload from './inputs/Upload';
 import Button from './Button';
+import { navigateWithTransition } from '@/lib/viewTransition';
 import styles from './LogEntryModal.module.css';
 
 export default function LogEntryModal({ onClose, onLogged, draft }) {
@@ -23,8 +24,10 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const submit = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [] }));
-    router.push('/journal/new');
+    // the sheet grows into the editor; cover and title glide to the sidebar
+    navigateWithTransition(router, '/journal/new', '[data-editor]');
   };
+  useEffect(() => { router.prefetch('/journal/new'); }, [router]);
 
   // Escape closes; focus moves into the modal when it opens
   useEffect(() => {
@@ -43,7 +46,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
 
   return (
     <div className={styles.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="log-title" ref={dialog}>
+      <div className={styles.modal} data-step={step} role="dialog" aria-modal="true" aria-labelledby="log-title" ref={dialog}>
         <header className={styles.header}>
           {step === 2 && (
             <button className={styles.iconBtn} onClick={() => setStep(1)} aria-label="back to step 1">

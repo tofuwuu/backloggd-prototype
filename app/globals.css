@@ -27,3 +27,18 @@ body.ai-open .app { margin-left: 528px; }
 
 .demo-reset { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; margin: 0; padding: 8px 12px; background: var(--brand-lavender); color: var(--text-dark); animation: demoReset 1600ms var(--ease) both; }
 @keyframes demoReset { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* "write more" ⇄ journal editor: the log sheet grows into the editor, cover and
+   game title glide into the sidebar, everything else cross-fades */
+::view-transition-group(*) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root) { animation: 220ms ease both vt-out; }
+::view-transition-new(root) { animation: 360ms 140ms ease both vt-in; }
+/* the sheet: contents stay at their real size (no stretching), anchored top-left,
+   so the editor is revealed as the panel grows */
+::view-transition-old(log-sheet), ::view-transition-new(log-sheet) {
+  width: 100%; height: 100%; object-fit: none; object-position: left top; overflow: clip;
+}
+::view-transition-old(log-sheet) { animation: 160ms ease both vt-out; }
+::view-transition-new(log-sheet) { animation: 160ms ease both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }

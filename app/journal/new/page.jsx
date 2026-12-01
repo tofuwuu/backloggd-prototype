@@ -9,17 +9,38 @@ import Dropzone from '@/components/inputs/Dropzone';
 import { getGame } from '@/lib/data';
 import { labelToDate, shortDate } from '@/lib/today';
 import { useApp } from '@/components/AppState';
+import { entryScript } from '@/lib/entryScripts';
+import { navigateWithTransition } from '@/lib/viewTransition';
 import styles from '../journal.module.css';
 
 const FALLBACK = { gameId: 'resident-evil-2', status: 'playing', rating: 5, platform: 'windows pc', hours: '2', playedOn: 'today', privacy: 'public' };
+
+// Click-to-type: fields don't take real keystrokes; clicking (or pressing a key)
+// types the scripted text out like someone writing it. Clicking again finishes it.
+function useTyper(text, speed) {
+  const [n, setN] = useState(0);
+  const [state, setState] = useState('idle'); // idle | typing | done
+  useEffect(() => {
+    if (state !== 'typing') return;
+    if (n >= text.length) { setState('done'); return; }
+    const ch = text[n];
+    const pause = ch === '\n' ? 260 : /[.,!?]/.test(ch) ? 180 : 0;
+    const t = setTimeout(() => setN((x) => x + 1), speed * (0.6 + Math.random() * 0.8) + pause);
+    return () => clearTimeout(t);
+  }, [state, n, text, speed]);
+  const go = () => {
+    if (state === 'idle') setState('typing');
+    else if (state === 'typing') { setN(text.length); setState('done'); }
+  };
+  return { shown: text.slice(0, n), state, go };
+}
+const typeKey = (go) => (e) => { if (e.key.length === 1 || e.key === 'Enter') { e.preventDefault(); go(); } };
 
 // 2.1.0 Journal: everything from the quick log carries over; title + body + media are new
 export default function Journal() {
   const router = useRouter();
   const { addEntry } = useApp();
   const [draft, setDraft] = useState(null);
-  const [title, setTitle] = useState('');
-  const [hasBody, setHasBody] = useState(false);
   const [media, setMedia] = useState([]);
   const [saved, setSaved] = useState('draft saved');
   const body = useRef(null);
@@ -30,21 +51,36 @@ export default function Journal() {
     setDraft(d || FALLBACK);
   }, []);
 
+  const game = draft ? getGame(draft.gameId) : null;
+  const script = game ? entryScript(game, draft) : { title: '', body: '' };
+  const titleT = useTyper(script.title, 45);
+  const bodyT = useTyper(script.body, 16);
+  const title = titleT.shown;
+
+  // when the body finishes typing it becomes a normal editable field (toolbar works), caret at the end
+  useEffect(() => {
+    if (bodyT.state !== 'done' || !body.current) return;
+    const el = body.current;
+    el.focus();
+    const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }, [bodyT.state]);
+
   // "draft saved" feedback while typing
+  const typing = titleT.state === 'typing' || bodyT.state === 'typing';
   useEffect(() => {
     if (!draft) return;
-    setSaved('saving…');
-    const t = setTimeout(() => setSaved('draft saved'), 700);
+    if (typing) { setSaved('saving…'); return; }
+    const t = setTimeout(() => setSaved('draft saved'), 500);
     return () => clearTimeout(t);
-  }, [title, hasBody, media.length]);
+  }, [typing, media.length]);
 
   if (!draft) return null;
-  const game = getGame(draft.gameId);
   const setPrivacy = (privacy) => setDraft((d) => ({ ...d, privacy }));
 
   const backToLog = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
-    router.push('/?log=2');
+    navigateWithTransition(router, '/?log=2', '[role=dialog][data-step="2"]');
   };
   const save = () => {
     const d = labelToDate(draft.playedOn);
@@ -58,7 +94,7 @@ export default function Journal() {
 
   return (
     <>
-      <main className={`page ${styles.page}`}>
+      <main className={`page ${styles.page}`} data-editor>
         <div className={styles.top}>
           <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
           <p className={`t-note-semi-bold-16 ${styles.meta}`}>
@@ -91,13 +127,22 @@ export default function Journal() {
 
           <section className={styles.editor}>
             <div className={styles.writing}>
-              <input className={`t-title-semi-bold-36 ${styles.title}`} placeholder="give this entry a title (optional)"
-                value={title} onChange={(e) => setTitle(e.target.value)} aria-label="entry title" />
+              <div className={`t-title-semi-bold-36 ${styles.title} ${titleT.state === 'typing' ? styles.typing : ''}`}
+                role="textbox" tabIndex={0} aria-label="entry title" onClick={titleT.go} onKeyDown={typeKey(titleT.go)}>
+                {titleT.state === 'idle'
+                  ? <span className={styles.placeholder}>give this entry a title (optional)</span>
+                  : <>{titleT.shown}{titleT.state === 'typing' && <span className={styles.caret} aria-hidden="true" />}</>}
+              </div>
               <Toolbar editor={body} />
               <hr className={styles.divider} />
-              <div ref={body} className={`t-body-regular-24 ${styles.text}`} contentEditable suppressContentEditableWarning
-                role="textbox" aria-multiline="true" aria-label="entry"
-                data-empty={!hasBody} onInput={(e) => setHasBody(e.currentTarget.textContent.trim().length > 0)} />
+              <div ref={body} className={`t-body-regular-24 ${styles.text}`} tabIndex={0}
+                contentEditable={bodyT.state === 'done'} suppressContentEditableWarning
+                role="textbox" aria-multiline="true" aria-label="entry" data-empty={bodyT.state === 'idle'}
+                onClick={bodyT.state === 'done' ? undefined : bodyT.go} onKeyDown={bodyT.state === 'done' ? undefined : typeKey(bodyT.go)}>
+                {bodyT.state !== 'idle' && bodyT.shown.split('\n\n').map((para, i, all) => (
+                  <p key={i}>{para}{bodyT.state === 'typing' && i === all.length - 1 && <span className={styles.caret} aria-hidden="true" />}</p>
+                ))}
+              </div>
             </div>
             <Dropzone files={media} onChange={setMedia} />
           </section>
