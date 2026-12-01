@@ -25,6 +25,7 @@ export default function Home() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.get('saved')) { const g = getGame(q.get('saved')); if (g) setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 250); }
+    if (q.get('log') === '1') setLogging(true);
     if (q.get('log') === '2') { try { setReopen(JSON.parse(sessionStorage.getItem('backloggd:draft'))); setLogging(true); } catch {} }
     if (q.toString()) window.history.replaceState(null, '', '/');
   }, []);
