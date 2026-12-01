@@ -1,0 +1,14 @@
+/* Cover focal points. Portrait (2:3) box art shown in square slots keeps 2/3 of
+   its height; these pick which band survives so the game's title (or its main
+   character) stays in frame instead of a plain centre crop. y: 0% = top band,
+   100% = bottom band. Square covers need no entry. */
+img[src="/covers/elden-ring.jpg"]                      { object-position: 50% 0%; }   /* title + ring */
+img[src="/covers/control.jpg"]                         { object-position: 50% 0%; }   /* title + jesse */
+img[src="/covers/hi-fi-rush.jpg"]                      { object-position: 50% 0%; }   /* logo */
+img[src="/covers/alan-wake.jpg"]                       { object-position: 50% 15%; }  /* title */
+img[src="/covers/hades.jpg"]                           { object-position: 50% 25%; }  /* zagreus + title */
+img[src="/covers/resident-evil-4.jpg"]                 { object-position: 50% 30%; }  /* leon + title */
+img[src="/covers/prey.jpg"]                            { object-position: 50% 40%; }  /* title + morgan */
+img[src="/covers/devil-may-cry-4-special-edition.jpg"] { object-position: 50% 60%; }  /* dante + title */
+img[src="/covers/devil-may-cry-hd-collection.jpg"]     { object-position: 50% 100%; } /* title at the bottom */
+img[src="/covers/dmc-devil-may-cry.jpg"]               { object-position: 50% 100%; } /* title at the bottom */

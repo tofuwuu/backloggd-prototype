@@ -1,5 +1,6 @@
 import '@/styles/tokens.css';
 import './globals.css';
+import '@/styles/cover-focus.css';
 import { AppState } from '@/components/AppState';
 import AiPanel from '@/components/ai/AiPanel';
 
