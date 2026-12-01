@@ -146,7 +146,7 @@ export function Clips({ data }) {
           <article key={c.user} className={`${styles.card} ${styles.clipCard}`}>
             <button className={styles.clipArt} aria-label={`play ${c.user}'s ${c.game} clip`}>
               <img src={c.art} alt="" />
-              <span className={styles.play}><Icon name="play" size={28} /></span>
+              <span className={styles.play}><Icon name="play" size={52} /></span>
             </button>
             <div className={styles.clipInfo}>
               <div className={styles.stack12}>

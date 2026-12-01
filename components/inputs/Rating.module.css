@@ -1,2 +1,5 @@
 .stars { display: flex; cursor: pointer; width: max-content; }
 .star { display: block; }
+
+.mono { gap: 2px; color: var(--text-light); }
+.mono:hover { color: var(--brand-lavender); }

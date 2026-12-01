@@ -4,7 +4,7 @@ import Icon from '../Icon';
 import styles from './Rating.module.css';
 
 // input/rating: hover previews half/whole stars, click sets; clicking the current value clears it.
-export default function Rating({ value, onChange }) {
+export default function Rating({ value, onChange, size = 24, mono = false }) {
   const [preview, setPreview] = useState(null);
   const shown = preview ?? value ?? 0;
   const at = (e, i) => {
@@ -12,7 +12,7 @@ export default function Rating({ value, onChange }) {
     return e.clientX - r.left < r.width / 2 ? i + 0.5 : i + 1;
   };
   return (
-    <div className={styles.stars} onMouseLeave={() => setPreview(null)} role="slider"
+    <div className={`${styles.stars} ${mono ? styles.mono : ''}`} onMouseLeave={() => setPreview(null)} role="slider"
       aria-label="rating" aria-valuemin={0} aria-valuemax={5} aria-valuenow={value ?? 0} tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') onChange(Math.min(5, (value ?? 0) + 0.5));
@@ -24,7 +24,7 @@ export default function Rating({ value, onChange }) {
           <span key={i} className={styles.star}
             onMouseMove={(e) => setPreview(at(e, i))}
             onClick={(e) => { const v = at(e, i); onChange(v === value ? null : v); }}>
-            <Icon name={`star-${kind}`} size={24} />
+            <Icon name={mono ? { full: 'star-solid', half: 'star-halfsolid', empty: 'star-line' }[kind] : `star-${kind}`} size={size} />
           </span>
         );
       })}

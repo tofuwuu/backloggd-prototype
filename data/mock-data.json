@@ -123,7 +123,34 @@
         "combat",
         "adventure"
       ],
-      "cover": "/home/resident-evil-2.jpg"
+      "cover": "/home/resident-evil-2.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "hollow-knight-silksong",
@@ -134,7 +161,34 @@
         "adventure",
         "combat"
       ],
-      "cover": "/home/hollow-knight-silksong.jpg"
+      "cover": "/home/hollow-knight-silksong.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "resident-evil-4",
@@ -145,7 +199,34 @@
         "combat",
         "adventure"
       ],
-      "cover": "/covers/resident-evil-4.jpg"
+      "cover": "/covers/resident-evil-4.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "gears-of-war-e-day",
@@ -155,7 +236,34 @@
       "genres": [
         "combat"
       ],
-      "cover": "/covers/gears-of-war-e-day.jpg"
+      "cover": "/covers/gears-of-war-e-day.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "control-resonant",
@@ -175,14 +283,14 @@
         "stats"
       ],
       "stats": {
-        "plays": 7100,
-        "playing": 7100,
-        "backlogs": 7100,
-        "wishlists": 7100,
-        "ratings": 7100
+        "plays": "7.1K",
+        "playing": "7.1K",
+        "backlogs": "7.1K",
+        "wishlists": "7.1K",
+        "ratings": "7.1K"
       },
-      "hero": "/heroes/control-resonant.jpg",
-      "trailer": "/heroes/control-resonant-trailer.jpg",
+      "hero": "/game/cr-hero.jpg",
+      "trailer": "/game/cr-trailer.jpg",
       "ratings": "2.8k",
       "hours": 20,
       "platforms": [
@@ -191,8 +299,109 @@
         "playstation 5",
         "xbox series x | s"
       ],
-      "about": "Explore a warped Manhattan on the brink of paranatural annihilation in this action RPG. Unleash Dylan Faden's powers as he fights for his humanity against a reality-bending cosmic threat.",
-      "usersSay": "Players love the switch to fast melee combat and the strange version of New York. Some miss the original's gunplay, and a few found the late game's difficulty uneven."
+      "about": "Explore a warped Manhattan on the brink of paranatural annihilation in this thrilling action-adventure RPG. Unleash the extraordinary powers of Dylan Faden as he fights for his humanity and survival against a reality-bending cosmic threat.",
+      "usersSay": "Players love the switch to fast melee combat and the strange version of New York. Some miss the original's gunplay, and a few found the late game's difficulty uneven.",
+      "poster": "/game/cr-poster.jpg",
+      "tags": [
+        {
+          "genre": "adventure",
+          "label": "adventure"
+        },
+        {
+          "genre": "combat",
+          "label": "brawler"
+        },
+        {
+          "genre": "simulation",
+          "label": "rpg"
+        }
+      ],
+      "histogram": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        68,
+        34,
+        75,
+        44
+      ],
+      "lists": [
+        "2.8k",
+        "2.8k",
+        "2.8k",
+        "2.8k",
+        "2.8k",
+        "2.8k"
+      ],
+      "clips": [
+        {
+          "user": "juno",
+          "date": "dec 11, 2026",
+          "likes": 0,
+          "comments": 0,
+          "art": "/game/cr-clip.jpg"
+        },
+        {
+          "user": "kat_m",
+          "date": "dec 10, 2026",
+          "likes": 0,
+          "comments": 0,
+          "art": "/game/cr-clip.jpg"
+        },
+        {
+          "user": "elias.plays",
+          "date": "dec 10, 2026",
+          "likes": 0,
+          "comments": 0,
+          "art": "/game/cr-clip.jpg"
+        },
+        {
+          "user": "nova.sav",
+          "date": "dec 9, 2026",
+          "likes": 0,
+          "comments": 0,
+          "art": "/game/cr-clip.jpg"
+        }
+      ],
+      "related": {
+        "editions": [
+          {
+            "id": "control",
+            "cover": "/game/cr-rel-control.jpg",
+            "genres": [
+              "combat",
+              "adventure",
+              "arcade"
+            ]
+          },
+          {
+            "id": "resident-evil-2",
+            "cover": "/game/cr-rel-re2.jpg",
+            "genres": [
+              "combat",
+              "adventure",
+              "arcade"
+            ]
+          }
+        ],
+        "series": [
+          {
+            "id": "control",
+            "cover": "/game/cr-rel-control.jpg",
+            "genres": [
+              "combat",
+              "adventure",
+              "arcade"
+            ]
+          },
+          {
+            "id": "alan-wake"
+          }
+        ]
+      }
     },
     {
       "id": "call-of-duty-modern-warfare-4",
@@ -202,7 +411,34 @@
       "genres": [
         "combat"
       ],
-      "cover": "/covers/call-of-duty-modern-warfare-4.jpg"
+      "cover": "/covers/call-of-duty-modern-warfare-4.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "elden-ring",
@@ -213,7 +449,34 @@
         "combat",
         "adventure"
       ],
-      "cover": "/covers/elden-ring.jpg"
+      "cover": "/covers/elden-ring.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "minecraft",
@@ -224,7 +487,34 @@
         "simulation",
         "adventure"
       ],
-      "cover": "/covers/minecraft.jpg"
+      "cover": "/covers/minecraft.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "hollow-knight",
@@ -235,7 +525,34 @@
         "adventure",
         "combat"
       ],
-      "cover": "/covers/hollow-knight.jpg"
+      "cover": "/covers/hollow-knight.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "hades",
@@ -246,7 +563,34 @@
         "combat",
         "arcade"
       ],
-      "cover": "/covers/hades.jpg"
+      "cover": "/covers/hades.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "super-smash-bros-ultimate",
@@ -257,7 +601,34 @@
         "combat",
         "arcade"
       ],
-      "cover": "/covers/super-smash-bros-ultimate.jpg"
+      "cover": "/covers/super-smash-bros-ultimate.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "mario-kart-8-deluxe",
@@ -267,7 +638,34 @@
       "genres": [
         "arcade"
       ],
-      "cover": "/covers/mario-kart-8-deluxe.jpg"
+      "cover": "/covers/mario-kart-8-deluxe.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "baldurs-gate-3",
@@ -278,7 +676,34 @@
         "tactical",
         "adventure"
       ],
-      "cover": "/home/baldurs-gate-3.jpg"
+      "cover": "/home/baldurs-gate-3.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "stardew-valley",
@@ -288,7 +713,34 @@
       "genres": [
         "simulation"
       ],
-      "cover": "/home/stardew-valley.jpg"
+      "cover": "/home/stardew-valley.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "red-dead-redemption-2",
@@ -299,7 +751,34 @@
         "adventure",
         "combat"
       ],
-      "cover": "/home/red-dead-redemption-2.jpg"
+      "cover": "/home/red-dead-redemption-2.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "lies-of-p",
@@ -310,7 +789,34 @@
         "combat",
         "adventure"
       ],
-      "cover": "/home/lies-of-p.jpg"
+      "cover": "/home/lies-of-p.jpg",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "control",
@@ -330,7 +836,34 @@
         "playstation 5",
         "xbox series x | s"
       ],
-      "about": "Jesse Faden takes over a secret government agency inside a building that rearranges itself, fighting with telekinesis and a shape-shifting service weapon."
+      "about": "Jesse Faden takes over a secret government agency inside a building that rearranges itself, fighting with telekinesis and a shape-shifting service weapon.",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "devil-may-cry-5",
@@ -352,7 +885,34 @@
         "playstation 5",
         "xbox series x | s"
       ],
-      "about": "Nero, Dante and V take on a demon invasion in a ruined city, each with their own way to fight. Chain combos, earn style ranks and take on huge bosses."
+      "about": "Nero, Dante and V take on a demon invasion in a ruined city, each with their own way to fight. Chain combos, earn style ranks and take on huge bosses.",
+      "stats": {
+        "plays": "24.3K",
+        "playing": "1.1K",
+        "backlogs": "9.8K",
+        "wishlists": "6.2K",
+        "ratings": "11.2K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "alan-wake",
@@ -371,7 +931,34 @@
         "windows pc",
         "xbox series x | s"
       ],
-      "about": "A writer searches a small mountain town for his missing wife while the story he can't remember writing comes true around him."
+      "about": "A writer searches a small mountain town for his missing wife while the story he can't remember writing comes true around him.",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "hi-fi-rush",
@@ -391,7 +978,34 @@
         "playstation 5",
         "xbox series x | s"
       ],
-      "about": "A wannabe rockstar fights a robot corporation, and every attack lands on the beat of the music."
+      "about": "A wannabe rockstar fights a robot corporation, and every attack lands on the beat of the music.",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     },
     {
       "id": "prey",
@@ -411,7 +1025,34 @@
         "playstation 4",
         "xbox one"
       ],
-      "about": "You wake up on a space station overrun by shape-shifting aliens and learn to use their powers against them."
+      "about": "You wake up on a space station overrun by shape-shifting aliens and learn to use their powers against them.",
+      "stats": {
+        "plays": "18.0K",
+        "playing": "2.4K",
+        "backlogs": "6.1K",
+        "wishlists": "3.3K",
+        "ratings": "9.4K"
+      },
+      "lists": [
+        "4.1k",
+        "1.8k",
+        "960",
+        "720",
+        "540",
+        "310"
+      ],
+      "histogram": [
+        4,
+        4,
+        5,
+        6,
+        8,
+        14,
+        30,
+        52,
+        75,
+        61
+      ]
     }
   ],
   "recentlyLogged": [
@@ -503,22 +1144,51 @@
         "user": "nova.sav",
         "stars": 4.5,
         "status": "completed",
-        "platform": "playstation 5",
-        "text": "The melee shift works. Throwing a taxi at a hiss swarm never gets old."
+        "platform": "Windows PC",
+        "date": "dec 11, 2026",
+        "likes": 24,
+        "comments": 3,
+        "text": "Great game the gameplay is really good full of uniqueness a lot of experimental stuff you never see in game except for remedy's i was expected for it and they didn't disappoint the boss designs were really cool the combat really nice since you can some what customize it with the skill tree and the different weapons\n\nThe story is both a continuation and a glimpse of whats Dylan like i can't wait to see what's next for the siblings. The ending had me sitting through the credits just to see if there was more."
       },
       {
         "user": "juno",
         "stars": 4,
         "status": "playing",
-        "platform": "windows pc",
-        "text": "Manhattan zones are gorgeous. Boss fights are the highlight so far."
+        "platform": "PlayStation 5",
+        "date": "dec 9, 2026",
+        "likes": 12,
+        "comments": 1,
+        "text": "Manhattan zones are gorgeous. Every block bends a little differently, and walking up a street that folds into the sky never stopped being cool. Boss fights are the highlight so far.\n\nThe melee shift took me an hour to get used to. Once I started chaining throws into the hammer it clicked, and now I don't miss the gun at all."
       },
       {
         "user": "kat_m",
         "stars": 3.5,
         "status": "completed",
-        "platform": "windows pc",
-        "text": "Loved the world, missed the service weapon. Difficulty spikes near the end."
+        "platform": "Windows PC",
+        "date": "dec 6, 2026",
+        "likes": 8,
+        "comments": 4,
+        "text": "Loved the world, missed the service weapon. The new combat is flashier but I felt like I had fewer options in the late game, and the difficulty spikes near the end are rough.\n\nStill, the art direction is the best Remedy has done and the side missions are weird in the best way. Worth it for fans of the first game."
+      },
+      {
+        "user": "elias.plays",
+        "stars": 4.5,
+        "status": "completed",
+        "platform": "Xbox Series X | S",
+        "date": "dec 2, 2026",
+        "likes": 31,
+        "comments": 6,
+        "text": "Played it in two long sessions. The pacing is tight, nothing overstays its welcome, and the soundtrack during the Ashtray-style set piece is unreal.\n\nIf you liked Control you'll like this. If you came for a shooter you might be surprised, but give the melee a few hours."
+      },
+      {
+        "user": "5tet",
+        "stars": 4,
+        "status": "shelved",
+        "platform": "PlayStation 5",
+        "date": "nov 28, 2026",
+        "likes": 5,
+        "comments": 0,
+        "text": "Great first ten hours, then life got busy. Shelving it for the holidays but I'm coming back. The way the city rearranges itself after each boss is something I've never seen in a game before."
       }
     ]
   },

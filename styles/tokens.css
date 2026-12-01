@@ -200,3 +200,6 @@
 .t-toolbar-bold-24 { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: normal; }
 .t-toolbar-italic-24 { font-family: var(--font-sans); font-weight: 600; font-size: 24px; line-height: normal; font-style: italic; }
 .t-toolbar-strikethrough-24 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: normal; text-decoration: line-through; }
+
+/* Figma text styles use vertical trim (cap height to baseline): the box hugs the letters */
+.t-title-semi-bold-36, .t-title-semi-bold-24, .t-note-semi-bold-12, .t-body-regular-18, .t-note-underline-12, .t-title-semi-bold-underline-24, .t-note-bold-24, .t-body-regular-24, .t-title-semi-bold-16, .t-note-semi-bold-16, .t-body-regular-14, .t-hero-semi-bold-64 { text-box: trim-both cap alphabetic; }

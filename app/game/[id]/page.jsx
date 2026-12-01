@@ -1,101 +1,230 @@
 'use client';
-import { use } from 'react';
+import Link from 'next/link';
+import { use, useState } from 'react';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import Icon from '@/components/Icon';
 import AskAi from '@/components/AskAi';
-import Button from '@/components/Button';
+import GameCard from '@/components/GameCard';
+import LogButton from '@/components/LogButton';
+import LogEntryModal from '@/components/LogEntryModal';
+import Rating from '@/components/inputs/Rating';
+import { Stars } from '@/components/home/Sections';
 import { useApp } from '@/components/AppState';
 import { getGame, reviewsFor } from '@/lib/data';
 import styles from './game.module.css';
 
-function Stars({ value, size = 24 }) {
-  const full = Math.floor(value), half = value % 1 !== 0;
-  return <span className={styles.stars}>{[0, 1, 2, 3, 4].map((i) => <Icon key={i} size={size} name={i < full ? 'star-full' : i === full && half ? 'star-half' : 'star-empty'} />)}</span>;
-}
+const STAT_ROWS = [['plays', 'Plays', 'game'], ['playing', 'Playing', 'play-line'], ['backlogs', 'Backlogs', 'backlog'], ['wishlists', 'Wishlists', 'wishlist'], ['ratings', 'Ratings', 'star-solid']];
+const FILTERS = [['latest', 198], ['everyone', 198], ['all editions', 336]];
 
-// 5.0.0 Game Detail
+// 5.0.0 Game Detail, laid out 1:1 from the Figma frame
 export default function GamePage({ params }) {
   const { id } = use(params);
   const g = getGame(id);
-  const { statuses, aiOpen } = useApp();
+  const { statuses, setStatus, aiOpen } = useApp();
+  const [logging, setLogging] = useState(false);
+  const [myRating, setMyRating] = useState(null);
+  const [liked, setLiked] = useState(false);
+  const [tab, setTab] = useState('editions');
+  const [toast, setToast] = useState(null);
   if (!g) return <><Header /><main className="page"><p>Game not found.</p></main></>;
+
   const status = statuses[g.id];
   const reviews = reviewsFor(g.id);
-  const hero = g.hero || g.cover;
+  const tags = g.tags || g.genres.map((x) => ({ genre: x, label: x }));
+  const related = g.related?.[tab] || [];
+  const say = (t) => { setToast(t); setTimeout(() => setToast(null), 2400); };
 
   return (
     <>
       <Header />
-      <div className={styles.hero} style={{ backgroundImage: `url(${hero})` }} key={g.id} />
+      <div className={styles.hero} key={g.id}>
+        <img src={g.hero || g.cover} alt="" />
+      </div>
       <main className={`page ${styles.main}`} key={`m-${g.id}`}>
-        <div className={styles.top}>
-          <aside className={styles.side}>
-            <img src={g.cover} alt={g.title} className={styles.poster} />
-            <Button size="lg" iconRight="arrow-right">log game</Button>
-            {status && <span className={`t-note-semi-bold-16 ${styles.status} ${styles[status]}`}>on your {status}</span>}
-            <div className={styles.platforms}>
-              <p className="t-title-semi-bold-24">platforms</p>
-              {(g.platforms || []).map((p) => <p key={p} className="t-note-semi-bold-16">{p}</p>)}
+        <aside className={styles.side}>
+          <div className={styles.sideTop}>
+            <div className={styles.poster}><img src={g.poster || g.cover} alt={g.title} /></div>
+            <div className={styles.actions}>
+              <button className={`t-title-semi-bold-24 ${styles.logBtn}`} onClick={() => setLogging(true)}>log game <Icon name="arrow-right" size={24} /></button>
+              <button className={`${styles.square} ${status === 'wishlist' ? styles.squareOn : ''}`} aria-pressed={status === 'wishlist'} aria-label="add to wishlist"
+                onClick={() => { const on = status !== 'wishlist'; setStatus(g.id, on ? 'wishlist' : undefined); say(on ? `added ${g.title} to your wishlist` : 'removed from wishlist'); }}>
+                <Icon name="wishlist" size={28} />
+              </button>
+              <button className={`${styles.square} ${liked ? styles.squareOn : ''}`} aria-pressed={liked} aria-label="favorite" onClick={() => setLiked((l) => !l)}>
+                <Icon name={liked ? 'heart-filled' : 'heart'} size={28} />
+              </button>
             </div>
-          </aside>
-
-          <section className={styles.info}>
-            <div className={styles.genres}>{g.genres.map((x) => <span key={x} className={`t-note-semi-bold-16 ${styles.genre}`} style={{ background: `var(--genre-${x})` }}><Icon name={`genre-${x}`} size={24} />{x}</span>)}</div>
-            <h1 className="t-hero-semi-bold-64">{g.title}</h1>
-            <p className="t-note-semi-bold-16">by {g.studio}&nbsp;&nbsp;&nbsp; Released {g.releaseDate || g.year}</p>
-            <p className={`t-body-regular-18 ${styles.about}`}>{g.about}</p>
-            {!aiOpen && <div><AskAi label="ask about this game" /></div>}
-
-            {g.trailer && (
-              <div className={styles.block}>
-                <h2 className="t-title-semi-bold-24">trailers</h2>
-                <div className={styles.trailers}>{[0, 1, 2].map((i) => (
-                  <button key={i} className={styles.trailer} style={{ backgroundImage: `url(${g.trailer})` }} aria-label={`play trailer ${i + 1}`}><span className={styles.play}>▶</span></button>
-                ))}</div>
-              </div>
-            )}
-
-            <div className={`${styles.block} ${styles.statRow}`}>
-              <div className={styles.rating}>
-                <p className="t-note-semi-bold-12">avg. rating</p>
-                <p className="t-hero-semi-bold-64">{g.rating ?? '–'}</p>
-                {g.rating && <Stars value={Math.round(g.rating * 2) / 2} />}
-                <p className={`t-note-semi-bold-12 ${styles.muted}`}>{g.ratings || '–'} ratings</p>
-              </div>
-              <dl className={styles.stats}>
-                {[['plays', '7.1k'], ['playing', '1.2k'], ['backlogs', '3.4k'], ['wishlists', '2.0k']].map(([k, v]) => (
-                  <div key={k}><dt className="t-note-semi-bold-12">{k}</dt><dd className="t-note-semi-bold-12">{v}</dd></div>
-                ))}
-                <div><dt className="t-note-semi-bold-12">hours to beat</dt><dd className="t-note-semi-bold-12">~{g.hours ?? '–'}</dd></div>
-              </dl>
+            {status && <span className={`t-note-semi-bold-16 ${styles.onYour} ${styles[status]}`}>on your {status}</span>}
+            <div className={styles.review}>
+              <p className="t-note-semi-bold-16">leave a review</p>
+              <Rating value={myRating} onChange={setMyRating} size={48} mono />
             </div>
+          </div>
+          <div className={styles.platforms}>
+            <p className="t-note-semi-bold-16">platforms</p>
+            <div>{(g.platforms || []).map((p) => <span key={p} className={`t-title-semi-bold-24 ${styles.platform}`}>{p}</span>)}</div>
+          </div>
+          {!aiOpen && <div><AskAi /></div>}
+        </aside>
 
-            {g.usersSay && (
-              <div className={styles.block}>
-                <h2 className="t-title-semi-bold-24">users say</h2>
-                <p className="t-body-regular-18">{g.usersSay}</p>
-                <p className={`t-note-semi-bold-12 ${styles.muted}`}>AI generated from text of user reviews</p>
+        <div className={styles.content}>
+          <section className={styles.intro}>
+            <div className={styles.titleRow}>
+              <h1 className={`t-hero-semi-bold-64 ${styles.title}`}>{g.title}</h1>
+              <div className={styles.tags}>{tags.map((t) => (
+                <span key={t.label} className={`${styles.tag} ${styles['g-' + t.genre]}`}><Icon name={`genre-${t.genre}`} size={32} />{t.label}</span>
+              ))}</div>
+            </div>
+            <div className={styles.introText}>
+              <p className={`t-note-bold-24 ${styles.meta}`}><span>by {g.studio}</span><span>Released {g.releaseDate || g.year}</span></p>
+              <p className="t-body-regular-24">{g.about}</p>
+            </div>
+          </section>
+
+          {g.trailer && (<>
+            <hr className={styles.rule} />
+            <section className={styles.block}>
+              <h2 className="t-title-semi-bold-24">trailers</h2>
+              <div className={styles.trailers}>{[0, 1, 2].map((i) => (
+                <button key={i} className={styles.trailer} aria-label={`play trailer ${i + 1}`}>
+                  <img src={g.trailer} alt="" />
+                  <span className={styles.play}><Icon name="play" size={52} /></span>
+                </button>
+              ))}</div>
+            </section>
+          </>)}
+
+          <hr className={styles.rule} />
+          <section className={styles.stats}>
+            <div className={styles.avg}>
+              <p className="t-note-semi-bold-16">avg. rating</p>
+              <p className="t-hero-semi-bold-64">{g.rating ?? '–'}</p>
+              <div className={styles.hist}>
+                <div className={styles.bars}>{(g.histogram || [7, 7, 7, 7, 7, 12, 30, 50, 60, 30]).map((h, i) => <span key={i} style={{ height: h }} />)}</div>
+                <div className={styles.histAxis}><span className="t-note-semi-bold-16">1<Icon name="star-solid" size={16} /></span><span className="t-note-semi-bold-16">5<Icon name="star-solid" size={16} /></span></div>
               </div>
-            )}
-
-            <div className={styles.block} id="reviews">
-              <h2 className="t-title-semi-bold-24">reviews</h2>
-              {reviews.length === 0 && <p className={`t-body-regular-14 ${styles.muted}`}>No reviews yet.</p>}
-              {reviews.map((r) => (
-                <article key={r.user} className={styles.review}>
-                  <span className={styles.avatar}>{r.user[0]}</span>
-                  <div>
-                    <p className="t-note-semi-bold-12"><span className={`${styles.chip} ${styles[r.status]}`}>{r.status}</span> on {r.platform}</p>
-                    <p className="t-title-semi-bold-24">{r.user} <span className={`t-note-semi-bold-12 ${styles.muted}`}>reviewed {g.title}</span></p>
-                    <Stars value={r.stars} />
-                    <p className="t-body-regular-18">{r.text}</p>
-                  </div>
-                </article>
+            </div>
+            <dl className={styles.counts}>
+              {STAT_ROWS.map(([k, label, icon]) => (
+                <div key={k}><dt className="t-note-semi-bold-16"><Icon name={icon} size={24} />{label}</dt><dd className="t-note-semi-bold-16">{g.stats?.[k] ?? '–'}</dd></div>
+              ))}
+            </dl>
+            <div className={styles.lists}>
+              {(g.lists || ['–', '–', '–', '–', '–', '–']).map((n, i) => (
+                <a key={i} href="#" onClick={(e) => e.preventDefault()} className={styles.list}><span className="t-title-semi-bold-36">{n}</span><span className="t-note-semi-bold-16">lists</span></a>
               ))}
             </div>
           </section>
+
+          {g.clips && (<>
+            <hr className={styles.rule} />
+            <section className={styles.block}>
+              <div className={styles.head}><h2 className="t-title-semi-bold-24">popular clips</h2><a href="#" onClick={(e) => e.preventDefault()} className="t-title-semi-bold-underline-24">see all</a></div>
+              <div className={styles.clips}>{g.clips.map((c) => (
+                <article key={c.user} className={styles.clip}>
+                  <button className={styles.clipArt} aria-label={`play ${c.user}'s clip`}><img src={c.art} alt="" /><span className={styles.play}><Icon name="play" size={52} /></span></button>
+                  <div className={styles.clipInfo}>
+                    <div className={styles.between}><span className="t-title-semi-bold-24">{c.user}</span><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{c.date}</span></div>
+                    <p className={styles.line}><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>playing</span><span className="t-note-underline-12">{g.title}</span></p>
+                    <Counts likes={c.likes} comments={c.comments} />
+                  </div>
+                </article>
+              ))}</div>
+            </section>
+          </>)}
+
+          {g.related && (<>
+            <hr className={styles.rule} />
+            <section className={styles.block16}>
+              <div className={styles.head}>
+                <div className={styles.relHead}>
+                  <h2 className="t-title-semi-bold-24">related games</h2>
+                  <div className={styles.toggle} role="tablist">{['editions', 'series'].map((t) => (
+                    <button key={t} role="tab" aria-selected={tab === t} className={`t-note-semi-bold-16 ${tab === t ? styles.segOn : ''}`} onClick={() => setTab(t)}>{t}</button>
+                  ))}</div>
+                </div>
+                <a href="#" onClick={(e) => e.preventDefault()} className="t-title-semi-bold-underline-24">see all</a>
+              </div>
+              <div className={styles.related}>{related.map((r) => {
+                const rg = getGame(r.id);
+                return rg && <GameCard key={r.id} size={188} game={{ ...rg, cover: r.cover || rg.cover, genres: r.genres || rg.genres }} href={`/game/${r.id}`} />;
+              })}</div>
+            </section>
+          </>)}
+
+          <hr className={styles.rule} />
+          <section className={styles.usersSay}>
+            <div className={styles.usersText}>
+              <h2 className="t-title-semi-bold-36">reviews</h2>
+              {g.usersSay && <>
+                <p className="t-note-bold-24">users say</p>
+                <p className={`t-body-regular-24 ${styles.say}`}>{g.usersSay}</p>
+                <p className={`t-note-semi-bold-16 ${styles.tertiary}`}>AI Generated from text of user reviews</p>
+              </>}
+            </div>
+            {!aiOpen && <div><AskAi /></div>}
+          </section>
+
+          <hr className={styles.rule} />
+          <section className={styles.reviews} id="reviews">
+            <div className={styles.head}>
+              <div className={styles.filters}>{FILTERS.map(([f, w]) => (
+                <button key={f} className={styles.filter} style={{ width: w }}><span>{f}</span><Icon name="chevron" size={36} /></button>
+              ))}</div>
+              <a href="#" onClick={(e) => e.preventDefault()} className="t-title-semi-bold-underline-24">see all</a>
+            </div>
+            <div className={styles.reviewList}>
+              {reviews.length === 0 && <p className={`t-body-regular-18 ${styles.tertiary}`}>No reviews yet.</p>}
+              {reviews.map((r) => <Review key={r.user} r={r} game={g} />)}
+            </div>
+          </section>
+          {reviews.length > 0 && <a href="#" onClick={(e) => e.preventDefault()} className={`t-title-semi-bold-underline-24 ${styles.seeAllReviews}`}>see all reviews</a>}
         </div>
       </main>
+      <Footer />
+
+      <LogButton onClick={() => setLogging(true)} />
+      {logging && <LogEntryModal draft={{ gameId: g.id }} onClose={() => setLogging(false)}
+        onLogged={(game, log) => { setStatus(game.id, log.status); say(`logged · ${game.title} · ${log.status}`); }} />}
+      {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
     </>
+  );
+}
+
+function Counts({ likes = 0, comments = 0, label }) {
+  const [on, setOn] = useState(false);
+  return (
+    <span className={styles.countRow}>
+      <button className={`${styles.like} ${on ? styles.liked : ''}`} aria-pressed={on} onClick={() => setOn((x) => !x)}>
+        <Icon name={on ? 'heart-filled' : 'heart'} size={24} /><span className="t-note-semi-bold-12">{likes + (on ? 1 : 0)}{label ? ' likes' : ''}</span>
+      </button>
+      <span className={styles.like}><Icon name="comment" size={24} /><span className="t-note-semi-bold-12">{comments}</span></span>
+    </span>
+  );
+}
+
+// card/lrg-review
+function Review({ r, game }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <article className={styles.lrg}>
+      <img src="/game/cr-avatar.jpg" alt="" className={styles.avatar} />
+      <div className={styles.lrgBody}>
+        <p className={styles.line}><span className={`t-note-semi-bold-16 ${styles.statusChip} ${styles[r.status]}`}>{r.status}</span><span className={`t-note-semi-bold-16 ${styles.secondary}`}>on {r.platform}</span></p>
+        <div className={styles.stack8}>
+          <div className={styles.between}>
+            <p className={styles.line8}><span className="t-title-semi-bold-24">{r.user}</span><span className={`${styles.mono20} ${styles.tertiary}`}>reviewed</span><Link href={`/game/${game.id}`} className={`${styles.mono20} ${styles.u}`}>{game.title}</Link></p>
+            <span className={styles.date}>{r.date}</span>
+          </div>
+          <Stars rating={r.stars} size={36} />
+        </div>
+        <p className={`${styles.reviewText} ${open ? '' : styles.clamp}`}>{r.text}</p>
+        <div className={styles.lrgFoot}>
+          <Counts likes={r.likes} comments={r.comments} label />
+          <button className={`t-note-underline-12 ${styles.tertiaryLink}`} onClick={() => setOpen((o) => !o)}>{open ? 'collapse' : 'expand'}</button>
+        </div>
+      </div>
+    </article>
   );
 }
