@@ -13,11 +13,11 @@ export const TOP5 = [
 export const STEPS = {
   rating: {
     user: 'why is this rated a 4.2?',
-    thinking: 'reading 2.8k ratings and 1.1k reviews of control resonant…',
+    thinking: 'reading 7.1k ratings and 1.1k reviews of control resonant…',
     ai: [
       { t: 'text', v: 'most players rate it 4 or 5 stars. they love the switch to fast melee combat and how manhattan folds and rearranges itself between fights.' },
       { t: 'text', v: "the lower scores mostly say the same two things: they miss the service weapon from control, and the last few bosses spike in difficulty." },
-      { t: 'source', v: 'from 2.8k ratings · 1.1k written reviews · spoilers hidden' },
+      { t: 'source', v: 'from 7.1k ratings · 1.1k written reviews · spoilers hidden' },
     ],
     next: [{ label: 'similar games?', go: 'similar' }, { label: 'would i like this game?', go: 'likeit' }],
   },
@@ -28,11 +28,11 @@ export const STEPS = {
   },
   start: {
     user: 'find games like control resonant',
-    thinking: 'matching control resonant against your top rated and 2.8k player logs…',
+    thinking: 'matching control resonant against your top rated and 7.1k player logs…',
     ai: [
       { t: 'text', v: 'here are 5 games that play like control resonant. i weighted them toward fast, close-up combat, since you rated elden ring and hollow knight 5 stars.' },
       { t: 'list', v: TOP5 },
-      { t: 'source', v: 'from your logs + 2.8k players who logged control resonant' },
+      { t: 'source', v: 'from your logs + 7.1k players who logged control resonant' },
     ],
     next: [{ label: 'what are these about?', go: 'about' }, { label: 'which is shortest?', go: 'shortest' }],
   },
@@ -47,7 +47,7 @@ export const STEPS = {
     ai: [
       { t: 'text', v: 'quick versions, no spoilers:' },
       { t: 'bullets', v: [
-        ['control', 'Jesse Faden takes over a secret agency inside a building that rearranges itself. ~12 hrs'],
+        ['control', 'Jesse takes over a secret agency inside a building that rearranges itself. ~12 hrs'],
         ['devil may cry 5', 'three demon hunters, three fighting styles, one ruined city. ~15 hrs'],
         ['alan wake', 'a writer searches a mountain town while his own story comes true around him. ~11 hrs'],
         ['hi-fi rush', 'every attack lands on the beat in a fight against a robot corporation. ~10 hrs'],
