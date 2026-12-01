@@ -124,7 +124,7 @@ export default function GamePage({ params }) {
             <hr className={styles.rule} />
             <section className={styles.block}>
               <div className={styles.head}><h2 className="t-title-semi-bold-24">popular clips</h2><a href="#" onClick={(e) => e.preventDefault()} className="t-title-semi-bold-underline-24">see all</a></div>
-              <div className={styles.clips}>{g.clips.map((c) => (
+              <div className={styles.clips}>{g.clips.slice(0, 3).map((c) => (
                 <article key={c.user} className={styles.clip}>
                   <button className={styles.clipArt} aria-label={`play ${c.user}'s clip`}><img src={c.art} alt="" /><span className={styles.play}><Icon name="play" size={52} /></span></button>
                   <div className={styles.clipInfo}>

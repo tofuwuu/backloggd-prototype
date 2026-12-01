@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Icon from '../Icon';
 import GameCard from '../GameCard';
+import GenreGlyph from '../GenreGlyph';
 import { getGame } from '@/lib/data';
 import styles from './Sections.module.css';
 
@@ -95,7 +96,7 @@ export function GenreRow({ data }) {
       <div className={styles.genreRow}>
         {data.items.map((g) => (
           <button key={g} className={`t-title-semi-bold-36 ${styles.genreBtn} ${styles['g-' + g]}`}>
-            <Icon name={`genre-${g}`} size={64} />{g}
+            <GenreGlyph genre={g} size={64} />{g}
           </button>
         ))}
       </div>

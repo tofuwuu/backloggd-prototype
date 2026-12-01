@@ -207,3 +207,6 @@
 
 /* Figma text styles use vertical trim (cap height to baseline): the box hugs the letters */
 .t-title-semi-bold-36, .t-title-semi-bold-24, .t-note-semi-bold-12, .t-body-regular-18, .t-note-underline-12, .t-title-semi-bold-underline-24, .t-note-bold-24, .t-body-regular-24, .t-title-semi-bold-16, .t-note-semi-bold-16, .t-title-semi-bold-20, .t-note-semi-bold-20, .t-title-semi-bold-28, .t-hero-semi-bold-48, .t-body-regular-14, .t-hero-semi-bold-64 { text-box: trim-both cap alphabetic; }
+
+/* typed text must keep its full line box, or descenders get clipped */
+input, textarea, [contenteditable] { text-box: none !important; }

@@ -1,0 +1,43 @@
+/* button/genre icon micro-animations. Timings are the Figma prototype's (smart animate 300ms, loops 180ms / 150ms). */
+.glyph { display: block; flex: none; overflow: hidden; fill: var(--background-dark); background: var(--c); }
+.glyph path { transform-box: view-box; transform-origin: 32px 32px; transition: transform 300ms var(--ease), opacity 300ms var(--ease); }
+.inset { clip-path: inset(5.33px); }
+
+/* adventure: chevrons climb */
+:global(button:hover) > .adventure .a1 { transform: translateY(-39.7px); }
+:global(button:hover) > .adventure .a2 { transform: translateY(-21px); }
+:global(button:hover) > .adventure .a3 { transform: translateY(-33px); }
+
+/* tactical: zooms through, comes back inverted (orange mark on the dark square) */
+.tactical .t2 { fill: var(--genre-tactical); opacity: 0; transform: scale(0.2); }
+:global(button:hover) > .tactical .t1 { transform: scale(10); }
+:global(button:hover) > .tactical .t2 { opacity: 1; transform: none; }
+:global(button:active) > .tactical .t1 { transform: none; transition-duration: 150ms; }
+:global(button:active) > .tactical .t2 { opacity: 0; transition-duration: 150ms; }
+
+/* simulation: blades burst out from the centre; pressed spins them back */
+:global(button:hover) > .simulation .s1 { transform: scale(10); }
+:global(button:active) > .simulation .s1 { transform: rotate(90deg); transition-duration: 150ms; }
+
+/* combat: halves swap sides when pressed */
+:global(button:active) > .combat .cl { transform: scaleX(-1); transition-duration: 150ms; }
+:global(button:active) > .combat .cr { transform: scaleX(-1); transition-duration: 150ms; }
+.combat .cl { transform-origin: 18.3px 32px; } .combat .cr { transform-origin: 45.3px 32px; }
+
+/* arcade (4 frames × 180ms) and tabletop (5 frames × 150ms) loop while hovered */
+.frame { opacity: 0; transition: none !important; }
+:global(button:hover) > .loop4 .rest, :global(button:hover) > .loop5 .rest { opacity: 0; transition: none; }
+:global(button:hover) > .loop4 .frame { animation: frame4 720ms steps(1) infinite; }
+:global(button:hover) > .loop5 .frame { animation: frame5 750ms steps(1) infinite; }
+.loop4 .f1 { animation-delay: -540ms !important; } .loop4 .f2 { animation-delay: -360ms !important; } .loop4 .f3 { animation-delay: -180ms !important; }
+.loop5 .f1 { animation-delay: -600ms !important; } .loop5 .f2 { animation-delay: -450ms !important; } .loop5 .f3 { animation-delay: -300ms !important; } .loop5 .f4 { animation-delay: -150ms !important; }
+:global(button:active) > .loop4 .frame, :global(button:active) > .loop5 .frame { animation: none; opacity: 0; }
+:global(button:active) > .loop4 .rest, :global(button:active) > .loop5 .rest { opacity: 1; }
+@keyframes frame4 { 0% { opacity: 1; } 25% { opacity: 0; } }
+@keyframes frame5 { 0% { opacity: 1; } 20% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph path { transition: none; }
+  :global(button:hover) > .loop4 .frame, :global(button:hover) > .loop5 .frame { animation: none; }
+  :global(button:hover) > .loop4 .rest, :global(button:hover) > .loop5 .rest { opacity: 1; }
+}
