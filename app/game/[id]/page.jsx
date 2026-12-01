@@ -25,14 +25,17 @@ export default function GamePage({ params }) {
   const [logging, setLogging] = useState(false);
   const [myRating, setMyRating] = useState(null);
   const [liked, setLiked] = useState(false);
-  const [tab, setTab] = useState('editions');
+  const [tabPick, setTab] = useState(null);
   const [toast, setToast] = useState(null);
   if (!g) return <><Header /><main className="page"><p>Game not found.</p></main></>;
 
   const status = statuses[g.id];
   const reviews = reviewsFor(g.id);
   const tags = g.tags || g.genres.map((x) => ({ genre: x, label: x }));
+  const tabs = Object.keys(g.related || {});
+  const tab = tabs.includes(tabPick) ? tabPick : tabs[0];
   const related = g.related?.[tab] || [];
+  const trailers = g.trailers || (g.trailer ? [g.trailer, g.trailer, g.trailer] : []);
   const say = (t) => { setToast(t); setTimeout(() => setToast(null), 2400); };
 
   return (
@@ -82,13 +85,13 @@ export default function GamePage({ params }) {
             </div>
           </section>
 
-          {g.trailer && (<>
+          {trailers.length > 0 && (<>
             <hr className={styles.rule} />
             <section className={styles.block}>
               <h2 className="t-title-semi-bold-24">trailers</h2>
-              <div className={styles.trailers}>{[0, 1, 2].map((i) => (
+              <div className={styles.trailers}>{trailers.map((src, i) => (
                 <button key={i} className={styles.trailer} aria-label={`play trailer ${i + 1}`}>
-                  <img src={g.trailer} alt="" />
+                  <img src={src} alt="" />
                   <span className={styles.play}><Icon name="play" size={52} /></span>
                 </button>
               ))}</div>
@@ -140,7 +143,7 @@ export default function GamePage({ params }) {
               <div className={styles.head}>
                 <div className={styles.relHead}>
                   <h2 className="t-title-semi-bold-24">related games</h2>
-                  <div className={styles.toggle} role="tablist">{['editions', 'series'].map((t) => (
+                  <div className={styles.toggle} role="tablist">{tabs.map((t) => (
                     <button key={t} role="tab" aria-selected={tab === t} className={`t-note-semi-bold-16 ${tab === t ? styles.segOn : ''}`} onClick={() => setTab(t)}>{t}</button>
                   ))}</div>
                 </div>
