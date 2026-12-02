@@ -34,9 +34,16 @@ export function MotionProvider({ children }) {
 }
 
 // the small inline version (AI "thinking", saving inside the log modal)
-export function LoadingTile({ size = 40, loop = true, onEnded, className = '' }) {
+// loadinggg_2: one cycle of the squares is 23 frames @ 24fps
+export const TILE_CYCLE_MS = (23 / 24) * 1000;
+
+// onCycles(n) fires once n full loops have actually played on screen (counted from first frame shown, so a slow load never cuts it short)
+export function LoadingTile({ size = 40, loop = true, onEnded, cycles = 0, onCycles, className = '' }) {
+  const t = useRef(null);
+  useEffect(() => () => clearTimeout(t.current), []);
+  const playing = () => { if (cycles && onCycles && !t.current) t.current = setTimeout(() => onCycles(cycles), cycles * TILE_CYCLE_MS + 80); };
   return <video className={`${styles.tile} ${className}`} style={{ width: size, height: size }} src="/motion/loading-tile.mp4" poster="/motion/loading-tile-poster.jpg"
-    autoPlay muted playsInline loop={loop} onEnded={onEnded} aria-hidden="true" />;
+    autoPlay muted playsInline loop={loop} onEnded={onEnded} onPlaying={playing} aria-hidden="true" />;
 }
 
 // splash: once per browser session per entry (site / onboarding). ?splash replays it. Click or any key skips.

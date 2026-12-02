@@ -22,6 +22,7 @@ export default function AiPanel() {
   const fileInput = useRef(null);
   const scroller = useRef(null);
   const laterTimer = useRef(null);
+  const tileSeen = useRef(null); // resolves once the loading tile has looped enough
 
   useEffect(() => { document.body.classList.toggle('ai-open', aiOpen); document.body.classList.toggle('ai-wide', aiOpen && wide); }, [aiOpen, wide]);
   useEffect(() => { scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' }); }, [chat, busy, next]);
@@ -34,8 +35,11 @@ export default function AiPanel() {
     clearTimeout(laterTimer.current);
     setNext([]);
     if (s.user || typed) setChat((c) => [...c, { from: 'user', v: typed || s.user }]);
+    // dwell until the loading animation has played full loops on screen (2 for 'thinking' steps, 1 for quick replies)
+    const seen = new Promise((r) => { tileSeen.current = r; });
     setBusy(s.thinking || true);
-    await wait(s.thinking ? 1400 : 700);
+    await Promise.race([seen, wait(6000)]);
+    tileSeen.current = null;
     if (s.action?.status) setStatus(...s.action.status);
     if (s.action?.navigate && path !== s.action.navigate) router.push(s.action.navigate);
     if (s.action?.scrollTo) document.getElementById(s.action.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -89,7 +93,7 @@ export default function AiPanel() {
           <div className={styles.chat}>
             {chat.map((m, i) => <Message key={i} m={m} router={router} />)}
             {busy && (
-              <div className={styles.thinking}><LoadingTile size={40} />
+              <div className={styles.thinking}><LoadingTile size={40} cycles={typeof busy === 'string' ? 2 : 1} onCycles={() => tileSeen.current?.()} />
                 <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'Thinking…'}</span>
               </div>
             )}
