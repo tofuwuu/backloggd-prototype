@@ -95,7 +95,7 @@ function Welcome({ onNext }) {
           <Field label="Password">
             <span className={styles.pw}>
               <input className={`t-body-regular-18 ${styles.input}`} type={show ? 'text' : 'password'} defaultValue="hornet4ever" autoComplete="off" />
-              <button type="button" className={`t-note-underline-12 ${styles.eye}`} onClick={() => setShow((s) => !s)} aria-pressed={show}>{show ? 'hide' : 'show'}</button>
+              <button type="button" className={`${styles.eye} ${show ? styles.eyeOn : ''}`} onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? 'hide password' : 'show password'}><Icon name="eye" size={24} /></button>
             </span>
           </Field>
           <div className={styles.full}><Button type="submit" size="lg" iconRight="arrow-right">sign up</Button></div>

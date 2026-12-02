@@ -41,7 +41,8 @@
 .or { display: flex; align-items: center; gap: 12px; color: var(--text-light-tertiary); margin: 8px 0; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--border-divider); }
 .pw { position: relative; display: block; }
-.eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light-tertiary); }
+.eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: grid; color: var(--icon-light); transition: color var(--dur-fast) var(--ease); }
+.eyeOn { color: var(--brand-lavender); }
 .eye:hover { color: var(--brand-lavender); }
 .full { margin-top: 8px; } .full > button { width: 100%; justify-content: space-between; }
 .center { text-align: center; margin: 0; }
