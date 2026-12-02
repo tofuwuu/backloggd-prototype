@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { openGame } from '@/lib/viewTransition';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import GamePreview from './GamePreview';
@@ -13,6 +15,14 @@ export default function GameCard({ game, size = 260, onClick, href, showGenres =
   const ref = useRef(null);
   const timer = useRef(null);
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  // game links: the cover glides into the game page poster (plain clicks only; cmd/ctrl-click still opens a tab)
+  const click = (e) => {
+    if (onClick) return onClick(e);
+    if (!href?.startsWith('/game/') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); leave();
+    openGame(router, href, ref.current?.querySelector('img'));
+  };
   const enter = () => { if (!preview) return; clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 600); };
   const leave = () => { clearTimeout(timer.current); setOpen(false); };
   useEffect(() => {
@@ -24,7 +34,7 @@ export default function GameCard({ game, size = 260, onClick, href, showGenres =
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <>
-      <Tag ref={ref} className={styles.card} style={size ? { width: size, height: size } : undefined} onClick={onClick} href={href}
+      <Tag ref={ref} className={styles.card} style={size ? { width: size, height: size } : undefined} onClick={linked ? click : undefined} href={href}
         aria-label={linked ? game.title : undefined} onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}>
         <img src={game.cover} alt={linked ? '' : game.title} className={styles.cover} />
         {showGenres && (

@@ -45,3 +45,20 @@ body.ai-open .app { margin-left: 528px; }
 
 /* splash: paint the motion green before the app hydrates, so the page never flashes before the splash */
 html[data-splash] body::after { content: ''; position: fixed; inset: 0; z-index: 999; background: var(--motion-green); }
+
+/* opening a game page (lib/viewTransition openGame): the clicked cover becomes the poster,
+   the hero art cross-fades in place, the page content rises in; header + ai panel hold still */
+.site-header-vt { view-transition-name: site-header; }
+.ai-panel-vt { view-transition-name: ai-panel; }
+::view-transition-old(site-header), ::view-transition-new(site-header),
+::view-transition-old(ai-panel), ::view-transition-new(ai-panel) { animation: none; }
+::view-transition-group(site-header), ::view-transition-group(ai-panel) { animation: none; }
+::view-transition-group(game-poster) { animation-duration: 620ms; z-index: 30; }
+::view-transition-old(game-poster), ::view-transition-new(game-poster) { height: 100%; object-fit: cover; }
+::view-transition-old(game-poster) { animation: 260ms ease both vt-out; }
+::view-transition-new(game-poster) { animation: 260ms ease both vt-in; }
+::view-transition-old(game-hero) { animation: 500ms ease both vt-out; }
+::view-transition-new(game-hero) { animation: 500ms ease both vt-in; }
+html[data-vt="game"]::view-transition-old(root) { animation: 280ms ease both vt-out; }
+html[data-vt="game"]::view-transition-new(root) { animation: 480ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise; }
+@keyframes vt-rise { from { opacity: 0; transform: translateY(24px); } }

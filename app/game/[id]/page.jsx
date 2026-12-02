@@ -65,10 +65,10 @@ export default function GamePage({ params }) {
   return (
     <>
       <Header />
-      <div className={styles.hero} key={g.id}>
+      <div className={styles.hero} key={g.id} style={{ viewTransitionName: 'game-hero' }}>
         <img src={g.hero || g.cover} alt="" />
       </div>
-      <main className={`page ${styles.main}`} key={`m-${g.id}`}>
+      <main className={`page ${styles.main}`} key={`m-${g.id}`} data-game={g.id}>
         <aside ref={sideRef} className={styles.side}>
           <div className={styles.sideTop}>
             <div className={styles.poster} data-poster><img src={g.poster || g.cover} alt={g.title} /></div>

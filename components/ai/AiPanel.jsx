@@ -6,6 +6,7 @@ import Icon from '../Icon';
 import { getGame } from '@/lib/data';
 import { STEPS, STARTERS, CHIPS } from './script';
 import { LoadingTile } from '../Motion';
+import { openGame } from '@/lib/viewTransition';
 import styles from './AiPanel.module.css';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,6 +30,14 @@ export default function AiPanel() {
 
   const context = path.startsWith('/u/') ? "juno's journal" : (getGame(path.split('/').pop())?.title || 'home');
 
+  // game pages open with the cover morphing out of the chat (the newest card/row for that game)
+  const go = (url) => {
+    if (!url.startsWith('/game/')) { router.push(url); return; }
+    const id = url.split('/').pop();
+    const imgs = scroller.current?.querySelectorAll(`[data-ai-game="${id}"] img`);
+    openGame(router, url, imgs?.[imgs.length - 1]);
+  };
+
   const run = async (key, typed) => {
     if (key === 'restart') { clearTimeout(laterTimer.current); resetAi(); setNext([]); router.push('/game/control-resonant'); return; }
     const s = STEPS[key]; if (!s || busy) return;
@@ -41,7 +50,7 @@ export default function AiPanel() {
     await Promise.race([seen, wait(6000)]);
     tileSeen.current = null;
     if (s.action?.status) setStatus(...s.action.status);
-    if (s.action?.navigate && path !== s.action.navigate) router.push(s.action.navigate);
+    if (s.action?.navigate && path !== s.action.navigate) go(s.action.navigate);
     if (s.action?.scrollTo) document.getElementById(s.action.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setBusy(false);
     // reveal ai blocks one after another
@@ -59,7 +68,7 @@ export default function AiPanel() {
   };
 
   return (
-    <aside className={`${styles.panel} ${aiOpen ? styles.open : ''} ${wide ? styles.wide : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
+    <aside className={`${styles.panel} ai-panel-vt ${aiOpen ? styles.open : ''} ${wide ? styles.wide : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
       <header className={styles.head}>
         <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={40} height={37} /><span className="t-title-semi-bold-28">loggd ai</span></span>
         <div className={styles.headBtns}>
@@ -91,7 +100,7 @@ export default function AiPanel() {
           </div>
         ) : (
           <div className={styles.chat}>
-            {chat.map((m, i) => <Message key={i} m={m} router={router} />)}
+            {chat.map((m, i) => <Message key={i} m={m} go={go} open={next.some((n) => n.go === 'open') ? () => run('open') : null} />)}
             {busy && (
               <div className={styles.thinking}><LoadingTile size={40} cycles={typeof busy === 'string' ? 2 : 1} onCycles={() => tileSeen.current?.()} />
                 <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'Thinking…'}</span>
@@ -131,7 +140,7 @@ export default function AiPanel() {
   );
 }
 
-function Message({ m, router }) {
+function Message({ m, go, open }) {
   if (m.from === 'user') return <p className={`t-title-semi-bold-16 ${styles.user}`}>{m.v}</p>;
   if (m.t === 'text') return <p className={`t-body-regular-18 ${styles.ai}`}>{m.v}</p>;
   if (m.t === 'source') return <p className={`t-note-semi-bold-12 ${styles.muted}`}>{m.v}</p>;
@@ -142,7 +151,7 @@ function Message({ m, router }) {
   if (m.t === 'list') return (
     <ol className={styles.list}>
       {m.v.map((r, i) => { const g = getGame(r.id); return (
-        <li key={r.id}><button className={styles.row} onClick={() => router.push(`/game/${r.id}`)}>
+        <li key={r.id}><button className={styles.row} data-ai-game={r.id} onClick={() => go(`/game/${r.id}`)}>
           <img src={g.cover} alt="" />
           <span className={styles.rowInfo}>
             <span className="t-title-semi-bold-16">{i + 1}&nbsp; {g.title}</span>
@@ -155,14 +164,14 @@ function Message({ m, router }) {
     </ol>
   );
   if (m.t === 'game') { const g = getGame(m.v); return (
-    <div className={styles.summary}>
+    <button className={styles.summary} data-ai-game={g.id} aria-label={`open ${g.title}`} onClick={() => (open ? open() : go(`/game/${g.id}`))}>
       <img src={g.cover} alt="" />
       <div>
         <p className="t-title-semi-bold-24">{g.title}</p>
         <p className={`t-note-semi-bold-16 ${styles.lav}`}>{'★'.repeat(Math.floor(Math.round(g.rating * 2) / 2))}{Math.round(g.rating * 2) % 2 ? '½' : ''}&nbsp; {g.rating} ({g.ratings})</p>
         <p className={`t-note-semi-bold-12 ${styles.sub}`}>{g.genres.join(' · ')} · ~{g.hours} hrs to beat</p>
       </div>
-    </div>
+    </button>
   ); }
   return null;
 }

@@ -9,7 +9,7 @@ export default function Header() {
   const path = usePathname() || '/';
   const on = (p) => (path.startsWith(p) ? styles.on : '');
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} site-header-vt`}>
       <div className={`page ${styles.inner}`}>
         <Link href="/" className={styles.logo} aria-label="backloggd home">
           <img src="/logo.svg" alt="" width={180} height={79} className={styles.logoImg} />
