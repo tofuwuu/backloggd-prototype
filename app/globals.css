@@ -53,6 +53,9 @@ html[data-splash] body::after { content: ''; position: fixed; inset: 0; z-index:
 ::view-transition-old(site-header), ::view-transition-new(site-header),
 ::view-transition-old(ai-panel), ::view-transition-new(ai-panel) { animation: none; }
 ::view-transition-group(site-header), ::view-transition-group(ai-panel) { animation: none; }
+/* only on one side (e.g. the header-less journal editor): fade as usual */
+::view-transition-old(site-header):only-child, ::view-transition-old(ai-panel):only-child { animation: 220ms ease both vt-out; }
+::view-transition-new(site-header):only-child, ::view-transition-new(ai-panel):only-child { animation: 360ms 140ms ease both vt-in; }
 ::view-transition-group(game-poster) { animation-duration: 620ms; z-index: 30; }
 ::view-transition-old(game-poster), ::view-transition-new(game-poster) { height: 100%; object-fit: cover; }
 ::view-transition-old(game-poster) { animation: 260ms ease both vt-out; }
