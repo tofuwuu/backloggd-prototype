@@ -30,7 +30,7 @@
 
 /* right column */
 .content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 36px; padding-top: 403px; container: content / inline-size; }
-.rule { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-divider); }
+.rule { width: 100%; margin: 0 0 -1px; border: 0; border-top: 1px solid var(--border-divider); } /* figma lines take no height */
 .block { display: flex; flex-direction: column; gap: var(--space-24); }
 .block16 { display: flex; flex-direction: column; gap: var(--space-16); }
 .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
@@ -63,15 +63,17 @@
 .g-arcade { --c: var(--genre-arcade); } .g-tabletop { --c: var(--genre-tabletop); } .g-tactical { --c: var(--genre-tactical); }
 .introText { display: flex; flex-direction: column; gap: var(--space-24); padding: 0 16px; max-width: 1156px; }
 .meta { display: flex; gap: var(--space-48); }
+.meta > * { text-box: trim-both cap alphabetic; } /* flex rows don't get the cap-height trim; trim each piece like figma */
 
 /* trailers + clips share the play disc */
 .trailers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-12); }
 .trailer { position: relative; aspect-ratio: 1920 / 1080; padding: 0; overflow: hidden; }
 .trailer img { width: 100%; height: 100%; object-fit: cover; }
 .trailer::before { content: ''; position: absolute; inset: 0; background: var(--background-dark); opacity: 0.5; transition: opacity var(--dur) var(--ease); }
-.trailer:hover::before { opacity: 0.2; }
+.trailer:hover::before { opacity: 0.15; } /* figma card/trailer hover scrim */
 .trailer::after, .clipArt::after { content: ''; position: absolute; inset: 0; box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease); }
 .trailer:hover::after, .clipArt:hover::after { opacity: 1; }
+.trailer, .clipArt { transition: box-shadow var(--dur) var(--ease); } .trailer:hover, .clipArt:hover { box-shadow: var(--glow-outer); }
 .play {
   position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; z-index: 1;
   display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-full); background: var(--background-dark); color: var(--text-light);
@@ -85,7 +87,7 @@
 .hist { display: flex; flex-direction: column; gap: var(--space-8); margin-top: auto; }
 .bars { height: 127px; display: flex; align-items: flex-end; gap: 2px; }
 .bars span { flex: 1; background: var(--brand-lavender); }
-.histAxis { display: flex; justify-content: space-between; color: var(--neutral-dark-200); }
+.histAxis { height: 16px; display: flex; align-items: center; justify-content: space-between; color: var(--neutral-dark-200); }
 .histAxis span { display: inline-flex; align-items: center; gap: 2px; }
 .counts { display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-16); background: var(--neutral-dark-600); }
 .counts > div { display: flex; align-items: center; justify-content: space-between; height: 24px; }
@@ -93,7 +95,7 @@
 .counts dt { display: flex; align-items: center; gap: 6px; }
 .lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 17px; }
 .list {
-  display: flex; flex-direction: column; gap: var(--space-16); padding: 32px 24px; background: var(--background-surface); color: var(--text-light); text-decoration: none;
+  height: 134px; display: flex; flex-direction: column; gap: var(--space-16); padding: 32px 24px; background: var(--background-surface); color: var(--text-light); text-decoration: none; /* figma card/game-stat 132×134 */
   transition: box-shadow var(--dur) var(--ease);
 }
 .list:hover { box-shadow: var(--glow-card); }
@@ -108,9 +110,9 @@
 .clipInfo .between > :last-child { flex: none; white-space: nowrap; }
 .clipInfo .line { white-space: nowrap; } .clipInfo .line > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-block: 0.3em; margin-block: -0.3em; }
 .countRow { display: inline-flex; align-items: center; gap: var(--space-12); }
-.like { display: inline-flex; align-items: center; gap: 4px; color: var(--text-light); }
+.like { display: inline-flex; align-items: center; gap: 4px; color: var(--text-light); transition: color var(--dur-fast) var(--ease); }
 button.like :global(svg) { transition: color var(--dur-fast) var(--ease); }
-button.like:hover :global(svg), .liked :global(svg) { color: var(--brand-lavender); }
+button.like:hover, button.like:hover :global(svg), .liked :global(svg) { color: var(--brand-lavender); } /* figma button/like hover: icon + count */
 
 /* related */
 .relHead { display: flex; align-items: center; gap: 21px; }

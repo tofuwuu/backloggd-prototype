@@ -13,6 +13,8 @@
   content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease);
 }
 .sm:hover::after, .big:hover::after, .wide:hover::after, .square:hover::after { opacity: 1; }
+.sm, .big, .wide, .square { transition: box-shadow var(--dur) var(--ease); }
+.sm:hover, .big:hover, .wide:hover, .square:hover { box-shadow: var(--glow-outer); }
 
 /* card/sm-entry 544×170 */
 .sm { display: flex; height: 170px; background: var(--background-raised); }
@@ -21,8 +23,10 @@
 .day, .log { position: absolute; bottom: 0; padding: 10px; background: var(--background-raised); }
 .day { left: 0; min-width: 62px; text-align: center; }
 .log { left: 62px; height: 31px; }
-.smText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px; }
-.smBody { display: flex; flex-direction: column; gap: 8px; }
+.smText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 26px 12px 12px; }
+/* figma card/sm-entry: status at 26, title cap at 65, excerpt at 93. The title/excerpt keep their line-height
+   (clamped text can't be cap-trimmed), so the gaps are tuned to land the visible text on figma's positions */
+.smBody { display: flex; flex-direction: column; gap: 4px; }
 .smBody .clamp2 { line-height: 28px; margin-block: -4px -2px; }
 .smBody > span, .bigBody > span { text-box: none; }
 
@@ -51,4 +55,4 @@
   aspect-ratio: 1; display: grid; place-items: center; color: var(--text-light);
   border: 2px dashed var(--text-light-secondary); transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
-.newAlbum:hover { border-color: var(--brand-lavender); color: var(--brand-lavender); box-shadow: inset 0 0 16px rgb(208 173 249 / 0.25); }
+.newAlbum:hover { border-color: var(--brand-lavender); color: var(--brand-lavender); box-shadow: 0 0 28px 1px var(--lavender-700); }

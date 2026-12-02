@@ -1,6 +1,6 @@
 .main { display: flex; flex-direction: column; gap: var(--space-48); padding-top: var(--space-48); padding-bottom: 51px; }
 .sections { display: flex; flex-direction: column; gap: 36px; }
-.divider { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--border-divider); }
+.divider { width: 100%; margin: 0 0 -1px; border: 0; border-top: 1px solid var(--border-divider); } /* figma lines take no height */
 .toast {
   position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%); z-index: 40; margin: 0;
   padding: var(--space-12) var(--space-16); background: var(--background-raised);

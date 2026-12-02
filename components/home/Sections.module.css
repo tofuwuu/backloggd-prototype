@@ -27,9 +27,10 @@
 .clamp5 { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* every card glows lavender from the inside on hover, like card/default-game */
-.card { position: relative; display: flex; flex-direction: column; background: var(--background-surface); color: var(--text-light); text-decoration: none; overflow: hidden; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--background-surface); color: var(--text-light); text-decoration: none; overflow: hidden; transition: box-shadow var(--dur) var(--ease); }
 .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease); }
-a.card:hover::after, .clipCard:hover::after, .activity:hover::after, .gem:hover::after { opacity: 1; }
+a.card:hover::after, .clipCard:hover::after, .activity:hover::after, .gem:hover::after, .review:hover::after { opacity: 1; }
+a.card:hover, .clipCard:hover, .activity:hover, .gem:hover, .review:hover { box-shadow: var(--glow-outer); }
 
 .genres { position: absolute; top: 0; left: 0; display: flex; z-index: 1; }
 .stars { display: inline-flex; }

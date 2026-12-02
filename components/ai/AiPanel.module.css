@@ -29,21 +29,21 @@
   transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .card > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: var(--space-8); }
-.card:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--brand-lavender), 0 0 16px rgb(208 173 249 / 0.4); background: rgb(208 173 249 / 0.06); }
+.card:hover:not(:disabled) { box-shadow: var(--glow-card); }
 .card:disabled { cursor: default; }
 .cardIcon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--brand-lavender); color: var(--icon-dark); flex: none; }
 
 /* chip/ai-prompt */
 .chips { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
 .chip { padding: 10px 14px; border-radius: 10px; text-align: left; white-space: nowrap; background: var(--brand-lavender); color: var(--text-dark); transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-.chip:hover { background: var(--lavender-200); box-shadow: 0 0 16px var(--brand-lavender), inset 0 0 12px var(--brand-lavender); }
+.chip:hover { background: var(--lavender-200); box-shadow: 0 0 16px var(--brand-lavender); }
 /* next steps: button/hover (green) and button/outline, size sm */
 .next { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 .primary, .outline { height: var(--size-button-sm); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; white-space: nowrap; transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease); }
 .primary { background: var(--brand-green); color: var(--text-light); }
 .primary:hover { background: var(--green-400); box-shadow: 0 0 10px 2px var(--brand-green); }
 .outline { color: var(--brand-lavender); box-shadow: inset 0 0 0 1px var(--brand-lavender); }
-.outline:hover { color: var(--lavender-200); background: rgb(208 173 249 / 0.12); box-shadow: inset 0 0 0 1px var(--lavender-200), 0 0 16px var(--brand-lavender), inset 0 0 12px var(--brand-lavender); }
+.outline:hover { color: var(--lavender-200); box-shadow: inset 0 0 0 1px var(--lavender-200), 0 0 16px var(--brand-lavender); }
 
 .chat { display: flex; flex-direction: column; gap: var(--space-24); padding-bottom: var(--space-8); }
 .chat > * { animation: in 300ms var(--ease) both; }

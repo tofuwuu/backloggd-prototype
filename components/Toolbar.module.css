@@ -5,5 +5,5 @@
   transition: box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 .wide { padding: 0 10px; }
-.tool:hover { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
+.tool:hover { background: var(--neutral-dark-600); } /* figma button/toolbar hover: #151517 → #262629 */
 .on { box-shadow: inset 0 0 0 1px var(--brand-lavender); background: rgb(208 173 249 / 0.35); }

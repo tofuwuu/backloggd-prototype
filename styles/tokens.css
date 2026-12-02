@@ -175,8 +175,10 @@
   --font-mono: 'Geist Mono', monospace;
 
   /* interaction rules (from the Figma hover states) */
-  --glow-lavender: 0 0 16px var(--brand-lavender), inset 0 0 12px var(--brand-lavender);
-  --glow-card: inset 0 0 16px 2px var(--brand-lavender);
+  --glow-lavender: 0 0 16px var(--brand-lavender);
+  /* card hover (figma card/activity · review · entry · default-game): 1px brand-lavender stroke + "glow" effect style */
+  --glow-card: inset 0 0 0 1px var(--brand-lavender), 0 0 28px 1px var(--lavender-700);
+  --glow-outer: 0 0 28px 1px var(--lavender-700); /* for cards whose stroke overlay is clipped by overflow: hidden */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 120ms;
   --dur: 300ms;

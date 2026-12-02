@@ -6,3 +6,4 @@
   box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease);
 }
 .card:hover::after, .card:focus-visible::after { opacity: 1; }
+.card { transition: box-shadow var(--dur) var(--ease); } .card:hover, .card:focus-visible { box-shadow: var(--glow-outer); }

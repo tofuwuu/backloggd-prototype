@@ -7,4 +7,4 @@
 .btn svg path { fill: var(--text-dark); }
 .lg { height: var(--size-button-lg); padding: 6px 12px 6px 18px; }
 .sm { height: var(--size-button-sm); padding: 4px 8px 4px 12px; }
-.btn:hover { filter: brightness(1.08); box-shadow: inset 0 0 0 1px var(--lavender-100), 0 0 20px 2px var(--brand-lavender), inset 0 0 12px var(--brand-lavender); }
+.btn:hover { filter: brightness(1.08); box-shadow: inset 0 0 0 1px var(--lavender-100), 0 0 20px 2px var(--brand-lavender); }
