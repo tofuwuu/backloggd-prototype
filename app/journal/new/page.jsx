@@ -11,6 +11,7 @@ import { labelToDate, shortDate } from '@/lib/today';
 import { useApp } from '@/components/AppState';
 import { entryScript } from '@/lib/entryScripts';
 import { navigateWithTransition } from '@/lib/viewTransition';
+import { useLoading } from '@/components/Motion';
 import styles from '../journal.module.css';
 
 const FALLBACK = { gameId: 'resident-evil-2', status: 'playing', rating: 5, platform: 'windows pc', hours: '2', playedOn: 'today', privacy: 'public' };
@@ -40,6 +41,7 @@ const typeKey = (go) => (e) => { if (e.key.length === 1 || e.key === 'Enter') { 
 export default function Journal() {
   const router = useRouter();
   const { addEntry } = useApp();
+  const loading = useLoading();
   const [draft, setDraft] = useState(null);
   const [media, setMedia] = useState([]);
   const [saved, setSaved] = useState('draft saved');
@@ -82,7 +84,8 @@ export default function Journal() {
     sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
     navigateWithTransition(router, '/?log=2', '[role=dialog][data-step="2"]');
   };
-  const save = () => {
+  const save = async () => {
+    await loading();
     const d = labelToDate(draft.playedOn);
     addEntry({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
       gameId: draft.gameId, status: draft.status, rating: draft.rating, platform: draft.platform, hours: draft.hours,

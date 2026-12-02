@@ -11,6 +11,7 @@ import Dropdown from '@/components/inputs/Dropdown';
 import Field from '@/components/inputs/Field';
 import { avatarFor } from '@/lib/avatars';
 import { POPULAR, TRENDING, STEAM_IMPORT, DEFAULT_STATUS, PEOPLE, catalogGame, searchCatalog } from '@/lib/onboarding';
+import { useLoading } from '@/components/Motion';
 import styles from './onboarding.module.css';
 import home from '../../components/home/Sections.module.css';
 
@@ -24,6 +25,7 @@ const PFPS = [1, 5, 13, 21, 26, 33].map((n) => `/avatars/pfp-${String(n).padStar
 
 export default function Onboarding() {
   const router = useRouter();
+  const loading = useLoading();
   const [step, setStep] = useState('welcome');
   const [profile, setProfile] = useState({ username: 'player01', display: 'player01', bio: 'soulslikes, cozy farm sims and anything with a good map. currently losing to hornet.', pfp: 0 });
   const [connected, setConnected] = useState({ steam: true });
@@ -43,7 +45,7 @@ export default function Onboarding() {
   const next = () => go(STEPS[STEPS.indexOf(step) + 1] || 'done');
   const back = () => go(STEPS[Math.max(0, STEPS.indexOf(step) - 1)]);
 
-  const importSteam = () => { setShelf((s) => [...new Set([...STEAM_IMPORT, ...s])]); setImported(true); go('games'); };
+  const importSteam = async () => { await loading(); setShelf((s) => [...new Set([...STEAM_IMPORT, ...s])]); setImported(true); go('games'); };
   const toggleGame = (id) => setShelf((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const statusOf = (id) => status[id] || DEFAULT_STATUS[id] || 'playing';
 
@@ -68,7 +70,7 @@ export default function Onboarding() {
       {step === 'top5' && <Top5 shelf={shelf} top5={top5} setTop5={setTop5} onNext={next} />}
       {step === 'taste' && <Taste genres={genres} setGenres={setGenres} often={often} setOften={setOften} onNext={next} />}
       {step === 'friends' && <Friends following={following} setFollowing={setFollowing} onNext={next} />}
-      {step === 'privacy' && <Privacy privacy={privacy} setPrivacy={setPrivacy} onNext={next} />}
+      {step === 'privacy' && <Privacy privacy={privacy} setPrivacy={setPrivacy} onNext={async () => { await loading(); next(); }} />}
       {step === 'done' && <Done profile={profile} shelf={shelf} statusOf={statusOf} top5={top5} following={following}
         onHome={() => router.push('/')} onLog={() => router.push('/?log=1')} />}
     </main>

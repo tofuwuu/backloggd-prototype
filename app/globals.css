@@ -42,3 +42,6 @@ body.ai-open .app { margin-left: 528px; }
 ::view-transition-new(log-sheet) { animation: 160ms ease both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
+
+/* splash: paint the motion green before the app hydrates, so the page never flashes before the splash */
+html[data-splash] body::after { content: ''; position: fixed; inset: 0; z-index: 999; background: var(--motion-green); }

@@ -5,6 +5,7 @@ import { useApp } from '../AppState';
 import Icon from '../Icon';
 import { getGame } from '@/lib/data';
 import { STEPS, STARTERS, CHIPS } from './script';
+import { LoadingTile } from '../Motion';
 import styles from './AiPanel.module.css';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -88,7 +89,7 @@ export default function AiPanel() {
           <div className={styles.chat}>
             {chat.map((m, i) => <Message key={i} m={m} router={router} />)}
             {busy && (
-              <div className={styles.thinking}><span /><span /><span />
+              <div className={styles.thinking}><LoadingTile size={40} />
                 <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'Thinking…'}</span>
               </div>
             )}

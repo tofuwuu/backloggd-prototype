@@ -26,7 +26,9 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const hoursSoFar = game ? entries.filter((e) => e.gameId === game.id).reduce((t, e) => t + (Number(e.hours) || 0), 0) : 0;
   const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: '1', quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
   const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
-  const submit = () => { onLogged?.(game, log); onClose(); };
+  const [saving, setSaving] = useState(false);
+  const submit = () => setSaving(true); // plays the loading animation in the modal, then logs
+  const finish = () => { onLogged?.(game, log); onClose(); };
   const writeMore = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [], logNumber: nextLog }));
     // the sheet grows into the editor; cover and title glide to the sidebar
@@ -67,6 +69,11 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
           </button>
         </header>
 
+        {saving && (
+          <div className={styles.saving} role="status" aria-label="logging">
+            <video src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline onEnded={finish} onError={finish} />
+          </div>
+        )}
         {step === 1 && (
           <div className={`${styles.body} ${styles.list}`}>
             <label className={styles.search}>

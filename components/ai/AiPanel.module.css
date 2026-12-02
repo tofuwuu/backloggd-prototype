@@ -68,10 +68,7 @@
 .summary img { width: 96px; height: 96px; object-fit: cover; }
 .summary p { margin: 0 0 var(--space-8); }
 
-.thinking { display: flex; align-items: center; gap: 6px; }
-.thinking > span:not(:last-child) { width: 10px; height: 10px; background: var(--brand-lavender); animation: pulse 900ms infinite ease-in-out; }
-.thinking > span:nth-child(2) { animation-delay: 150ms; } .thinking > span:nth-child(3) { animation-delay: 300ms; }
-.thinking > span:last-child { margin-left: 6px; }
+.thinking { display: flex; align-items: center; gap: var(--space-12); }
 
 .input { flex: none; display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); background: var(--background-dark); box-shadow: inset 0 0 0 1px var(--neutral-dark-200); }
 .context { color: var(--brand-lavender); }
