@@ -1,0 +1,67 @@
+'use client';
+import { createPortal } from 'react-dom';
+import { useEffect, useState } from 'react';
+import Icon from './Icon';
+import { getGame } from '@/lib/data';
+import previews from '@/data/previews.json';
+import styles from './GamePreview.module.css';
+
+// card/game-detail: the hover preview of card/default-game (figma: hover → 0.6s → preview, dissolve 200ms in / 150ms out).
+// Rendered in a portal above the card so row overflow can't clip it.
+const avgFromHistogram = (h) => {
+  if (!h?.length) return null;
+  const total = h.reduce((a, b) => a + b, 0);
+  return total ? (h.reduce((a, n, i) => a + n * (i + 1) * 0.5, 0) / total).toFixed(1) : null;
+};
+
+export function previewData(game) {
+  const known = getGame(game.id) || {};
+  const extra = previews.games[game.id] || {};
+  return {
+    title: game.title || known.title,
+    genres: (game.genres || known.genres || []).slice(0, 3),
+    image: known.hero || game.cover || known.cover,
+    studio: extra.studio || known.studio,
+    year: extra.upcoming ? 'coming soon' : (extra.year || known.year),
+    rating: extra.upcoming ? null : (extra.rating ?? known.rating ?? avgFromHistogram(known.histogram)),
+    about: known.about || extra.about,
+  };
+}
+
+export default function GamePreview({ game, anchor, open }) {
+  const [shown, setShown] = useState(false);
+  const [pos, setPos] = useState(null);
+  useEffect(() => {
+    if (!open || !anchor) { setShown(false); return; }
+    const r = anchor.getBoundingClientRect();
+    const W = 434, H = 396, GAP = 12;
+    let left = r.left + r.width / 2 - W / 2;
+    left = Math.max(16, Math.min(left, window.innerWidth - W - 16));
+    const above = r.top - H - GAP >= 8;
+    setPos({ left, top: above ? r.top - H - GAP : r.bottom + GAP });
+    const id = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(id);
+  }, [open, anchor]);
+  if (!pos || typeof document === 'undefined') return null;
+  const d = previewData(game);
+  return createPortal(
+    <div className={`${styles.card} ${shown ? styles.in : ''}`} style={{ left: pos.left, top: pos.top }} role="tooltip" aria-hidden={!shown}
+      onTransitionEnd={() => { if (!shown) setPos(null); }}>
+      <div className={styles.art}><img src={d.image} alt="" /></div>
+      <div className={styles.body}>
+        <div className={styles.chips}>
+          {d.genres.map((g) => <span key={g} className={`t-note-semi-bold-12 ${styles.chip} ${styles['g-' + g]}`}><Icon name={`genre-${g}`} size={16} />{g}</span>)}
+        </div>
+        <div className={styles.head}>
+          <div className={styles.titles}>
+            <p className="t-title-semi-bold-24">{d.title}</p>
+            {(d.studio || d.year) && <p className="t-note-semi-bold-12">by {[d.studio, d.year].filter(Boolean).join(' / ')}</p>}
+          </div>
+          {d.rating && <span className={styles.rating}><Icon name="star-solid" size={24} /><span className="t-note-semi-bold-16">{d.rating}</span></span>}
+        </div>
+        {d.about && <p className={`t-body-regular-14 ${styles.about}`}>{d.about}</p>}
+      </div>
+    </div>,
+    document.body,
+  );
+}
