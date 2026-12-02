@@ -271,7 +271,7 @@ function Top5({ shelf, top5, setTop5, onNext }) {
           ? <button key={i} className={styles.slotFilled} onClick={() => pick(id)} aria-label={`remove ${g.title} from #${i + 1}`}><img src={g.cover} alt="" /><span className={`t-note-semi-bold-12 ${styles.rank}`}>#{i + 1}</span><span className={styles.tileHover}><Icon name="close" size={36} /></span></button>
           : <div key={i} className={styles.slot}><span className={`t-note-semi-bold-12 ${styles.muted}`}>#{i + 1}</span><Icon name="add" size={48} /></div>; })}
       </div>
-      <label className={styles.search} style={{ width: 1240 }}>
+      <label className={styles.search}>
         <input className="t-body-regular-24" placeholder="Search for a game" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search for a favorite" />
         <Icon name="search" size={36} />
       </label>
@@ -406,7 +406,9 @@ function Done({ profile, shelf, statusOf, top5, following, onHome, onLog }) {
           ))}
         </div>
         <p className={`t-note-semi-bold-12 ${styles.muted}`}>top 5 favorites</p>
-        <div className={styles.favs}>{favs.map((id) => { const g = catalogGame(id); return g?.cover ? <img key={id} src={g.cover} alt={g.title} /> : null; })}</div>
+        {favs.length
+          ? <div className={styles.favs}>{favs.map((id) => { const g = catalogGame(id); return g?.cover ? <img key={id} src={g.cover} alt={g.title} /> : null; })}</div>
+          : <p className={`t-body-regular-18 ${styles.sub}`}>No favorites yet. Pick them anytime from your profile.</p>}
         {mix.length > 0 && <>
           <span className={styles.mixBar}>{mix.map(([g, p]) => <span key={g} style={{ width: `${p}%`, background: `var(--genre-${g})` }} />)}</span>
           <p className={`t-note-semi-bold-12 ${styles.muted}`}>genre mix · {mix.slice(0, 4).map(([g, p]) => `${g} ${p}%`).join(' · ')}</p>
