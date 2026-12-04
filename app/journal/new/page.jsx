@@ -124,7 +124,7 @@ export default function Journal() {
                 {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={22} />) : <span className="t-note-semi-bold-20">–</span>}
               </dd></div>
               <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{draft.platform ?? '–'}</dd></div>
-              <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{draft.hours ? `${draft.hours} hours` : '–'}</dd></div>
+              <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{draft.hours ? `${draft.hours} ${String(draft.hours) === "1" ? "hour" : "hours"}` : '–'}</dd></div>
             </dl>
           </aside>
 

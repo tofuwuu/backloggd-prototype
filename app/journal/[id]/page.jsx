@@ -82,7 +82,7 @@ export default function EntryDetail({ params }) {
                   <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
                   <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={22} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
                   <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{e.platform ?? '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{e.hours ? `${e.hours} hours` : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{e.hours ? `${e.hours} ${String(e.hours) === "1" ? "hour" : "hours"}` : '–'}</dd></div>
                 </dl>
               </div>
               <article className={styles.entry}>
