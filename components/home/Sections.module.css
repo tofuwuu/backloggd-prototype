@@ -7,7 +7,7 @@
 .grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-24); }
 .grid6 > * { width: 100%; aspect-ratio: 1; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-12); }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-24); align-items: start; }
 .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-12) var(--space-24); }
 
 .section p { margin: 0; }
@@ -70,6 +70,7 @@ a.card:hover, .clipCard:hover, .activity:hover, .gem:hover, .review:hover { box-
 .gemChips { position: absolute; left: var(--space-24); bottom: 0; display: flex; gap: var(--space-8); }
 .gemInfo { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-24); background: var(--brand-lavender); color: var(--text-dark); flex: 1; }
 .gemInfo .between { align-items: flex-start; }
+.studio { text-decoration: underline; }
 .rating { display: inline-flex; align-items: center; gap: 6px; flex: none; }
 
 /* clips */
@@ -123,4 +124,4 @@ a.card:hover, .clipCard:hover, .activity:hover, .gem:hover, .review:hover { box-
 .about, .chipLg { text-box: trim-both cap alphabetic; }
 /* trimmed text + clipping: give ascenders/descenders room without changing layout */
 .clip { padding-block: 0.3em; margin-block: -0.3em; }
-.clamp5 { text-box: none; }
+.clamp5, .review p.clamp5 { text-box: none; margin-block: -3.6px -4px; } /* clamped text can't be cap-trimmed: margins take off the same leading, so descenders stay visible */

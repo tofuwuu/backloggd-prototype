@@ -14,7 +14,7 @@
 
 .ring { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 45%; }
 .slot {
-  position: absolute; left: 50%; top: 72px; width: 348px; height: 345px; margin-left: -174px;
+  position: absolute; left: 50%; top: 72px; width: 348px; height: 348px; margin-left: -174px;
   transition: transform 700ms var(--ease), opacity 500ms var(--ease), filter 700ms var(--ease);
   transform-style: preserve-3d;
 }
@@ -27,22 +27,28 @@
 
 .card { position: relative; display: block; width: 100%; height: 100%; padding: 0; color: inherit; text-decoration: none; }
 .cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tall { object-position: 50% 100%; }
 .card::after { content: ''; position: absolute; inset: 0; box-shadow: var(--glow-card); opacity: 0; transition: opacity var(--dur) var(--ease); pointer-events: none; }
 .card:hover::after { opacity: 1; }
 
+/* card/hero-game (Figma 8658:14359) is drawn at 554px; the shelf shows it at 348px, so every
+   Figma measurement is multiplied by --s. Everything sits flush to the card edge (0 margin). */
+.card { --s: calc(348 / 554); }
 .genres { position: absolute; top: 0; left: 0; display: flex; }
-.played {
-  position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-  padding: 6px 8px; background: var(--genre-arcade); color: var(--text-dark);
+.tags { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: flex-end; }
+.played, .date, .status, .name {
+  display: block; padding: calc(12px * var(--s)); color: var(--text-dark); background: var(--genre-arcade);
+  font-weight: 600; text-box: trim-both cap alphabetic; white-space: nowrap;
 }
-.date { font-family: var(--font-mono); font-weight: 600; font-size: 10px; line-height: 10px; }
-.bottom { position: absolute; left: 4px; right: 6px; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
-.meta { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.status { padding: 2px 6px; background: var(--c); color: var(--text-light); }
+.played, .status { font-family: var(--font-mono); font-size: calc(24px * var(--s)); line-height: calc(26px * var(--s)); }
+.date { font-family: var(--font-mono); font-size: calc(16px * var(--s)); line-height: calc(18px * var(--s)); }
+.meta { position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; max-width: calc(100% - 64px * var(--s)); }
+.status { background: var(--c); color: var(--text-light); }
 .playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }
 .abandoned { --c: var(--status-abandoned); } .wishlist { --c: var(--status-wishlist); } .backlog { --c: var(--status-backlog); }
-.name { padding: 4px 8px; background: var(--genre-arcade); color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 290px; }
-.go { width: 38px; height: 38px; flex: none; margin-bottom: 0; display: grid; place-items: center; background: var(--genre-arcade); color: var(--text-dark); }
+.name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); font-size: calc(32px * var(--s)); line-height: calc(26px * var(--s)); text-transform: lowercase; }
+.go { position: absolute; right: 0; bottom: 0; width: calc(64px * var(--s)); height: calc(64px * var(--s)); display: grid; place-items: center; background: var(--genre-arcade); color: var(--text-dark); }
+.go svg { width: 100%; height: 100%; }
 
 .pause {
   position: absolute; left: 34px; bottom: 34px; z-index: 5; width: 48px; height: 48px; border-radius: var(--radius-full);
@@ -59,4 +65,3 @@
   100% { transform: none; box-shadow: 0 0 0 transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } .arrive .card { animation: none; } }
-.name { text-box: none; }

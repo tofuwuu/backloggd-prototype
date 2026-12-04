@@ -7,10 +7,10 @@
 .day { width: 68px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px 4px; white-space: nowrap; }
 .cover { width: 135px; flex: none; position: relative; overflow: hidden; }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
-.status { position: absolute; left: 0; bottom: 0; padding: 8px 6px; line-height: 11px; background: var(--c); }
+.status { position: absolute; left: 0; bottom: 0; height: 27px; padding: 8px 6px; line-height: 11px; background: var(--c); }
 .playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }
 .abandoned { --c: var(--status-abandoned); } .wishlist { --c: var(--status-wishlist); } .backlog { --c: var(--status-backlog); }
 .text { flex: 1; min-width: 0; padding: 19px 24px 19px 12px; display: flex; flex-direction: column; gap: 12px; }
 .game { color: var(--text-light-tertiary); padding-bottom: 12px; border-bottom: 1px solid var(--border-divider); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 0.3em; margin-top: -0.3em; }
 .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.3em; margin-block: -0.3em; }
-.excerpt { color: var(--text-light-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-box: none; line-height: 15px; margin-top: -3px; }
+.excerpt { color: var(--text-light-secondary); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-box: none; line-height: 16px; margin-block: -3.4px -3px; }

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Stars } from '../home/Sections';
+import Icon from '../Icon';
 import styles from './Cards.module.css';
 
 const art = (e, g) => e.media?.[0] || g.hero || g.cover;
@@ -15,7 +16,10 @@ export function SmEntry({ entry, game, href }) {
         <span className={`t-note-semi-bold-16 ${styles.log}`}>log #{entry.log}</span>
       </span>
       <span className={styles.smText}>
-        <span className={`t-note-semi-bold-16 ${styles.status} ${styles[entry.status]}`}>{entry.status}</span>
+        <span className={styles.smTop}>
+          <span className={`t-note-semi-bold-16 ${styles.status} ${styles[entry.status]}`}>{entry.status}</span>
+          <span className={styles.kebab} aria-hidden="true"><Icon name="kebab" size={24} /></span>
+        </span>
         <span className={styles.smBody}>
           <span className={`t-title-semi-bold-24 ${styles.clamp2}`}>{entry.title}</span>
           <span className={`${styles.body18} ${styles.clamp3}`}>{entry.body}</span>

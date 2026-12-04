@@ -64,16 +64,18 @@ function ShelfCard({ it, p, front, onPick, onLog }) {
   const { game, status } = it;
   const inner = (
     <>
-      <img src={game.cover} alt="" className={styles.cover} />
+      {/* the shelf uses the Figma card art (taller source, cropped to its lower three quarters) when there is one */}
+      <img src={game.shelfCover || game.cover} alt="" className={`${styles.cover} ${game.shelfCover ? styles.tall : ''}`} />
       <span className={styles.genres}>{game.genres.slice(0, 3).map((g) => <Icon key={g} name={`genre-${g}`} size={30} label={g} />)}</span>
-      <span className={styles.played}><span className="t-note-semi-bold-16">{p.ago}</span>{p.date && <span className={styles.date}>{p.date}</span>}</span>
-      <span className={styles.bottom}>
-        <span className={styles.meta}>
-          <span className={`t-note-semi-bold-16 ${styles.status} ${styles[status]}`}>{status}</span>
-          <span className={`t-title-semi-bold-24 ${styles.name}`}>{game.title}</span>
-        </span>
-        <span className={styles.go}><Icon name="arrow-right" size={28} /></span>
+      <span className={styles.tags}>
+        <span className={styles.played}>{p.ago}</span>
+        {p.date && <span className={styles.date}>{p.date}</span>}
       </span>
+      <span className={styles.meta}>
+        <span className={`${styles.status} ${styles[status]}`}>{status}</span>
+        <span className={styles.name}>{game.title}</span>
+      </span>
+      <span className={styles.go}><Icon name="arrow-right" size={40} /></span>
     </>
   );
   return front

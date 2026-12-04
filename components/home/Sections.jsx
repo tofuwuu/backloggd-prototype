@@ -123,7 +123,7 @@ export function HiddenGems({ data }) {
                 <div className={styles.between}>
                   <div className={styles.stack10}>
                     <span className="t-title-semi-bold-36">{g.title}</span>
-                    <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
+                    <span className="t-note-semi-bold-16">by <span className={styles.studio}>{g.by}</span> / {g.year}</span>
                   </div>
                   <span className={styles.rating}><Stars rating={g.rating} tone="dark" /><span className="t-note-semi-bold-12">{g.rating} ({g.count})</span></span>
                 </div>
@@ -193,12 +193,14 @@ export function Reviews({ data }) {
             <div className={styles.reviewCover}><img src={r.art} alt="" /><Genres list={r.genres} /></div>
             <div className={styles.reviewBody}>
               <div className={styles.stack8}>
-                <span className="t-title-semi-bold-24">{r.user}</span>
-                <p className={styles.line}>
-                  <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>reviewed</span>
-                  <span className={`t-note-underline-12 ${styles.clip}`}>{r.game}</span>
-                  <span className={`t-note-semi-bold-12 ${styles.tertiary} ${styles.push}`}>{r.date}</span>
-                </p>
+                <div className={styles.stack12}>
+                  <span className="t-title-semi-bold-24">{r.user}</span>
+                  <p className={styles.line}>
+                    <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>reviewed</span>
+                    <span className={`t-note-underline-12 ${styles.clip}`}>{r.game}</span>
+                    <span className={`t-note-semi-bold-12 ${styles.tertiary} ${styles.push}`}>{r.date}</span>
+                  </p>
+                </div>
                 <Stars rating={r.rating} />
               </div>
               <p className={`t-body-regular-18 ${open === r.user ? '' : styles.clamp5}`}>{r.body}</p>
