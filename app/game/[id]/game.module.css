@@ -90,13 +90,13 @@
 .bars span { flex: 1; background: var(--brand-lavender); }
 .histAxis { height: 16px; display: flex; align-items: center; justify-content: space-between; color: var(--neutral-dark-200); }
 .histAxis span { display: inline-flex; align-items: center; gap: 2px; }
-.counts { display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-16); background: var(--neutral-dark-600); }
+.counts { display: flex; flex-direction: column; justify-content: center; padding: var(--space-16); background: var(--neutral-dark-600); }
 .counts > div { display: flex; align-items: center; justify-content: space-between; height: 24px; }
-.counts > div + div { border-top: 1px solid var(--text-light); padding-top: 16px; height: 41px; }
+.counts > div + div { margin-top: 16px; border-top: 1px solid var(--text-light); padding-top: 15px; height: 40px; } /* figma: 24 rows, 16 above and below each 1px rule */
 .counts dt { display: flex; align-items: center; gap: 6px; }
-.lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 17px; }
+.lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 17px; align-content: center; }
 .list {
-  height: 134px; display: flex; flex-direction: column; gap: var(--space-16); padding: 32px 24px; background: var(--background-surface); color: var(--text-light); text-decoration: none; /* figma card/game-stat 132×134 */
+  height: 134px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-16); padding: 32px 24px; background: var(--background-surface); color: var(--text-light); text-decoration: none; /* figma card/game-stat 132×134 */
   transition: box-shadow var(--dur) var(--ease);
 }
 .list:hover { box-shadow: var(--glow-card); }
@@ -144,7 +144,7 @@ button.like:hover, button.like:hover :global(svg), .liked :global(svg) { color: 
 .lrg + .lrg { border-top: 1px solid var(--border-divider); }
 .avatar { width: 96px; height: 96px; flex: none; object-fit: cover; }
 .lrgBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-16); }
-.statusChip { padding: 8px 6px; background: var(--c); color: var(--text-light); line-height: 11px; }
+.statusChip { height: 27px; padding: 8px 6px; background: var(--c); color: var(--text-light); line-height: 11px; }
 .playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }
 .abandoned { --c: var(--status-abandoned); } .wishlist { --c: var(--status-wishlist); } .backlog { --c: var(--status-backlog); }
 .date { flex: none; color: var(--text-light-tertiary); }
@@ -175,3 +175,5 @@ button.like:hover, button.like:hover :global(svg), .liked :global(svg) { color: 
 
 /* local sizes that aren't text styles, trimmed the same way */
 .tag, .reviewText, .filter span { text-box: trim-both cap alphabetic; }
+/* clamped text can't be cap-trimmed: margins take off the same leading so the last line keeps its descenders */
+.reviewText.clamp { text-box: none; padding-bottom: 0; margin-block: -3.9px -5px; }

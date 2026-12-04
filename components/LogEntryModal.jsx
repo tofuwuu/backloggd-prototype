@@ -118,11 +118,11 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
               </Field>
 
               <div className={styles.details}>
-                <Field label="rating" optional><Rating value={log.rating} onChange={set('rating')} /></Field>
-                <Field label="platform" width={121}>
+                <Field label="rating" optional width={120}><Rating value={log.rating} onChange={set('rating')} /></Field>
+                <Field label="platform" width={122}>
                   <Dropdown label="platform" value={log.platform} options={options.platforms} onChange={set('platform')} />
                 </Field>
-                <Field label="played on" width={107}>
+                <Field label="played on" width={108}>
                   <Dropdown label="played on" align="right" value={log.playedOn} onChange={set('playedOn')}
                     renderMenu={(pick, value) => <DateMenu value={value} pick={pick} />} />
                 </Field>

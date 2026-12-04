@@ -123,9 +123,9 @@ export function HiddenGems({ data }) {
                 <div className={styles.between}>
                   <div className={styles.stack10}>
                     <span className="t-title-semi-bold-36">{g.title}</span>
-                    <span className="t-note-semi-bold-16">by <span className={styles.studio}>{g.by}</span> / {g.year}</span>
+                    <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
                   </div>
-                  <span className={styles.rating}><Stars rating={g.rating} tone="dark" /><span className="t-note-semi-bold-12">{g.rating} ({g.count})</span></span>
+                  <span className={styles.rating}><Stars rating={g.rating} tone="green" /><span className="t-note-semi-bold-12">{g.rating} ({g.count})</span></span>
                 </div>
                 <p className="t-body-regular-18">{g.about}</p>
               </div>
@@ -236,10 +236,14 @@ export function Featured({ data }) {
                 <Genres list={g.genres} />
               </button>
               <div className={styles.tileInfo} aria-hidden={!on}>
-                <div className={styles.stack20}>
-                  <span className="t-title-semi-bold-24">{g.by} / {g.year}</span>
-                  <span className="t-title-semi-bold-48">{g.title}</span>
-                  <span className={styles.rating}><Stars rating={g.rating} size={36} tone="dark" /><span className="t-note-semi-bold-16">{g.rating} ({g.count})</span></span>
+                <div className={styles.tileContent}>
+                  <div className={styles.stack8}>
+                    <span className="t-title-semi-bold-24">{g.by} / {g.year}</span>
+                    <div className={styles.stack12}>
+                      <span className="t-title-semi-bold-48">{g.title}</span>
+                      <span className={`${styles.rating} ${styles.ratingLg}`}><Stars rating={g.rating} size={36} tone="green" /><span className="t-note-semi-bold-16">{g.rating} ({g.count})</span></span>
+                    </div>
+                  </div>
                   <span className={styles.chips}>{g.genres.map((x) => <Chip key={x} genre={x} lg />)}</span>
                   <p className={styles.about}>{g.about}</p>
                 </div>

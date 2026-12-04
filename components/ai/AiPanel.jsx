@@ -70,7 +70,7 @@ export default function AiPanel() {
   return (
     <aside className={`${styles.panel} ai-panel-vt ${aiOpen ? styles.open : ''} ${wide ? styles.wide : ''}`} aria-label="loggd ai" aria-hidden={!aiOpen}>
       <header className={styles.head}>
-        <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={40} height={37} /><span className="t-title-semi-bold-28">loggd ai</span></span>
+        <span className={styles.brand}><img src="/logo-mark.svg" alt="" width={40} height={37} /><span className="t-title-semi-bold-36">loggd ai</span></span>
         <div className={styles.headBtns}>
           {chat.length > 0 && <button className={`t-note-semi-bold-12 ${styles.newChat}`} onClick={() => { resetAi(); setNext([]); }}>new chat</button>}
           <button aria-label={wide ? 'shrink loggd ai' : 'expand loggd ai'} aria-pressed={wide} onClick={() => setWide((w) => !w)}><Icon name={wide ? 'collapse' : 'expand'} size={28} /></button>
@@ -82,7 +82,7 @@ export default function AiPanel() {
         {chat.length === 0 ? (
           <div className={styles.empty}>
             <section className={styles.block}>
-            <h2 className="t-title-semi-bold-20">how can i help?</h2>
+            <h2 className="t-title-semi-bold-24">how can i help?</h2>
             <div className={styles.cards}>
               {STARTERS.map((s) => (
                 <button key={s.title} className={styles.card} onClick={() => s.go && run(s.go)} disabled={!s.go}>
@@ -94,7 +94,7 @@ export default function AiPanel() {
             </div>
             </section>
             <section className={styles.block}>
-              <h2 className="t-title-semi-bold-20">questions while you play? ask away!</h2>
+              <h2 className="t-title-semi-bold-24">questions while you play? ask away!</h2>
               <div className={styles.chips}>{CHIPS.map((c) => <button key={c.label} className={`t-title-semi-bold-16 ${styles.chip}`} onClick={() => run(c.go)}>{c.label}</button>)}</div>
             </section>
           </div>
