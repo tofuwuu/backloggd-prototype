@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import GenreGlyph from '@/components/GenreGlyph';
@@ -10,7 +10,7 @@ import Rating from '@/components/inputs/Rating';
 import Dropdown from '@/components/inputs/Dropdown';
 import Field from '@/components/inputs/Field';
 import { avatarFor } from '@/lib/avatars';
-import { POPULAR, TRENDING, STEAM_IMPORT, DEFAULT_STATUS, PEOPLE, catalogGame, searchCatalog } from '@/lib/onboarding';
+import { POPULAR_ALL, TRENDING_ALL, STEAM_IMPORT, PEOPLE, catalogGame, searchCatalog } from '@/lib/onboarding';
 import { useLoading } from '@/components/Motion';
 import styles from './onboarding.module.css';
 import home from '../../components/home/Sections.module.css';
@@ -38,8 +38,8 @@ export default function Onboarding() {
   const [rating, setRating] = useState({});
   const [top5, setTop5] = useState([null, null, null, null, null]);
   const [genres, setGenres] = useState(['adventure', 'combat']);
-  const [often, setOften] = useState('mostly weekends');
-  const [following, setFollowing] = useState(['elias.plays', 'juno']);
+  const [often, setOften] = useState(null);
+  const [following, setFollowing] = useState([]);
   const [privacy, setPrivacy] = useState({ journal: 'private', profile: 'public', playtime: 'friends', activity: 'friends' });
 
   // ?step=games etc. jumps straight to a step (handy for the demo)
@@ -50,7 +50,8 @@ export default function Onboarding() {
 
   const importSteam = async () => { await loading(); setShelf((s) => [...new Set([...STEAM_IMPORT, ...s])]); setImported(true); go('games'); };
   const toggleGame = (id) => setShelf((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-  const statusOf = (id) => status[id] || DEFAULT_STATUS[id] || 'playing';
+  const addGame = (id) => setShelf((s) => (s.includes(id) ? s : [...s, id]));
+  const statusOf = (id) => status[id] || 'playing'; // everything starts as playing
 
   return (
     <main className={`${styles.wrap} ${step === 'welcome' ? styles.welcomeWrap : ''}`}>
@@ -67,7 +68,7 @@ export default function Onboarding() {
       {step === 'welcome' && <Welcome onNext={next} />}
       {step === 'profile' && <Profile profile={profile} setProfile={setProfile} onNext={next} />}
       {step === 'connect' && <Connect connected={connected} setConnected={setConnected} onImport={importSteam} onManual={() => go('games')} />}
-      {step === 'games' && <Games shelf={shelf} toggle={toggleGame} imported={imported} onNext={next} onSkip={() => go('top5')} />}
+      {step === 'games' && <Games shelf={shelf} toggle={toggleGame} add={addGame} imported={imported} onNext={next} onSkip={() => go('top5')} />}
       {step === 'status' && <Status shelf={shelf} statusOf={statusOf} setStatus={(id, v) => setStatus((s) => ({ ...s, [id]: v }))}
         setAll={(v) => setStatus(Object.fromEntries(shelf.map((id) => [id, v])))} rating={rating} setRating={(id, v) => setRating((r) => ({ ...r, [id]: v }))} imported={imported} onNext={next} />}
       {step === 'top5' && <Top5 shelf={shelf} top5={top5} setTop5={setTop5} onNext={next} />}
@@ -75,7 +76,7 @@ export default function Onboarding() {
       {step === 'friends' && <Friends following={following} setFollowing={setFollowing} onNext={next} />}
       {step === 'privacy' && <Privacy privacy={privacy} setPrivacy={setPrivacy} onNext={async () => { await loading(); next(); }} />}
       {step === 'done' && <Done profile={profile} shelf={shelf} statusOf={statusOf} top5={top5} following={following}
-        onHome={() => router.push('/')} onLog={() => router.push('/?log=1')} />}
+        onHome={() => router.push('/')} />}
     </main>
   );
 }
@@ -155,7 +156,7 @@ function Connect({ connected, setConnected, onImport, onManual }) {
             <span className={styles.rowText}><span className="t-title-semi-bold-24">{p}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{meta}</span></span>
             {p === 'nintendo'
               ? <Button variant="outline" onClick={onManual}>add manually</Button>
-              : <Button variant="outline" aria-pressed={!!connected[p]} onClick={() => setConnected((c) => ({ ...c, [p]: !c[p] }))}>{connected[p] ? 'connected ✓' : 'connect'}</Button>}
+              : <Button variant="outline" icon={connected[p] ? 'check' : undefined} aria-pressed={!!connected[p]} onClick={() => setConnected((c) => ({ ...c, [p]: !c[p] }))}>{connected[p] ? 'connected' : 'connect'}</Button>}
           </div>
         ))}
       </div>
@@ -168,14 +169,51 @@ function Connect({ connected, setConnected, onImport, onManual }) {
   );
 }
 
-/* 03 add games + 03b search */
-function Games({ shelf, toggle, imported, onNext, onSkip }) {
+/* 03 add games + 03b search
+   the grid keeps loading as you scroll. prototype moment: the first cover you pick sets off a quick time-lapse that
+   hovers, picks and shelves every loaded cover in turn, so the shelf fills up without twenty clicks */
+const BATCH = 14;
+function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
   const [tab, setTab] = useState('popular');
   const [genre, setGenre] = useState(null);
   const [q, setQ] = useState('');
-  const list = (tab === 'popular' ? POPULAR : TRENDING).filter((g) => !genre || g.genres?.includes(genre));
+  const [shown, setShown] = useState(21);
+  const [auto, setAuto] = useState(null); // { queue, i } while the time-lapse runs
+  const started = useRef(false);
+  const addRef = useRef(add); addRef.current = add;
+  const sentinel = useRef(null), inputRef = useRef(null), listRef = useRef(null);
+  const all = (tab === 'popular' ? POPULAR_ALL : TRENDING_ALL).filter((g) => !genre || g.genres?.includes(genre));
+  const list = all.slice(0, shown);
   const results = useMemo(() => searchCatalog(q), [q]);
   const n = shelf.length;
+  useEffect(() => setShown(21), [tab, genre]);
+  // infinite scroll: load another two rows whenever the bottom of the grid comes into view
+  useEffect(() => {
+    const el = sentinel.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown((v) => v + BATCH); }, { rootMargin: '200px' });
+    io.observe(el); return () => io.disconnect(); // re-observed after every batch, so it keeps loading while the bottom stays in view
+  }, [tab, genre, shown]);
+  // the time-lapse: each cover gets the hover state, then is picked and lands on the shelf
+  useEffect(() => {
+    if (!auto) return;
+    if (auto.i >= auto.queue.length) { const t = setTimeout(() => setAuto(null), 300); return () => clearTimeout(t); }
+    const id = auto.queue[auto.i];
+    const t1 = setTimeout(() => addRef.current(id), 90);
+    const t2 = setTimeout(() => setAuto((a) => a && { ...a, i: a.i + 1 }), 150);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [auto]);
+  useEffect(() => { const el = listRef.current; if (el) el.scrollTop = el.scrollHeight; }, [n]);
+  const hot = auto && auto.queue[auto.i];
+  const pickTile = (id) => {
+    if (auto) return;
+    if (!started.current && !shelf.includes(id)) {
+      started.current = true;
+      setAuto({ queue: [id, ...list.map((g) => g.id).filter((x) => x !== id && !shelf.includes(x))], i: 0 });
+      return;
+    }
+    toggle(id);
+  };
+  const clear = () => { setQ(''); inputRef.current?.blur(); };
   return (
     <section className={styles.gamesStep}>
       <div className={styles.gamesMain}>
@@ -183,8 +221,10 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
           <p className={`t-body-regular-18 ${styles.sub}`}>Pick at least 3 games to start your shelf. It doesn't have to be everything, you can add more anytime.</p></header>
         <div className={styles.searchWrap}>
           <label className={`${styles.search} ${q ? styles.searching : ''}`}>
-            <input className="t-body-regular-24" placeholder="Search 50,000+ games by name" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search games" />
-            <Icon name={q ? 'close' : 'search'} size={36} />
+            <input ref={inputRef} className="t-body-regular-24" placeholder="Search 50,000+ games by name" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && clear()} aria-label="search games" />
+            {q
+              ? <button type="button" className={styles.clearBtn} onClick={(e) => { e.preventDefault(); clear(); }} aria-label="clear search"><Icon name="close" size={36} /></button>
+              : <Icon name="search" size={36} />}
           </label>
           {q && (
             <div className={styles.results} role="listbox">
@@ -192,7 +232,7 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
                 <button key={g.id} className={styles.result} onClick={() => { toggle(g.id); }} role="option" aria-selected={on}>
                   {g.cover ? <img src={g.cover} alt="" /> : <span className={styles.noArt}><Icon name="game" size={28} /></span>}
                   <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{g.year} · {g.studio}</span></span>
-                  <span className={`t-note-semi-bold-16 ${on ? styles.lav : ''}`}>{on ? '✓ on your shelf' : '+ add'}</span>
+                  <span className={`t-note-semi-bold-16 ${styles.resultState} ${on ? styles.lav : ''}`}><Icon name={on ? 'check' : 'add'} size={24} />{on ? 'On your shelf' : 'Add'}</span>
                 </button>
               ); })}
               {!results.length && <p className={`t-note-semi-bold-12 ${styles.muted}`}>No games match “{q}”.</p>}
@@ -204,22 +244,24 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
           {['popular', 'trending'].map((t) => <button key={t} className={`t-note-semi-bold-12 ${styles.tab} ${tab === t ? styles.tabOn : ''}`} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
           <Dropdown label="genre" size="sm" value={genre} placeholder="genre" options={['all genres', ...GENRES]} onChange={(v) => setGenre(v === 'all genres' ? null : v)} />
         </div>
-        <div className={`${styles.grid} ${q ? styles.dim : ''}`}>
+        <div className={`${styles.grid} ${q ? styles.dim : ''} ${auto ? styles.busy : ''}`}>
           {list.map((g) => { const on = shelf.includes(g.id); return (
-            <button key={g.id} className={`${styles.tile} ${on ? styles.tileOn : ''}`} onClick={() => toggle(g.id)} aria-pressed={on} aria-label={`${on ? 'remove' : 'add'} ${g.title}`}>
-              <img src={g.cover} alt="" />
+            <button key={g.id} className={`${styles.tile} ${on ? styles.tileOn : ''} ${hot === g.id ? styles.tileHot : ''}`} onClick={() => pickTile(g.id)} aria-pressed={on} aria-label={`${on ? 'remove' : 'add'} ${g.title}`}>
+              <img src={g.cover} alt="" loading="lazy" />
               <span className={styles.tileHover}><Icon name={on ? 'close' : 'add'} size={36} /></span>
-              {on && <span className={styles.check}>✓</span>}
+              {on && <span className={styles.check}><Icon name="check" size={24} /></span>}
             </button>
           ); })}
         </div>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>Tip: click a cover to add it, click again to remove. Can't find a game? Search for it.</p>
+        {list.length < all.length
+          ? <span ref={sentinel} className={styles.sentinel} aria-hidden="true" />
+          : <p className={`t-note-semi-bold-12 ${styles.muted}`}>That's every cover for now. Search to find anything else.</p>}
       </div>
       <aside className={styles.shelfPanel}>
         <div className={styles.between}><h2 className="t-title-semi-bold-24">your shelf</h2><span className={`t-note-semi-bold-12 ${styles.lav}`}>{n} {n === 1 ? 'game' : 'games'}</span></div>
         <span className={styles.meter}><span style={{ width: `${Math.min(100, (n / 8) * 100)}%` }} /></span>
         <p className={`t-note-semi-bold-12 ${styles.muted}`}>{n < 3 ? `Pick ${3 - n} more to start your shelf.` : `Nice! ${n} games added. The more you add, the better your recommendations.`}</p>
-        <ul className={styles.shelfList}>
+        <ul className={styles.shelfList} ref={listRef}>
           {shelf.map((id) => { const g = catalogGame(id); return (
             <li key={id} className={styles.shelfItem}>
               {g.cover ? <img src={g.cover} alt="" /> : <span className={styles.noArtSm} />}
@@ -229,7 +271,7 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
           ); })}
         </ul>
         <div className={styles.shelfFoot}>
-          <Button size="lg" iconRight="arrow-right" disabled={n < 3} onClick={onNext}>continue with {n} games</Button>
+          <Button size="lg" iconRight="arrow-right" disabled={n < 3 || !!auto} onClick={onNext}>continue with {n} games</Button>
           <button className={`t-note-underline-12 ${styles.linkBtn} ${styles.muted}`} onClick={onSkip}>Skip, I'll add games later</button>
         </div>
         {imported && <p className={`t-note-semi-bold-12 ${styles.muted}`}>5 picked from your Steam library to start.</p>}
@@ -344,12 +386,12 @@ function Friends({ following, setFollowing, onNext }) {
       {tab === 'search' && <label className={styles.search}><input className="t-body-regular-24" placeholder="Search by username" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search by username" autoFocus /><Icon name="search" size={36} /></label>}
       {tab === 'invite'
         ? <div className={styles.row}><span className={styles.rowText}><span className="t-title-semi-bold-24">backloggd.com/invite/player01</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>Anyone with the link can follow you back</span></span>
-            <Button variant={copied ? 'outline' : 'fill'} onClick={() => setCopied(true)}>{copied ? 'copied ✓' : 'copy link'}</Button></div>
+            <Button variant={copied ? 'outline' : 'fill'} icon={copied ? 'check' : undefined} onClick={() => setCopied(true)}>{copied ? 'copied' : 'copy link'}</Button></div>
         : <div className={styles.rows}>
             {people.map((p) => { const on = following.includes(p.user); return (
               <div key={p.user} className={styles.row}>
                 <img src={avatarFor(p.user)} alt="" className={styles.avatar} />
-                <span className={styles.rowText}><span className="t-title-semi-bold-24">{p.user}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves}</span></span>
+                <span className={styles.rowText}><span className="t-title-semi-bold-24">{p.user}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves.replace(/\b[a-z]/g, (c) => c.toUpperCase())}</span></span>
                 <Button variant={on ? 'outline' : 'fill'} iconRight={on ? undefined : 'arrow-right'} aria-pressed={on} onClick={() => toggle(p.user)}>{on ? 'following' : 'follow'}</Button>
               </div>
             ); })}
@@ -385,7 +427,7 @@ function Privacy({ privacy, setPrivacy, onNext }) {
 }
 
 /* 09 you're all set: confetti + the logo mark assembling */
-function Done({ profile, shelf, statusOf, top5, following, onHome, onLog }) {
+function Done({ profile, shelf, statusOf, top5, following, onHome }) {
   const count = (s) => shelf.filter((id) => statusOf(id) === s).length;
   const favs = top5.filter(Boolean).length ? top5.filter(Boolean) : shelf.slice(0, 5);
   const mix = useMemo(() => {
@@ -402,7 +444,7 @@ function Done({ profile, shelf, statusOf, top5, following, onHome, onLog }) {
       <div className={styles.confetti} aria-hidden="true">
         {confetti.map((c, i) => <i key={i} style={{ left: `${c.left}%`, width: c.size, height: c.size, background: c.color, animationDelay: `${c.delay}s`, animationDuration: `${c.dur}s`, '--rot': `${c.rot}deg` }} />)}
       </div>
-      <img src="/logo-mark.svg" alt="" className={styles.mark2} width={96} height={90} />
+      <img src="/logo.svg" alt="backloggd" className={styles.doneLogo} width={102} height={44} />
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">{profile.display || profile.username ? `you're all set, ${profile.display || profile.username}!` : "you're all set!"}</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Your shelf has a head start. Keep adding games whenever you remember one.</p></header>
       <div className={styles.card}>
@@ -415,19 +457,16 @@ function Done({ profile, shelf, statusOf, top5, following, onHome, onLog }) {
             <div key={l} className={styles.stat}><span className="t-title-semi-bold-36">{n}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{l}</span></div>
           ))}
         </div>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>Top 5 favorites</p>
+        <h2 className="t-title-semi-bold-24">top 5 favorites</h2>
         {favs.length
           ? <div className={styles.favs}>{favs.map((id) => { const g = catalogGame(id); return g?.cover ? <img key={id} src={g.cover} alt={g.title} /> : null; })}</div>
           : <p className={`t-body-regular-18 ${styles.sub}`}>No favorites yet. Pick them anytime from your profile.</p>}
         {mix.length > 0 && <>
           <span className={styles.mixBar}>{mix.map(([g, p]) => <span key={g} style={{ width: `${p}%`, background: `var(--genre-${g})` }} />)}</span>
-          <p className={`t-note-semi-bold-12 ${styles.muted}`}>Genre mix · {mix.slice(0, 4).map(([g, p]) => `${g} ${p}%`).join(' · ')}</p>
+          <p className={`t-note-semi-bold-12 ${styles.muted}`}>Genre mix · {mix.slice(0, 4).map(([g, p]) => `${g[0].toUpperCase() + g.slice(1)} ${p}%`).join(' · ')}</p>
         </>}
       </div>
-      <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onHome}>Go to home</button>
-        <Button size="lg" iconRight="arrow-right" onClick={onLog}>log what you're playing now</Button>
-      </div>
+      <div className={styles.right}><Button size="lg" iconRight="arrow-right" onClick={onHome}>start exploring</Button></div>
     </section>
   );
 }

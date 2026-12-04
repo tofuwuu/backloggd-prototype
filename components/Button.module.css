@@ -10,3 +10,6 @@
 .outline:hover { color: var(--lavender-200);
   box-shadow: inset 0 0 0 1px var(--lavender-200), 0 0 16px var(--brand-lavender); }
 .lg { height: var(--size-button-lg); padding: 6px 12px; gap: 8px; }
+/* figma button/outline state=iconless: 8px all round, hugging the label */
+.iconless { height: auto; padding: 8px; }
+.iconless > span { text-box: trim-both cap alphabetic; }
