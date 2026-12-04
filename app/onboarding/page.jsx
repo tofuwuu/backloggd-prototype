@@ -22,13 +22,16 @@ const PROGRESS = { profile: 1, connect: 1, games: 2, status: 3, top5: 4, taste: 
 const STATUSES = ['playing', 'completed', 'backlog', 'shelved', 'abandoned'];
 const GENRES = ['adventure', 'combat', 'tactical', 'simulation', 'tabletop', 'arcade'];
 const PFPS = [1, 5, 13, 21, 26, 33].map((n) => `/avatars/pfp-${String(n).padStart(2, '0')}.jpg`);
+const DEMO = { email: 'player01@gmail.com', password: 'hornet4ever', username: 'player01', display: 'player01', bio: 'Soulslikes, cozy farm sims and anything with a good map. Currently losing to Hornet.' };
+// prototype shortcut: every field starts empty and fills with its demo text the moment it's clicked, so nobody has to type
+const demoFill = (value, set, demo) => ({ value, onChange: (e) => set(e.target.value), onFocus: () => { if (!value) set(demo); } });
 
 export default function Onboarding() {
   const router = useRouter();
   const loading = useLoading();
   const [step, setStep] = useState('welcome');
-  const [profile, setProfile] = useState({ username: 'player01', display: 'player01', bio: 'soulslikes, cozy farm sims and anything with a good map. currently losing to hornet.', pfp: 0 });
-  const [connected, setConnected] = useState({ steam: true });
+  const [profile, setProfile] = useState({ username: '', display: '', bio: '', pfp: null });
+  const [connected, setConnected] = useState({});
   const [shelf, setShelf] = useState([]);            // game ids, in the order added
   const [imported, setImported] = useState(false);
   const [status, setStatus] = useState({});
@@ -53,11 +56,11 @@ export default function Onboarding() {
     <main className={`${styles.wrap} ${step === 'welcome' ? styles.welcomeWrap : ''}`}>
       {step !== 'welcome' && step !== 'done' && (
         <nav className={styles.top}>
-          <button className={`t-note-underline-12 ${styles.back}`} onClick={back}><Icon name="arrow-left" size={24} />back</button>
+          <button className={`t-note-underline-12 ${styles.back}`} onClick={back}><Icon name="arrow-left" size={24} />Back</button>
           <ol className={styles.progress} aria-label={`step ${PROGRESS[step]} of 7`}>
             {Array.from({ length: 7 }, (_, i) => <li key={i} className={i < PROGRESS[step] ? styles.done : ''} />)}
           </ol>
-          <button className={`t-note-underline-12 ${styles.skip}`} onClick={next}>skip for now</button>
+          <button className={`t-note-underline-12 ${styles.skip}`} onClick={next}>Skip for now</button>
         </nav>
       )}
 
@@ -80,6 +83,8 @@ export default function Onboarding() {
 /* 01 welcome */
 function Welcome({ onNext }) {
   const [show, setShow] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const submit = (e) => { e.preventDefault(); onNext(); };
   return (
     <div className={styles.welcome}>
@@ -92,11 +97,11 @@ function Welcome({ onNext }) {
               <button key={icon} type="button" className={`t-title-semi-bold-24 ${styles.social}`} onClick={onNext}>{label}<Icon name={icon} size={24} /></button>
             ))}
           </div>
-          <p className={`t-note-semi-bold-12 ${styles.or}`}><span>or</span></p>
-          <Field label="Email"><input className={`t-body-regular-18 ${styles.input}`} type="email" defaultValue="player01@gmail.com" autoComplete="off" /></Field>
+          <p className={`t-note-semi-bold-12 ${styles.or}`}><span>Or</span></p>
+          <Field label="Email"><input className={`t-body-regular-18 ${styles.input}`} type="email" autoComplete="off" {...demoFill(email, setEmail, DEMO.email)} /></Field>
           <Field label="Password">
             <span className={styles.pw}>
-              <input className={`t-body-regular-18 ${styles.input}`} type={show ? 'text' : 'password'} defaultValue="hornet4ever" autoComplete="off" />
+              <input className={`t-body-regular-18 ${styles.input}`} type={show ? 'text' : 'password'} autoComplete="off" {...demoFill(password, setPassword, DEMO.password)} />
               <button type="button" className={`${styles.eye} ${show ? styles.eyeOn : ''}`} onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? 'hide password' : 'show password'}><Icon name="eye" size={24} /></button>
             </span>
           </Field>
@@ -112,19 +117,22 @@ function Welcome({ onNext }) {
 
 /* 02 profile */
 function Profile({ profile, setProfile, onNext }) {
-  const set = (k) => (e) => setProfile((p) => ({ ...p, [k]: e.target.value }));
+  const field = (k) => demoFill(profile[k], (v) => setProfile((p) => ({ ...p, [k]: v })), DEMO[k]);
+  const pickPfp = () => setProfile((p) => ({ ...p, pfp: p.pfp == null ? 0 : (p.pfp + 1) % PFPS.length }));
   return (
     <section className={styles.step} style={{ width: 830 }}>
       <h1 className="t-title-semi-bold-36">set up your profile</h1>
       <div className={styles.profileRow}>
         <div className={styles.pfpCol}>
-          <img src={PFPS[profile.pfp]} alt="your profile picture" className={styles.pfp} />
-          <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={() => setProfile((p) => ({ ...p, pfp: (p.pfp + 1) % PFPS.length }))}>change profile picture</button>
+          {profile.pfp == null
+            ? <button className={styles.pfpEmpty} onClick={pickPfp} aria-label="add a profile picture"><Icon name="add" size={48} /></button>
+            : <img key={profile.pfp} src={PFPS[profile.pfp]} alt="your profile picture" className={styles.pfp} />}
+          <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={pickPfp}>{profile.pfp == null ? 'Add profile picture' : 'Change profile picture'}</button>
         </div>
         <div className={styles.fields}>
-          <Field label="username"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} value={profile.username} onChange={set('username')} /></Field>
-          <Field label="display name"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} value={profile.display} onChange={set('display')} /></Field>
-          <Field label="bio" optional><textarea className={`t-body-regular-18 ${styles.input} ${styles.textarea}`} value={profile.bio} onChange={set('bio')} /></Field>
+          <Field label="Username"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('username')} /></Field>
+          <Field label="Display name"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('display')} /></Field>
+          <Field label="Bio" optional><textarea className={`t-body-regular-18 ${styles.input} ${styles.textarea}`} {...field('bio')} /></Field>
           <div className={styles.right}><Button size="lg" iconRight="arrow-right" onClick={onNext} disabled={!profile.username.trim()}>continue</Button></div>
         </div>
       </div>
@@ -134,7 +142,7 @@ function Profile({ profile, setProfile, onNext }) {
 
 /* 03 connect platforms */
 function Connect({ connected, setConnected, onImport, onManual }) {
-  const rows = [['steam', 'games · hours · achievements'], ['playstation', 'games · trophies · hours'], ['xbox', 'games · achievements · hours'], ['nintendo', 'no library sync · pick games manually']];
+  const rows = [['steam', 'Games · hours · achievements'], ['playstation', 'Games · trophies · hours'], ['xbox', 'Games · achievements · hours'], ['nintendo', 'No library sync · pick games manually']];
   const count = (connected.steam ? 214 : 0) + (connected.playstation ? 38 : 0) + (connected.xbox ? 12 : 0);
   return (
     <section className={styles.step} style={{ width: 1040 }}>
@@ -151,9 +159,9 @@ function Connect({ connected, setConnected, onImport, onManual }) {
           </div>
         ))}
       </div>
-      <p className={`t-note-semi-bold-12 ${styles.muted}`}>we only read your library. we never post for you.</p>
+      <p className={`t-note-semi-bold-12 ${styles.muted}`}>We only read your library. We never post for you.</p>
       <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onManual}>i'd rather pick games myself</button>
+        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onManual}>I'd rather pick games myself</button>
         <Button size="lg" iconRight="arrow-right" onClick={onImport} disabled={!count}>{count ? `import ${count} games` : 'connect a platform'}</Button>
       </div>
     </section>
@@ -188,12 +196,12 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
                 </button>
               ); })}
               {!results.length && <p className={`t-note-semi-bold-12 ${styles.muted}`}>No games match “{q}”.</p>}
-              <a className={`t-note-underline-12 ${styles.muted}`}>can't find it? request a game →</a>
+              <a className={`t-note-underline-12 ${styles.muted}`}>Can't find it? Request a game →</a>
             </div>
           )}
         </div>
         <div className={styles.filters}>
-          {['popular', 'trending'].map((t) => <button key={t} className={`t-note-semi-bold-12 ${styles.tab} ${tab === t ? styles.tabOn : ''}`} onClick={() => setTab(t)}>{t}</button>)}
+          {['popular', 'trending'].map((t) => <button key={t} className={`t-note-semi-bold-12 ${styles.tab} ${tab === t ? styles.tabOn : ''}`} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
           <Dropdown label="genre" size="sm" value={genre} placeholder="genre" options={['all genres', ...GENRES]} onChange={(v) => setGenre(v === 'all genres' ? null : v)} />
         </div>
         <div className={`${styles.grid} ${q ? styles.dim : ''}`}>
@@ -205,12 +213,12 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
             </button>
           ); })}
         </div>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>tip: click a cover to add it, click again to remove. · can't find a game? search for it.</p>
+        <p className={`t-note-semi-bold-12 ${styles.muted}`}>Tip: click a cover to add it, click again to remove. Can't find a game? Search for it.</p>
       </div>
       <aside className={styles.shelfPanel}>
         <div className={styles.between}><h2 className="t-title-semi-bold-24">your shelf</h2><span className={`t-note-semi-bold-12 ${styles.lav}`}>{n} {n === 1 ? 'game' : 'games'}</span></div>
         <span className={styles.meter}><span style={{ width: `${Math.min(100, (n / 8) * 100)}%` }} /></span>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>{n < 3 ? `pick ${3 - n} more to start your shelf.` : `nice! ${n} games added. the more you add, the better your recommendations.`}</p>
+        <p className={`t-note-semi-bold-12 ${styles.muted}`}>{n < 3 ? `Pick ${3 - n} more to start your shelf.` : `Nice! ${n} games added. The more you add, the better your recommendations.`}</p>
         <ul className={styles.shelfList}>
           {shelf.map((id) => { const g = catalogGame(id); return (
             <li key={id} className={styles.shelfItem}>
@@ -222,9 +230,9 @@ function Games({ shelf, toggle, imported, onNext, onSkip }) {
         </ul>
         <div className={styles.shelfFoot}>
           <Button size="lg" iconRight="arrow-right" disabled={n < 3} onClick={onNext}>continue with {n} games</Button>
-          <button className={`t-note-underline-12 ${styles.linkBtn} ${styles.muted}`} onClick={onSkip}>skip, i'll add games later</button>
+          <button className={`t-note-underline-12 ${styles.linkBtn} ${styles.muted}`} onClick={onSkip}>Skip, I'll add games later</button>
         </div>
-        {imported && <p className={`t-note-semi-bold-12 ${styles.muted}`}>5 picked from your steam library to start.</p>}
+        {imported && <p className={`t-note-semi-bold-12 ${styles.muted}`}>5 picked from your Steam library to start.</p>}
       </aside>
     </section>
   );
@@ -236,20 +244,20 @@ function Status({ shelf, statusOf, setStatus, setAll, rating, setRating, importe
     <section className={styles.step} style={{ width: 1240 }}>
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">where are you with these?</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Tap a status for each game. No dates or hours needed, just a rough idea. Rating is optional.</p></header>
-      <div className={styles.setAll}><span className={`t-note-semi-bold-12 ${styles.muted}`}>set all to</span>
+      <div className={styles.setAll}><span className={`t-note-semi-bold-12 ${styles.muted}`}>Set all to</span>
         <Dropdown label="set all to" size="sm" value={null} placeholder="pick a status" options={STATUSES.map((s) => ({ value: s }))} onChange={setAll} /></div>
       <div className={styles.rows}>
         {shelf.map((id) => { const g = catalogGame(id); return (
           <div key={id} className={`${styles.row} ${styles.statusRow}`}>
             {g.cover ? <img src={g.cover} alt="" className={styles.rowCover} /> : <span className={`${styles.rowCover} ${styles.noArt}`} />}
-            <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{imported && ['resident-evil-2', 'gears-of-war-e-day', 'hollow-knight', 'super-smash-bros-ultimate', 'elden-ring'].includes(id) ? 'from steam' : 'just added'}</span></span>
+            <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{imported && ['resident-evil-2', 'gears-of-war-e-day', 'hollow-knight', 'super-smash-bros-ultimate', 'elden-ring'].includes(id) ? 'From Steam' : 'Just added'}</span></span>
             <StatusGroup options={STATUSES} value={statusOf(id)} onChange={(v) => setStatus(id, v)} />
             <Rating value={rating[id] ?? null} onChange={(v) => setRating(id, v)} />
           </div>
         ); })}
         {!shelf.length && <p className={`t-body-regular-18 ${styles.muted}`}>Your shelf is empty. Go back to add a few games, or skip for now.</p>}
       </div>
-      <div className={styles.footer}><p className={`t-note-semi-bold-12 ${styles.muted}`}>you can change any of these later from your library.</p>
+      <div className={styles.footer}><p className={`t-note-semi-bold-12 ${styles.muted}`}>You can change any of these later from your library.</p>
         <Button size="lg" iconRight="arrow-right" onClick={onNext}>continue</Button></div>
     </section>
   );
@@ -329,13 +337,13 @@ function Friends({ following, setFollowing, onNext }) {
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">find your people</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Follow players who like what you like, or invite friends with a link.</p></header>
       <div className={styles.filters}>
-        {[['similar', `similar taste · ${PEOPLE.length}`], ['search', 'search by username'], ['invite', 'invite with a link']].map(([k, l]) => (
+        {[['similar', `Similar taste · ${PEOPLE.length}`], ['search', 'Search by username'], ['invite', 'Invite with a link']].map(([k, l]) => (
           <button key={k} className={`t-note-semi-bold-12 ${styles.tab} ${tab === k ? styles.tabOn : ''}`} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
       {tab === 'search' && <label className={styles.search}><input className="t-body-regular-24" placeholder="Search by username" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search by username" autoFocus /><Icon name="search" size={36} /></label>}
       {tab === 'invite'
-        ? <div className={styles.row}><span className={styles.rowText}><span className="t-title-semi-bold-24">backloggd.com/invite/player01</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>anyone with the link can follow you back</span></span>
+        ? <div className={styles.row}><span className={styles.rowText}><span className="t-title-semi-bold-24">backloggd.com/invite/player01</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>Anyone with the link can follow you back</span></span>
             <Button variant={copied ? 'outline' : 'fill'} onClick={() => setCopied(true)}>{copied ? 'copied ✓' : 'copy link'}</Button></div>
         : <div className={styles.rows}>
             {people.map((p) => { const on = following.includes(p.user); return (
@@ -347,7 +355,7 @@ function Friends({ following, setFollowing, onNext }) {
             ); })}
           </div>}
       <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={() => setFollowing(PEOPLE.map((p) => p.user))}>follow all {PEOPLE.length}</button>
+        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={() => setFollowing(PEOPLE.map((p) => p.user))}>Follow all {PEOPLE.length}</button>
         <Button size="lg" iconRight="arrow-right" onClick={onNext}>continue</Button>
       </div>
     </section>
@@ -356,7 +364,7 @@ function Friends({ following, setFollowing, onNext }) {
 
 /* 08 privacy */
 function Privacy({ privacy, setPrivacy, onNext }) {
-  const rows = [['journal', 'your entries, notes and screenshots'], ['profile', 'favorites, reviews and pinned stats'], ['playtime', 'show hours played on your profile'], ['activity', "show what you're playing in friends' feeds"]];
+  const rows = [['journal', 'Your entries, notes and screenshots'], ['profile', 'Favorites, reviews and pinned stats'], ['playtime', 'Show hours played on your profile'], ['activity', "Show what you're playing in friends' feeds"]];
   const icon = { public: 'globe', friends: 'friends', private: 'lock' };
   return (
     <section className={styles.step} style={{ width: 1040 }}>
@@ -395,29 +403,29 @@ function Done({ profile, shelf, statusOf, top5, following, onHome, onLog }) {
         {confetti.map((c, i) => <i key={i} style={{ left: `${c.left}%`, width: c.size, height: c.size, background: c.color, animationDelay: `${c.delay}s`, animationDuration: `${c.dur}s`, '--rot': `${c.rot}deg` }} />)}
       </div>
       <img src="/logo-mark.svg" alt="" className={styles.mark2} width={96} height={90} />
-      <header className={styles.heading}><h1 className="t-title-semi-bold-36">you're all set, {profile.display || profile.username}!</h1>
+      <header className={styles.heading}><h1 className="t-title-semi-bold-36">{profile.display || profile.username ? `you're all set, ${profile.display || profile.username}!` : "you're all set!"}</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Your shelf has a head start. Keep adding games whenever you remember one.</p></header>
       <div className={styles.card}>
         <div className={styles.who}>
-          <img src={PFPS[profile.pfp]} alt="" className={styles.whoPfp} />
-          <span className={styles.rowText}><span className="t-title-semi-bold-24">{profile.display || profile.username}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>@{profile.username} · following {following.length}</span></span>
+          {profile.pfp == null ? <span className={`${styles.whoPfp} ${styles.whoPfpEmpty}`}><Icon name="profile" size={36} /></span> : <img src={PFPS[profile.pfp]} alt="" className={styles.whoPfp} />}
+          <span className={styles.rowText}><span className="t-title-semi-bold-24">{profile.display || profile.username || 'your profile'}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{profile.username ? `@${profile.username} · ` : ''}Following {following.length}</span></span>
         </div>
         <div className={styles.stats}>
-          {[[shelf.length, 'games'], [count('completed'), 'completed'], [count('playing'), 'playing'], [count('backlog'), 'in backlog']].map(([n, l]) => (
+          {[[shelf.length, 'Games'], [count('completed'), 'Completed'], [count('playing'), 'Playing'], [count('backlog'), 'In backlog']].map(([n, l]) => (
             <div key={l} className={styles.stat}><span className="t-title-semi-bold-36">{n}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{l}</span></div>
           ))}
         </div>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>top 5 favorites</p>
+        <p className={`t-note-semi-bold-12 ${styles.muted}`}>Top 5 favorites</p>
         {favs.length
           ? <div className={styles.favs}>{favs.map((id) => { const g = catalogGame(id); return g?.cover ? <img key={id} src={g.cover} alt={g.title} /> : null; })}</div>
           : <p className={`t-body-regular-18 ${styles.sub}`}>No favorites yet. Pick them anytime from your profile.</p>}
         {mix.length > 0 && <>
           <span className={styles.mixBar}>{mix.map(([g, p]) => <span key={g} style={{ width: `${p}%`, background: `var(--genre-${g})` }} />)}</span>
-          <p className={`t-note-semi-bold-12 ${styles.muted}`}>genre mix · {mix.slice(0, 4).map(([g, p]) => `${g} ${p}%`).join(' · ')}</p>
+          <p className={`t-note-semi-bold-12 ${styles.muted}`}>Genre mix · {mix.slice(0, 4).map(([g, p]) => `${g} ${p}%`).join(' · ')}</p>
         </>}
       </div>
       <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onHome}>go to home</button>
+        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onHome}>Go to home</button>
         <Button size="lg" iconRight="arrow-right" onClick={onLog}>log what you're playing now</Button>
       </div>
     </section>
