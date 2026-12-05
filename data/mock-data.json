@@ -387,14 +387,6 @@
         }
       ],
       "related": {
-        "editions": [
-          {
-            "id": "control-resonant"
-          },
-          {
-            "id": "control-resonant-deluxe"
-          }
-        ],
         "series": [
           {
             "id": "control",
@@ -410,24 +402,6 @@
         "/game/cr-shot-parking.jpg",
         "/game/cr-shot-rooftop.jpg"
       ]
-    },
-    {
-      "id": "control-resonant-deluxe",
-      "title": "control resonant: deluxe edition",
-      "studio": "Remedy Entertainment",
-      "year": 2026,
-      "releaseDate": "Sep 24, 2026",
-      "genres": [
-        "adventure",
-        "combat"
-      ],
-      "cover": "/game/cr-deluxe.jpg",
-      "editionOf": "control-resonant",
-      "about": "Includes Control Resonant, the Bureau Field Kit cosmetic pack, three extra hammer finishes and the digital artbook.",
-      "_placeholder": [
-        "about"
-      ],
-      "poster": "/game/cr-poster.jpg"
     },
     {
       "id": "call-of-duty-modern-warfare-4",

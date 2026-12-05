@@ -11,6 +11,7 @@ import { Activity, Featured, GameRow, GenreRow } from '@/components/home/Section
 import { catalogGame, PEOPLE, TRENDING } from '@/lib/onboarding';
 import { avatarFor } from '@/lib/avatars';
 import { getGame } from '@/lib/data';
+import { titleCase } from '@/lib/titleCase';
 import { TODAY } from '@/lib/today';
 import home from '@/data/home.json';
 import pageStyles from '../page.module.css';
@@ -20,15 +21,18 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const ACT_DATE = `${String(TODAY.getMonth() + 1).padStart(2, '0')}.${String(TODAY.getDate()).padStart(2, '0')}.${String(TODAY.getFullYear()).slice(2)}`;
 
 // what someone you follow did lately (the people from onboarding's "find your people")
+// [action, game id, wide art for the card, badge icon, badge colour]. The card's art slot is wide, so it only
+// uses wide media (screenshots, clips, banners), never a cover cropped to fit.
 const LATELY = {
-  'elias.plays': ['completed', 'devil-may-cry-5', 'mastered', 'completed'],
-  juno: ['reviewed', 'control-resonant', 'star-line', 'playing'],
-  kat_m: ['logged', 'hollow-knight-silksong', 'play-line', 'playing'],
-  '5tet': ['favorited', 'baldurs-gate-3', 'heart', 'playing'],
-  mrprog: ['reviewed', 'stardew-valley', 'star-line', 'playing'],
-  shynamu: ['logged', 'hades', 'play-line', 'playing'],
-  'nova.sav': ['completed', 'elden-ring', 'mastered', 'completed'],
+  'elias.plays': ['completed', 'devil-may-cry-5', '/game/dmc-clip-1.jpg', 'mastered', 'completed'],
+  juno: ['reviewed', 'control-resonant', '/game/cr-shot-parking.jpg', 'star-line', 'playing'],
+  kat_m: ['logged', 'hades', '/home/clip-hades.jpg', 'play-line', 'playing'],
+  '5tet': ['completed', 'hollow-knight', '/home/act-hollow-knight.jpg', 'mastered', 'completed'],
+  mrprog: ['reviewed', 'celeste', '/home/clip-celeste.jpg', 'star-line', 'playing'],
+  shynamu: ['favorited', 'wuthering-waves', '/home/act-wuthering-waves.jpg', 'heart', 'playing'],
+  'nova.sav': ['logged', 'elden-ring', '/home/clip-elden-ring.jpg', 'play-line', 'playing'],
 };
+const NAMES = { celeste: 'Celeste', 'wuthering-waves': 'Wuthering Waves' };
 
 // someone arriving here without going through onboarding gets a typical new account
 const FALLBACK = {
@@ -73,8 +77,8 @@ export default function Welcome() {
     if (!me) return null;
     const [g1, g2] = me.genres.length ? me.genres : ['adventure', 'combat'];
     const pool = [...new Set([...TRENDING.map((g) => g.id), ...home.rows.since.games.map((g) => g.id), ...home.rows.eldenring.games.map((g) => g.id),
-      ...home.rows.lastofus.games.map((g) => g.id), ...home.rows.friends.games.map((g) => g.id), ...home.rows.portal.games.map((g) => g.id)])]
-      .map((id) => catalogGame(id) || home.rows.portal.games.find((g) => g.id === id)).filter((g) => g && g.cover !== null && !owned.has(g.id));
+      ...home.rows.lastofus.games.map((g) => g.id), ...home.rows.friends.games.map((g) => g.id)])]
+      .map(catalogGame).filter((g) => g && g.cover && !g.searchOnly && !owned.has(g.id));
     const score = (g) => (g.genres.includes(g1) ? 2 : 0) + (g2 && g.genres.includes(g2) ? 1 : 0);
     const taste = pool.filter((g) => score(g) > 0).sort((a, b) => score(b) - score(a)).slice(0, 6);
     const tasteIds = new Set(taste.map((g) => g.id));
@@ -91,9 +95,9 @@ export default function Welcome() {
   const activity = {
     title: 'from people you follow',
     items: following.filter((u) => LATELY[u]).slice(0, 4).map((user) => {
-      const [action, id, badge, badgeColor] = LATELY[user];
+      const [action, id, art, badge, badgeColor] = LATELY[user];
       const g = catalogGame(id);
-      return { user, avatar: avatarFor(user), action, game: g.title, gameId: getGame(id) ? id : undefined, art: g.cover, date: ACT_DATE, badge, badgeColor };
+      return { user, avatar: avatarFor(user), action, game: g ? titleCase(g.title) : NAMES[id], gameId: getGame(id) ? id : undefined, art, date: ACT_DATE, badge, badgeColor };
     }),
   };
   const suggestions = PEOPLE.filter((p) => !following.includes(p.user)).slice(0, 4);
@@ -111,32 +115,27 @@ export default function Welcome() {
     <>
       <Header />
       <main className={`page ${pageStyles.main}`}>
-        <section className={styles.hello}>
-          <h1 className="t-title-semi-bold-36">welcome to backloggd, {me.display || me.username || 'player'}</h1>
-          <p className={`t-note-semi-bold-16 ${styles.muted}`}>Your shelf is set up. Here's what to do next.</p>
+        <section className={styles.checklist}>
+          <div className={styles.checkHead}>
+            <h2 className="t-title-semi-bold-24">finish setting up</h2>
+            <p className={`t-note-semi-bold-16 ${styles.muted}`}>{doneCount} of {steps.length} done</p>
+          </div>
+          <span className={styles.progress}><span style={{ width: `${(doneCount / steps.length) * 100}%` }} /></span>
+          <div className={styles.steps}>
+            {steps.map((s) => (
+              <button key={s.label} className={`${styles.step} ${s.done ? styles.stepDone : ''}`} onClick={s.done ? undefined : s.go} disabled={s.done || !s.go}
+                aria-label={`${s.label}${s.done ? ', done' : ''}`}>
+                <span className={styles.tick}>{s.done ? <Icon name="check" size={24} /> : s.progress ? <span className="t-note-semi-bold-12">{s.progress}</span> : null}</span>
+                <span className="t-note-semi-bold-16">{s.label}</span>
+                {!s.done && s.go && <Icon name="arrow-right" size={24} />}
+              </button>
+            ))}
+          </div>
         </section>
 
         <Shelf items={shelf} start={0} justAdded={justAdded} onLog={(g) => { setDraft({ gameId: g.id }); setLogging(true); }} />
 
         <div className={pageStyles.sections}>
-          <hr className={pageStyles.divider} />
-          <section className={styles.checklist}>
-            <div className={styles.checkHead}>
-              <h2 className="t-title-semi-bold-24">finish setting up</h2>
-              <p className={`t-note-semi-bold-16 ${styles.muted}`}>{doneCount} of {steps.length} done</p>
-            </div>
-            <span className={styles.progress}><span style={{ width: `${(doneCount / steps.length) * 100}%` }} /></span>
-            <div className={styles.steps}>
-              {steps.map((s) => (
-                <button key={s.label} className={`${styles.step} ${s.done ? styles.stepDone : ''}`} onClick={s.done ? undefined : s.go} disabled={s.done || !s.go}
-                  aria-label={`${s.label}${s.done ? ', done' : ''}`}>
-                  <span className={styles.tick}>{s.done ? <Icon name="check" size={24} /> : s.progress ? <span className="t-note-semi-bold-12">{s.progress}</span> : null}</span>
-                  <span className="t-note-semi-bold-16">{s.label}</span>
-                  {!s.done && s.go && <Icon name="arrow-right" size={24} />}
-                </button>
-              ))}
-            </div>
-          </section>
 
           <hr className={pageStyles.divider} />
           {activity.items.length > 0
