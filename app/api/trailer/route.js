@@ -4,16 +4,25 @@
 export const revalidate = 86400;
 
 const STEAM = 'https://store.steampowered.com';
-const norm = (s) => s.toLowerCase().replace(/[™®:'’.\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = (s) => s.toLowerCase().replace(/[™®©:'’.,!\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// titles Steam's search ranks ambiguously
+const KNOWN = { control: 870780 };
+const STOP = new Set(['the', 'of', 'and', 'a', 'edition']);
+const words = (s) => norm(s).split(' ').filter((w) => w && !STOP.has(w));
 
 async function findApp(q) {
+  const want = norm(q);
+  if (KNOWN[want]) return KNOWN[want];
   const r = await fetch(`${STEAM}/api/storesearch/?term=${encodeURIComponent(q)}&cc=US&l=english`, { next: { revalidate } });
   if (!r.ok) return null;
   const items = (await r.json()).items || [];
-  if (!items.length) return null;
-  const want = norm(q);
-  // exact title first, then one that starts with it, then whatever Steam ranked first
-  return (items.find((i) => norm(i.name) === want) || items.find((i) => norm(i.name).startsWith(want)) || items[0]).id;
+  // only accept a result that contains every word of the title (so a game that isn't on Steam gets no video,
+  // not somebody else's); exact names first, then the shortest
+  const need = words(q);
+  const ok = items.filter((i) => { const have = new Set(words(i.name)); return need.every((w) => have.has(w)); });
+  ok.sort((a, b) => (norm(b.name) === want) - (norm(a.name) === want) || words(a.name).length - words(b.name).length);
+  return ok[0]?.id || null;
 }
 
 export async function GET(req) {
