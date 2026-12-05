@@ -200,13 +200,13 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown((v) => v + BATCH); }, { rootMargin: '200px' });
     io.observe(el); return () => io.disconnect(); // re-observed after every batch, so it keeps loading while the bottom stays in view
   }, [tab, genre, shown]);
-  // the time-lapse: the hover sweeps across the covers and a few, picked at random, land on the shelf
+  // the time-lapse: a few covers, chosen at random, light up one at a time and drop onto the shelf
   useEffect(() => {
     if (!auto) return;
     if (auto.i >= auto.queue.length) { const t = setTimeout(() => setAuto(null), 250); return () => clearTimeout(t); }
     const id = auto.queue[auto.i], pick = auto.chosen.includes(id);
-    const t1 = pick ? setTimeout(() => addRef.current(id), 140) : null;
-    const t2 = setTimeout(() => setAuto((a) => a && { ...a, i: a.i + 1 }), pick ? 320 : 75);
+    const t1 = pick ? setTimeout(() => addRef.current(id), 220) : null;
+    const t2 = setTimeout(() => setAuto((a) => a && { ...a, i: a.i + 1 }), 420);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [auto]);
   useEffect(() => { const el = listRef.current; if (el) el.scrollTop = el.scrollHeight; }, [n]);
@@ -217,9 +217,8 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
       started.current = true;
       add(id);
       const ids = list.slice(0, 21).map((g) => g.id).filter((x) => x !== id && !shelf.includes(x));
-      const chosen = [...ids].sort(() => Math.random() - 0.5).slice(0, 5);
-      const last = Math.max(...chosen.map((x) => ids.indexOf(x)));
-      setAuto({ queue: ids.slice(0, last + 1), chosen, i: 0 });
+      const chosen = [...ids].sort(() => Math.random() - 0.5).slice(0, 5); // random covers, in random order
+      setAuto({ queue: chosen, chosen, i: 0 });
       return;
     }
     toggle(id);
