@@ -8,7 +8,7 @@ import previews from '@/data/previews.json';
 import styles from './GamePreview.module.css';
 
 // card/game-detail: the hover preview of card/default-game (figma: hover → 0.6s → preview, dissolve 200ms in / 150ms out).
-// Rendered in a portal above the card so row overflow can't clip it.
+// Rendered in a portal, centred on top of the card, so row overflow can't clip it.
 const avgFromHistogram = (h) => {
   if (!h?.length) return null;
   const total = h.reduce((a, b) => a + b, 0);
@@ -36,11 +36,11 @@ export default function GamePreview({ game, anchor, open }) {
   useEffect(() => {
     if (!open || !anchor) { setShown(false); return; }
     const r = anchor.getBoundingClientRect();
-    const W = 434, H = 396, GAP = 12;
-    let left = r.left + r.width / 2 - W / 2;
-    left = Math.max(16, Math.min(left, window.innerWidth - W - 16));
-    const above = r.top - H - GAP >= 8;
-    setPos({ left, top: above ? r.top - H - GAP : r.bottom + GAP });
+    // Centred over the card itself, nudged in only where it would leave the viewport.
+    const W = 434, H = 396, M = 16;
+    const left = Math.max(M, Math.min(r.left + r.width / 2 - W / 2, window.innerWidth - W - M));
+    const top = Math.max(M, Math.min(r.top + r.height / 2 - H / 2, window.innerHeight - H - M));
+    setPos({ left, top });
     const id = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(id);
   }, [open, anchor]);
