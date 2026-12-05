@@ -22,8 +22,9 @@ export function previewData(game) {
   return {
     title: game.title || known.title,
     genres: (game.genres || known.genres || []).slice(0, 3),
-    hero: known.hero,
-    image: known.hero || game.cover || known.cover,
+    // official non-cover art: a hero image, or an in-game screenshot for games that aren't on Steam
+    hero: known.hero || extra.art,
+    image: known.hero || extra.art || game.cover || known.cover,
     steam: extra.steam || known.steam, // optional steam app id, when the title search picks the wrong game
     studio: extra.studio || known.studio,
     year: extra.upcoming ? 'coming soon' : (extra.year || known.year),

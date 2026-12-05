@@ -7,7 +7,7 @@ const STEAM = 'https://store.steampowered.com';
 const norm = (s) => s.toLowerCase().replace(/[™®©:'’.,!\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 
 // titles Steam's search ranks ambiguously
-const KNOWN = { control: 870780, minecraft: null }; // null: not on Steam (search would find a spin-off)
+const KNOWN = { control: 870780, 'baldur s gate 3': 1086940, 'ghost of tsushima': 2215430, 'rocket league': 252950, minecraft: null }; // null: not on Steam (search would find a spin-off)
 const STOP = new Set(['the', 'of', 'and', 'a', 'edition']);
 const words = (s) => norm(s).split(' ').filter((w) => w && !STOP.has(w));
 
