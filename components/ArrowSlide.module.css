@@ -1,0 +1,6 @@
+.arrow { position: relative; display: block; flex: none; overflow: hidden; }
+.arrow svg { position: absolute; inset: 0; transition: transform 300ms var(--ease); }
+.arrow svg:first-child { transform: translateX(calc(var(--shift) * -1)); }
+:global(button:hover:not(:disabled)) > .arrow svg, :global(a:hover) > .arrow svg { transform: translateX(var(--shift)); }
+:global(button:hover:not(:disabled)) > .arrow svg:first-child, :global(a:hover) > .arrow svg:first-child { transform: none; }
+@media (prefers-reduced-motion: reduce) { .arrow svg { transition: none; } }

@@ -4,7 +4,10 @@ import styles from './Motion.module.css';
 
 // Motion from the Figma MOTION section (After Effects exports, green background is part of the design):
 //  · splash  (splash_loading_3) — first open of the site, onboarding included; the panel slides up to reveal the page
-//  · loading (splash_loading_2) — while something saves; also a small square tile for inline spots
+//  · loading (loadinggg_2) — while something saves: fades in, loops the squares twice, fades out; also a small square tile for inline spots
+
+// loadinggg_2: one cycle of the squares is 23 frames @ 24fps
+export const TILE_CYCLE_MS = (23 / 24) * 1000;
 
 const LoadingCtx = createContext(() => Promise.resolve());
 export const useLoading = () => useContext(LoadingCtx);
@@ -17,14 +20,17 @@ export function MotionProvider({ children }) {
     if (reduced()) { setTimeout(resolve, 300); return; }
     setLoad({ id: Date.now(), resolve });
   }), []);
-  const done = () => { const r = load?.resolve; setLoad((l) => (l ? { ...l, leaving: true } : l)); setTimeout(() => { setLoad(null); r?.(); }, 200); };
+  const endTimer = useRef(null);
+  const done = () => { clearTimeout(endTimer.current); const r = load?.resolve; setLoad((l) => (l && !l.leaving ? { ...l, leaving: true } : l)); setTimeout(() => { setLoad(null); r?.(); }, 380); };
+  // two full loops of the squares, counted from the first frame actually on screen
+  const playing = () => { if (!endTimer.current) endTimer.current = setTimeout(() => { endTimer.current = null; done(); }, 2 * TILE_CYCLE_MS + 60); };
   return (
     <LoadingCtx.Provider value={loading}>
       {children}
       <Splash />
       {load && (
         <div className={`${styles.cover} ${load.leaving ? styles.fadeOut : styles.fadeIn}`} role="status" aria-label="loading">
-          <video key={load.id} className={styles.video} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline onEnded={done} onError={done} />
+          <video key={load.id} className={styles.video} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline loop onPlaying={playing} onError={done} />
         </div>
       )}
     </LoadingCtx.Provider>
@@ -32,8 +38,6 @@ export function MotionProvider({ children }) {
 }
 
 // the small inline version (AI "thinking", saving inside the log modal)
-// loadinggg_2: one cycle of the squares is 23 frames @ 24fps
-export const TILE_CYCLE_MS = (23 / 24) * 1000;
 
 // onCycles(n) fires once n full loops have actually played on screen (counted from first frame shown, so a slow load never cuts it short)
 export function LoadingTile({ size = 40, loop = true, onEnded, cycles = 0, onCycles, className = '' }) {

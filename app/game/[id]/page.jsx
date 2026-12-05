@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { use, useState, useRef, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ArrowSlide from '@/components/ArrowSlide';
 import Icon from '@/components/Icon';
 import AskAi from '@/components/AskAi';
 import GameCard from '@/components/GameCard';
@@ -73,7 +74,7 @@ export default function GamePage({ params }) {
           <div className={styles.sideTop}>
             <div className={styles.poster} data-poster><img src={g.poster || g.cover} alt={g.title} /></div>
             <div className={styles.actions}>
-              <button className={`t-title-semi-bold-24 ${styles.logBtn}`} onClick={() => setLogging(true)}>log game <Icon name="arrow-right" size={24} /></button>
+              <button className={`t-title-semi-bold-24 ${styles.logBtn}`} onClick={() => setLogging(true)}>log game <ArrowSlide size={24} /></button>
               <button className={`${styles.square} ${status === 'wishlist' ? styles.squareOn : ''}`} aria-pressed={status === 'wishlist'} aria-label="add to wishlist"
                 onClick={() => { const on = status !== 'wishlist'; setStatus(g.id, on ? 'wishlist' : undefined); say(on ? `added ${g.title} to your wishlist` : 'removed from wishlist'); }}>
                 <Icon name="wishlist" size={28} />

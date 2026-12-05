@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import ArrowSlide from '../ArrowSlide';
 import Icon from '../Icon';
 import GameCard from '../GameCard';
 import GenreGlyph from '../GenreGlyph';
@@ -248,8 +249,8 @@ export function Featured({ data }) {
                   <p className={styles.about}>{g.about}</p>
                 </div>
                 {href
-                  ? <Link href={href} tabIndex={on ? 0 : -1} className={`t-title-semi-bold-24 ${styles.view}`}>view <Icon name="arrow-right" size={36} /></Link>
-                  : <button tabIndex={on ? 0 : -1} className={`t-title-semi-bold-24 ${styles.view}`}>view <Icon name="arrow-right" size={36} /></button>}
+                  ? <Link href={href} tabIndex={on ? 0 : -1} className={`t-title-semi-bold-24 ${styles.view}`}>view <ArrowSlide size={36} /></Link>
+                  : <button tabIndex={on ? 0 : -1} className={`t-title-semi-bold-24 ${styles.view}`}>view <ArrowSlide size={36} /></button>}
               </div>
             </div>
           );

@@ -20,9 +20,33 @@
 .progress li.done { background: var(--brand-lavender); }
 @media (max-width: 1600px) { .progress li { width: 110px; } }
 
-.step { max-width: 100%; display: flex; flex-direction: column; gap: 32px; animation: stepIn 300ms var(--ease); }
+.step { max-width: 100%; display: flex; flex-direction: column; gap: 32px; animation: stepIn 360ms var(--ease) backwards; }
+/* step change: the current step fades up and out before the next one fades in */
+.wrap > section, .wrap > div { transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.leaving > section, .leaving > div { opacity: 0; transform: translateY(-8px); }
+/* steps with long lists: the page stays put, the list scrolls, and the footer sits bottom right */
+.wrapFit { height: 100vh; padding-bottom: 48px; overflow: hidden; }
+.fit { flex: 1; min-height: 0; }
+.fit > .footer { margin-top: auto; }
+.scrollRows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--neutral-dark-400) transparent; padding: 4px 8px 24px 0; margin-right: -8px;
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 40px), transparent); }
 .heading { display: flex; flex-direction: column; gap: 20px; }
-@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes stepIn { from { opacity: 0; transform: translateY(12px); } }
+/* rows arrive one after another */
+.rows > * { animation: rowIn 420ms var(--ease) both; }
+.rows > :nth-child(1) { animation-delay: 105ms; }
+.rows > :nth-child(2) { animation-delay: 150ms; }
+.rows > :nth-child(3) { animation-delay: 195ms; }
+.rows > :nth-child(4) { animation-delay: 240ms; }
+.rows > :nth-child(5) { animation-delay: 285ms; }
+.rows > :nth-child(6) { animation-delay: 330ms; }
+.rows > :nth-child(7) { animation-delay: 375ms; }
+.rows > :nth-child(8) { animation-delay: 420ms; }
+.rows > :nth-child(9) { animation-delay: 465ms; }
+.rows > :nth-child(10) { animation-delay: 510ms; }
+.rows > :nth-child(11) { animation-delay: 555ms; }
+.rows > :nth-child(12) { animation-delay: 600ms; }
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } }
 
 /* inputs: no hover; lavender ring on focus */
 .input { width: 100%; padding: 10px 16px; background: var(--background-raised); color: var(--text-light); border: 0; outline: none; box-shadow: inset 0 0 0 1px var(--neutral-dark-400); }
@@ -78,6 +102,7 @@
 .search { display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: var(--background-dark-30); color: var(--icon-light); }
 .search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--text-light); }
 .search input::placeholder { color: var(--text-light-tertiary); }
+.searchSm { padding: 8px 16px; gap: 12px; }
 .search:focus-within, .searching { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
 .clearBtn { display: grid; color: var(--icon-light); transition: color var(--dur-fast) var(--ease); }
 .clearBtn:hover { color: var(--brand-lavender); }
@@ -128,6 +153,10 @@
 .slot, .slotFilled { position: relative; aspect-ratio: 1; }
 .slot { display: grid; place-items: center; color: var(--icon-light); background: var(--background-surface); box-shadow: inset 0 0 0 1px var(--neutral-dark-400); outline: 2px dashed var(--neutral-dark-400); outline-offset: -2px; }
 .slot > span { position: absolute; top: 12px; left: 12px; }
+/* the slot your next pick goes into */
+.slotNext { outline-color: var(--brand-lavender); animation: nextSlot 1600ms var(--ease) infinite; }
+.slotNext > span { color: var(--brand-lavender); }
+@keyframes nextSlot { 50% { box-shadow: inset 0 0 0 1px var(--neutral-dark-400), 0 0 14px rgb(208 173 249 / 0.35); } }
 .slotFilled { overflow: hidden; animation: pop 250ms var(--ease); }
 .slotFilled img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rank, .badge { position: absolute; top: 0; left: 0; padding: 4px 8px; background: var(--brand-lavender); color: var(--text-dark); }
@@ -138,8 +167,11 @@
 
 /* 06 taste */
 .genreGrid { display: flex; flex-wrap: wrap; gap: 24px; }
-.genre { padding-right: 20px; }
-.genreOn { background: var(--c3, var(--c2)); box-shadow: 0 0 10px 2px var(--c), inset 0 0 0 3px var(--background-dark); }
+/* genres rest dark (like the status chips), glow on hover, and stay glowing once picked */
+.genreGrid .genre { padding-right: 20px; background: var(--dim); color: var(--dim-text); box-shadow: none; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.genreGrid .genre svg { fill: var(--dim-text); transition: fill var(--dur) var(--ease); }
+.genreGrid .genre:hover, .genreGrid .genreOn { background: var(--c); color: var(--text-dark); box-shadow: 0 0 10px 2px var(--c); }
+.genreGrid .genre:hover svg, .genreGrid .genreOn svg { fill: var(--background-dark); }
 .chips { display: flex; flex-wrap: wrap; gap: 12px; }
 .chip { padding: 8px 12px; background: var(--background-raised); color: var(--text-light); transition: background var(--dur) var(--ease), color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .chip:hover { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
@@ -158,12 +190,22 @@
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .stat { display: flex; flex-direction: column; gap: 12px; padding: 16px; box-shadow: inset 0 0 0 1px var(--neutral-dark-400); }
 .favs { display: flex; gap: 16px; }
-.favs img { width: 108px; height: 144px; object-fit: cover; }
+.favs img { width: 120px; height: 120px; object-fit: cover; animation: pop 420ms var(--ease) both; }
+.favs img:nth-child(1) { animation-delay: 370ms; }
+.favs img:nth-child(2) { animation-delay: 440ms; }
+.favs img:nth-child(3) { animation-delay: 510ms; }
+.favs img:nth-child(4) { animation-delay: 580ms; }
+.favs img:nth-child(5) { animation-delay: 650ms; }
+.stat { animation: rowIn 420ms var(--ease) both; }
+.stat:nth-child(1) { animation-delay: 310ms; }
+.stat:nth-child(2) { animation-delay: 370ms; }
+.stat:nth-child(3) { animation-delay: 430ms; }
+.stat:nth-child(4) { animation-delay: 490ms; }
 .mixBar { display: flex; width: 320px; height: 10px; overflow: hidden; }
 .mixBar span { height: 100%; animation: grow 800ms 400ms var(--ease) both; transform-origin: left; }
 @keyframes grow { from { transform: scaleX(0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .step, .gamesStep, .card, .pfp, .slotFilled, .shelfItem, .mixBar span { animation: none; }
+  .step, .gamesStep, .card, .pfp, .slotFilled, .shelfItem, .mixBar span, .rows > *, .favs img, .stat, .slotNext { animation: none; }
   .confetti { display: none; } .collage img { animation: none; }
 }
