@@ -29,14 +29,16 @@ export function MotionProvider({ children }) {
     setTimeout(() => l.resolve(), 120);
     setTimeout(() => setLoad((cur) => (cur && cur.id === l.id ? null : cur)), 120 + 260 + 480);
   }, []);
-  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4000); return () => clearTimeout(t); }, [load, finish]); // never hang if the video can't play
+  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4800); return () => clearTimeout(t); }, [load, finish]); // never hang if the video can't play
   return (
     <LoadingCtx.Provider value={loading}>
       {children}
       <Splash />
       {load && (
         <div className={`${styles.cover} ${load.out ? styles.lift : ''}`} role="status" aria-label="loading">
-          <video key={load.id} className={styles.video} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline onEnded={finish} onError={finish} />
+          {/* the squares start turning only once the mark has eased in, so the whole two turns are seen */}
+          <video key={load.id} className={styles.mark} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" muted playsInline preload="auto"
+            onAnimationEnd={(e) => { if (e.animationName.includes('markIn')) e.currentTarget.play().catch(finish); }} onEnded={finish} onError={finish} />
         </div>
       )}
     </LoadingCtx.Provider>

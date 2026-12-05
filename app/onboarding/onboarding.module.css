@@ -33,7 +33,10 @@
 .heading { display: flex; flex-direction: column; gap: 20px; }
 @keyframes stepIn { from { opacity: 0; transform: translateY(12px); } }
 /* rows arrive one after another */
-.rows > * { animation: rowIn 420ms var(--ease) both; }
+/* backwards, not both: a finished animation that stays applied makes every row its own stacking layer,
+   and the next row would then paint over an open dropdown menu */
+.rows > * { animation: rowIn 420ms var(--ease) backwards; }
+.rows > :has([aria-expanded='true']) { position: relative; z-index: 5; }
 .rows > :nth-child(1) { animation-delay: 105ms; }
 .rows > :nth-child(2) { animation-delay: 150ms; }
 .rows > :nth-child(3) { animation-delay: 195ms; }
