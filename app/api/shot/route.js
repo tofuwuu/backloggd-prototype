@@ -25,8 +25,23 @@ async function findApp(q) {
   return ok[0]?.id || null;
 }
 
+async function shotFor(q, appid) {
+  if (!appid && q) appid = await findApp(q);
+  if (!appid) return null;
+  const r = await fetch(`${STEAM}/api/appdetails?appids=${appid}&filters=screenshots&cc=US`, { next: { revalidate } });
+  const shots = (await r.json())?.[appid]?.data?.screenshots || [];
+  return shots.length ? { appid: Number(appid), shot: shots[0].path_full } : null;
+}
+
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
+  // ?qs=a|b|c checks many titles at once (used to audit which games have no Steam screenshot)
+  if (searchParams.get('qs')) {
+    const qs = searchParams.get('qs').split('|').slice(0, 80);
+    const out = {};
+    await Promise.all(qs.map(async (t) => { try { const s = await shotFor(t); out[t] = s ? `${s.appid}` : null; } catch { out[t] = 'error'; } }));
+    return Response.json(out);
+  }
   const q = (searchParams.get('q') || '').slice(0, 120);
   let appid = searchParams.get('appid');
   const none = Response.json({ shot: null }, { headers: { 'Cache-Control': 'public, s-maxage=86400' } });
