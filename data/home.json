@@ -54,7 +54,7 @@
     "lastPlayed": null
    }
   ],
-  "start": 2
+  "start": 1
  },
  "activity": {
   "title": "friends activity",
@@ -272,17 +272,17 @@
     "about": "Descend into Hallownest, a vast ruined kingdom of bugs and heroes. Explore winding caverns, forgotten cities and deadly wastes, battle tainted creatures, and uncover the secrets at the kingdom's heart."
    },
    {
-    "title": "ghost of tsushima",
-    "by": "Sucker Punch Productions",
-    "year": 2020,
-    "rating": 4.4,
-    "count": "9.8k",
+    "title": "return of the obra dinn",
+    "by": "Lucas Pope",
+    "year": 2018,
+    "rating": 4.6,
+    "count": "7.2k",
     "genres": [
-     "adventure",
-     "combat"
+     "tactical",
+     "adventure"
     ],
-    "art": "/home/feat-ghost-of-tsushima.jpg",
-    "about": "In 1274, the Mongol Empire invades the island of Tsushima. As Jin Sakai, one of the last surviving samurai, you'll set aside the traditions that shaped you and wage an unconventional war, freeing the island one village, duel and windswept field at a time."
+    "art": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/653530/library_hero.jpg",
+    "about": "A merchant ship drifts back into port with every soul aboard dead or missing. With a pocket watch that replays each death, you piece together 60 fates from the wreck, one deduction at a time."
    },
    {
     "title": "outer wilds",
@@ -596,12 +596,13 @@
      ]
     },
     {
-     "id": "inside",
-     "title": "inside",
+     "id": "dead-space",
+     "title": "dead space",
      "genres": [
-      "adventure",
-      "arcade"
-     ]
+      "combat",
+      "adventure"
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1693980/library_600x900_2x.jpg"
     },
     {
      "id": "left-4-dead-2",
@@ -633,19 +634,40 @@
    "title": "if you liked portal 2, don’t miss",
    "games": [
     {
-     "id": "stray",
-     "title": "stray",
+     "id": "the-talos-principle-2",
+     "title": "the talos principle 2",
      "genres": [
-      "adventure",
-      "arcade"
-     ]
+      "tactical",
+      "adventure"
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/835960/library_600x900_2x.jpg"
     },
     {
-     "id": "journey",
-     "title": "journey",
+     "id": "the-witness",
+     "title": "the witness",
      "genres": [
+      "tactical",
       "adventure"
-     ]
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/210970/library_600x900_2x.jpg"
+    },
+    {
+     "id": "superliminal",
+     "title": "superliminal",
+     "genres": [
+      "tactical",
+      "adventure"
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049410/library_600x900_2x.jpg"
+    },
+    {
+     "id": "viewfinder",
+     "title": "viewfinder",
+     "genres": [
+      "tactical",
+      "adventure"
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1382070/library_600x900_2x.jpg"
     },
     {
      "id": "inscryption",
@@ -656,25 +678,13 @@
      ]
     },
     {
-     "id": "into-the-breach",
-     "title": "into the breach",
+     "id": "outer-wilds",
+     "title": "outer wilds",
      "genres": [
-      "tactical"
-     ]
-    },
-    {
-     "id": "unpacking",
-     "title": "unpacking",
-     "genres": [
+      "adventure",
       "simulation"
-     ]
-    },
-    {
-     "id": "firewatch",
-     "title": "firewatch",
-     "genres": [
-      "adventure"
-     ]
+     ],
+     "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/library_600x900_2x.jpg"
     }
    ]
   },

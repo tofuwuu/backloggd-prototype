@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Icon from './Icon';
 import styles from './Header.module.css';
@@ -8,10 +9,13 @@ import styles from './Header.module.css';
 export default function Header() {
   const path = usePathname() || '/';
   const on = (p) => (path.startsWith(p) ? styles.on : '');
+  // the logo goes back to whichever home you're on: the new-user home (/welcome) or the established one (/)
+  const [home, setHome] = useState('/');
+  useEffect(() => { try { setHome(sessionStorage.getItem('backloggd:home') || '/'); } catch {} }, [path]);
   return (
     <header className={`${styles.header} site-header-vt`}>
       <div className={`page ${styles.inner}`}>
-        <Link href="/" className={styles.logo} aria-label="backloggd home">
+        <Link href={home} className={styles.logo} aria-label="backloggd home">
           <img src="/logo.svg" alt="" width={180} height={79} className={styles.logoImg} />
         </Link>
         <div className={styles.right}>

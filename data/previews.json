@@ -58,6 +58,12 @@
     "lies-of-p": { "about": "A soulslike retelling of Pinocchio. Puppets have turned on the people of Krat, and P must lie to become human." },
     "devil-may-cry-hd-collection": { "about": "The original three Devil May Cry games remastered: where Dante's stylish demon-hunting began." },
     "devil-may-cry-4-special-edition": { "about": "Nero debuts with his Devil Bringer arm, with Vergil, Lady and Trish added as playable characters." },
-    "dmc-devil-may-cry": { "about": "Ninja Theory's reimagining of the series, with a younger Dante and a stylized take on demonic Limbo City." }
+    "dmc-devil-may-cry": { "about": "Ninja Theory's reimagining of the series, with a younger Dante and a stylized take on demonic Limbo City." },
+    "dead-space": { "studio": "Motive Studio", "year": 2023, "rating": 4.3, "about": "Isaac Clarke, an engineer, wakes on a dead mining ship overrun by Necromorphs. Dismember them limb by limb, with whatever tools are lying around.", "steam": 1693980 },
+    "the-talos-principle-2": { "studio": "Croteam", "year": 2023, "rating": 4.5, "about": "A robot wakes in a city built for its kind and is sent to investigate a megastructure. Hundreds of physics and logic puzzles, and big questions about what comes after humanity.", "steam": 835960 },
+    "the-witness": { "studio": "Thekla, Inc.", "year": 2016, "rating": 4.0, "about": "An island full of line puzzles and no instructions. Every rule you learn changes how you see the next panel, and the island itself.", "steam": 210970 },
+    "superliminal": { "studio": "Pillow Castle", "year": 2019, "rating": 4.2, "about": "A dream-therapy program where forced perspective is the only rule. Pick up a chess piece, line it up with the horizon, and it becomes as big as it looks.", "steam": 1049410 },
+    "viewfinder": { "studio": "Sad Owl Studios", "year": 2023, "rating": 4.4, "about": "Take a photo, place it back in the world, and it becomes real. A puzzle game about rebuilding a broken world one picture at a time.", "steam": 1382070 },
+    "outer-wilds": { "studio": "Mobius Digital", "year": 2019, "rating": 4.6, "about": "A solar system stuck in a 22-minute time loop. Explore strange planets, piece together an ancient civilization's story, and figure out why the sun keeps exploding.", "steam": 753640 }
   }
 }

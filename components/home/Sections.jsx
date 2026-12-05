@@ -48,7 +48,7 @@ export function GameRow({ row }) {
       <div className={styles.grid6}>
         {row.games.map((g) => {
           const known = getGame(g.id);
-          return <GameCard key={g.id} size={null} game={{ ...g, cover: `/home/${g.id}.jpg` }} href={known ? `/game/${g.id}` : undefined} onClick={known ? undefined : () => {}} />;
+          return <GameCard key={g.id} size={null} game={{ ...g, cover: g.cover || `/home/${g.id}.jpg` }} href={known ? `/game/${g.id}` : undefined} onClick={known ? undefined : () => {}} />;
         })}
       </div>
     </section>

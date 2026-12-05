@@ -83,7 +83,16 @@ export default function Onboarding() {
       {step === 'friends' && <Friends following={following} setFollowing={setFollowing} onNext={next} />}
       {step === 'privacy' && <Privacy privacy={privacy} setPrivacy={setPrivacy} onNext={async () => { await loading(); next(); }} />}
       {step === 'done' && <Done profile={profile} shelf={shelf} statusOf={statusOf} top5={top5} following={following}
-        onHome={() => router.push('/')} />}
+        onHome={() => {
+          // hand the new account to the new-user home: what they picked here is all it knows about them
+          try {
+            sessionStorage.setItem('backloggd:newuser', JSON.stringify({
+              username: profile.username, display: profile.display, pfp: profile.pfp, connected: Object.keys(connected).filter((k) => connected[k]),
+              shelf: shelf.map((id) => ({ id, status: statusOf(id) })), top5: top5.filter(Boolean), genres, often, following,
+            }));
+          } catch {}
+          router.push('/welcome');
+        }} />}
     </main>
   );
 }

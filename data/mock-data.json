@@ -161,7 +161,8 @@
         "adventure",
         "combat"
       ],
-      "cover": "/home/hollow-knight-silksong.jpg", "shelfCover": "/home/hollow-knight-silksong-shelf.jpg",
+      "cover": "/home/hollow-knight-silksong.jpg",
+      "shelfCover": "/home/hollow-knight-silksong-shelf.jpg",
       "stats": {
         "plays": "18.0K",
         "playing": "2.4K",
@@ -278,20 +279,21 @@
       "cover": "/home/control-resonant.jpg",
       "rating": 4.2,
       "_placeholder": [
-        "releaseDate",
-        "rating",
-        "stats"
+        "stats",
+        "lists",
+        "histogram",
+        "clips",
+        "reviews"
       ],
       "stats": {
-        "plays": "7.1K",
+        "plays": "48.6K",
         "playing": "7.1K",
-        "backlogs": "7.1K",
-        "wishlists": "7.1K",
-        "ratings": "7.1K"
+        "backlogs": "21.4K",
+        "wishlists": "33.9K",
+        "ratings": "12.8K"
       },
       "hero": "/game/cr-hero.jpg",
-      "trailer": "/game/cr-trailer.jpg",
-      "ratings": "2.8k",
+      "ratings": "12.8k",
       "hours": 20,
       "platforms": [
         "windows pc",
@@ -329,79 +331,103 @@
         44
       ],
       "lists": [
-        "2.8k",
-        "2.8k",
-        "2.8k",
-        "2.8k",
-        "2.8k",
-        "2.8k"
+        {
+          "n": "3.4K",
+          "label": "Lists"
+        },
+        {
+          "n": "12.8K",
+          "label": "Reviews"
+        },
+        {
+          "n": "2.1K",
+          "label": "Journals"
+        },
+        {
+          "n": "860",
+          "label": "Clips"
+        },
+        {
+          "n": "412",
+          "label": "Guides"
+        },
+        {
+          "n": "9.3K",
+          "label": "Favorites"
+        }
       ],
       "clips": [
         {
           "user": "juno",
           "date": "dec 11, 2026",
-          "likes": 0,
-          "comments": 0,
-          "art": "/game/cr-clip.jpg"
+          "likes": 342,
+          "comments": 41,
+          "art": "/game/cr-clip-painter.jpg"
         },
         {
           "user": "kat_m",
           "date": "dec 10, 2026",
-          "likes": 0,
-          "comments": 0,
-          "art": "/game/cr-clip.jpg"
+          "likes": 188,
+          "comments": 12,
+          "art": "/game/cr-clip-street.jpg"
         },
         {
           "user": "elias.plays",
-          "date": "dec 10, 2026",
-          "likes": 0,
-          "comments": 0,
-          "art": "/game/cr-clip.jpg"
+          "date": "dec 9, 2026",
+          "likes": 97,
+          "comments": 8,
+          "art": "/game/cr-shot-spiral.jpg"
         },
         {
           "user": "nova.sav",
-          "date": "dec 9, 2026",
-          "likes": 0,
-          "comments": 0,
-          "art": "/game/cr-clip.jpg"
+          "date": "dec 7, 2026",
+          "likes": 54,
+          "comments": 3,
+          "art": "/game/cr-shot-rooftop.jpg"
         }
       ],
       "related": {
         "editions": [
           {
-            "id": "control",
-            "cover": "/game/cr-rel-control.jpg",
-            "genres": [
-              "combat",
-              "adventure",
-              "arcade"
-            ]
+            "id": "control-resonant"
           },
           {
-            "id": "resident-evil-2",
-            "cover": "/game/cr-rel-re2.jpg",
-            "genres": [
-              "combat",
-              "adventure",
-              "arcade"
-            ]
+            "id": "control-resonant-deluxe"
           }
         ],
         "series": [
           {
             "id": "control",
-            "cover": "/game/cr-rel-control.jpg",
-            "genres": [
-              "combat",
-              "adventure",
-              "arcade"
-            ]
+            "cover": "/game/cr-rel-control.jpg"
           },
           {
             "id": "alan-wake"
           }
         ]
-      }
+      },
+      "trailers": [
+        "/game/cr-trailer.jpg",
+        "/game/cr-shot-parking.jpg",
+        "/game/cr-shot-rooftop.jpg"
+      ]
+    },
+    {
+      "id": "control-resonant-deluxe",
+      "title": "control resonant: deluxe edition",
+      "studio": "Remedy Entertainment",
+      "year": 2026,
+      "releaseDate": "Sep 24, 2026",
+      "genres": [
+        "adventure",
+        "combat"
+      ],
+      "cover": "/game/cr-deluxe.jpg",
+      "editionOf": "control-resonant",
+      "about": "Includes Control Resonant, the Bureau Field Kit cosmetic pack, three extra hammer finishes and the digital artbook.",
+      "_placeholder": [
+        "about"
+      ],
+      "poster": "/game/cr-poster.jpg"
     },
     {
       "id": "call-of-duty-modern-warfare-4",

@@ -12,7 +12,8 @@ import home from '@/data/home.json';
 import styles from './page.module.css';
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const initialShelf = home.shelf.items.map((s) => ({ ...s, game: getGame(s.id) })).filter((s) => s.game);
+// the shelf only holds games you're actively playing
+const initialShelf = home.shelf.items.filter((s) => s.status === 'playing').map((s) => ({ ...s, game: getGame(s.id) })).filter((s) => s.game);
 
 // 0.0.0 Home, laid out 1:1 from the Figma frame
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
   const [reopen, setReopen] = useState(null);
 
   useEffect(() => {
+    try { sessionStorage.setItem('backloggd:home', '/'); } catch {}
     const q = new URLSearchParams(window.location.search);
     if (q.get('saved')) { const g = getGame(q.get('saved')); if (g) setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 250); }
     if (q.get('log') === '1') setLogging(true);
@@ -32,8 +34,10 @@ export default function Home() {
 
   // "log game": the game drops onto the front of your shelf
   const onLogged = (game, log, verb = 'logged') => {
-    setShelf((s) => [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }, ...s.filter((x) => x.id !== game.id)]);
-    setJustAdded(game.id);
+    // playing → it lands at the front of the shelf; any other status takes it off the shelf
+    const playing = log.status === 'playing';
+    setShelf((s) => [...(playing ? [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }] : []), ...s.filter((x) => x.id !== game.id)]);
+    setJustAdded(playing ? game.id : null);
     setToast(`${verb} · ${game.title} · ${log.status}`);
     setTimeout(() => setToast(null), 2600);
   };
