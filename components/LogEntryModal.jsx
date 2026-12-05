@@ -10,6 +10,7 @@ import DateMenu from './inputs/DateMenu';
 import Field from './inputs/Field';
 import Upload from './inputs/Upload';
 import Button from './Button';
+import { useLoadingMark, MARK_MS } from './Motion';
 import { navigateWithTransition } from '@/lib/viewTransition';
 import { useApp } from './AppState';
 import styles from './LogEntryModal.module.css';
@@ -29,6 +30,10 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const [saving, setSaving] = useState(false);
   const submit = () => setSaving(true); // plays the loading animation in the modal, then logs
   const finish = () => { onLogged?.(game, log); onClose(); };
+  // after "log game": the loading mark turns twice on the green, then the popup closes
+  const savingMark = useLoadingMark(saving);
+  useEffect(() => { if (!savingMark) return; const t = setTimeout(finish, MARK_MS + 120); return () => clearTimeout(t); }, [savingMark]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!saving) return; const t = setTimeout(finish, 4000); return () => clearTimeout(t); }, [saving]); // eslint-disable-line react-hooks/exhaustive-deps
   const writeMore = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [], logNumber: nextLog }));
     // the sheet grows into the editor; cover and title glide to the sidebar
@@ -71,7 +76,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
 
         {saving && (
           <div className={styles.saving} role="status" aria-label="logging">
-            <video src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline onEnded={finish} onError={finish} />
+            {savingMark && <img src={savingMark} alt="" />}
           </div>
         )}
         {step === 1 && (

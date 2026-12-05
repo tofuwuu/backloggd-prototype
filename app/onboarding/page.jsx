@@ -214,8 +214,10 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
     if (!auto) return;
     if (auto.i >= auto.queue.length) { const t = setTimeout(() => setAuto(null), 250); return () => clearTimeout(t); }
     const id = auto.queue[auto.i], pick = auto.chosen.includes(id);
-    const t1 = pick ? setTimeout(() => addRef.current(id), 220) : null;
-    const t2 = setTimeout(() => setAuto((a) => a && { ...a, i: a.i + 1 }), 420);
+    // it speeds up as it goes, like a time-lapse: 420ms for the first pick, down to 220ms
+    const step = Math.max(220, 420 - auto.i * 20);
+    const t1 = pick ? setTimeout(() => addRef.current(id), step / 2) : null;
+    const t2 = setTimeout(() => setAuto((a) => a && { ...a, i: a.i + 1 }), step);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [auto]);
   useEffect(() => { const el = listRef.current; if (el) el.scrollTop = el.scrollHeight; }, [n]);
@@ -226,7 +228,7 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
       started.current = true;
       add(id);
       const ids = list.slice(0, 21).map((g) => g.id).filter((x) => x !== id && !shelf.includes(x));
-      const chosen = [...ids].sort(() => Math.random() - 0.5).slice(0, 5); // random covers, in random order
+      const chosen = [...ids].sort(() => Math.random() - 0.5).slice(0, 14); // 14 random covers (15 with yours), in random order
       setAuto({ queue: chosen, chosen, i: 0 });
       return;
     }

@@ -158,7 +158,7 @@ export default function GamePage({ params }) {
                   <button className={styles.clipArt} aria-label={`play ${c.user}'s clip`}><img src={c.art} alt="" /><span className={styles.play}><Icon name="play" size={52} /></span></button>
                   <div className={styles.clipInfo}>
                     <div className={styles.between}><span className="t-title-semi-bold-24">{c.user}</span><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{sentence(c.date)}</span></div>
-                    <p className={styles.line}><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>Playing</span><span className="t-note-underline-12">{titleCase(g.title)}</span></p>
+                    <p className={styles.line}><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>playing</span><span className="t-note-underline-12">{titleCase(g.title)}</span></p>
                     <Counts likes={c.likes} comments={c.comments} />
                   </div>
                 </article>
@@ -243,10 +243,10 @@ function Review({ r, game }) {
     <article className={styles.lrg}>
       <img src={avatarFor(r.user)} alt="" className={styles.avatar} />
       <div className={styles.lrgBody}>
-        <p className={styles.line}><span className={`t-note-semi-bold-16 ${styles.statusChip} ${styles[r.status]}`}>{r.status}</span><span className={`t-note-semi-bold-16 ${styles.secondary}`}>On {r.platform}</span></p>
+        <p className={styles.line}><span className={`t-note-semi-bold-16 ${styles.statusChip} ${styles[r.status]}`}>{r.status}</span><span className={`t-note-semi-bold-16 ${styles.secondary}`}>on {r.platform}</span></p>
         <div className={styles.stack8}>
           <div className={styles.between}>
-            <p className={styles.line8}><span className="t-title-semi-bold-24">{r.user}</span><span className={`t-note-semi-bold-20 ${styles.tertiary}`}>Reviewed</span><Link href={`/game/${game.id}`} className={`t-note-semi-bold-20 ${styles.u}`}>{titleCase(game.title)}</Link></p>
+            <p className={styles.line8}><span className="t-title-semi-bold-24">{r.user}</span><span className={`t-note-semi-bold-20 ${styles.tertiary}`}>reviewed</span><Link href={`/game/${game.id}`} className={`t-note-semi-bold-20 ${styles.u}`}>{titleCase(game.title)}</Link></p>
             <span className={`t-note-semi-bold-20 ${styles.date}`}>{sentence(r.date)}</span>
           </div>
           <Stars rating={r.stars} size={36} />

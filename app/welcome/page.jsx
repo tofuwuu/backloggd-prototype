@@ -26,7 +26,7 @@ const ACT_DATE = `${String(TODAY.getMonth() + 1).padStart(2, '0')}.${String(TODA
 const LATELY = {
   'elias.plays': ['completed', 'devil-may-cry-5', '/game/dmc-clip-1.jpg', 'mastered', 'completed'],
   juno: ['reviewed', 'control-resonant', '/game/cr-shot-parking.jpg', 'star-line', 'playing'],
-  kat_m: ['logged', 'hades', '/home/clip-hades.jpg', 'play-line', 'playing'],
+  kat_m: ['logged', 'rocket-league', '/home/clip-rocket-league.jpg', 'play-line', 'playing'],
   '5tet': ['completed', 'hollow-knight', '/home/act-hollow-knight.jpg', 'mastered', 'completed'],
   mrprog: ['reviewed', 'celeste', '/home/clip-celeste.jpg', 'star-line', 'playing'],
   shynamu: ['favorited', 'wuthering-waves', '/home/act-wuthering-waves.jpg', 'heart', 'playing'],

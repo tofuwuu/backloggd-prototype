@@ -72,8 +72,4 @@
 /* after "log game": splash_loading_2 fills the modal, then it closes */
 .saving { position: absolute; inset: 0; z-index: 5; background: var(--motion-green); animation: fade 160ms var(--ease) both; }
 .saving { display: grid; place-items: center; }
-.saving video {
-  display: block; width: 180px; aspect-ratio: 1; object-fit: cover;
-  -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
-  animation: fade 300ms 120ms var(--ease) backwards;
-}
+.saving img { display: block; width: 180px; aspect-ratio: 1; animation: fade 300ms var(--ease) backwards; }

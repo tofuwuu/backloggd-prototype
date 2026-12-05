@@ -10,6 +10,23 @@ import styles from './Motion.module.css';
 // loadinggg_2: one cycle of the squares is 23 frames @ 24fps
 export const TILE_CYCLE_MS = (23 / 24) * 1000;
 
+// The loading mark is a transparent animated WebP cut from the loadinggg_2 export (two turns, rest to rest,
+// 1932ms per loop), so it sits straight on the brand green with no box or edge around it. Each showing gets a
+// fresh object URL from one cached download, so the animation always starts from its first frame.
+export const MARK_MS = 1932;
+let markBlob;
+export function useLoadingMark(on) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (!on) return;
+    let u, live = true;
+    markBlob = markBlob || fetch('/motion/loading.webp').then((r) => r.blob());
+    markBlob.then((b) => { if (live) { u = URL.createObjectURL(b); setUrl(u); } }).catch(() => {});
+    return () => { live = false; if (u) URL.revokeObjectURL(u); setUrl(null); };
+  }, [on]);
+  return url;
+}
+
 const LoadingCtx = createContext(() => Promise.resolve());
 export const useLoading = () => useContext(LoadingCtx);
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,16 +46,25 @@ export function MotionProvider({ children }) {
     setTimeout(() => l.resolve(), 120);
     setTimeout(() => setLoad((cur) => (cur && cur.id === l.id ? null : cur)), 120 + 260 + 480);
   }, []);
-  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4800); return () => clearTimeout(t); }, [load, finish]); // never hang if the video can't play
+  // fetch the mark once, early, so it's ready the moment the panel lands
+  useEffect(() => { const t = setTimeout(() => { markBlob = markBlob || fetch('/motion/loading.webp').then((r) => r.blob()); }, 1500); return () => clearTimeout(t); }, []);
+  // the panel comes down, then the mark shows; once it has turned twice the work resolves and the panel goes on down
+  const [landed, setLanded] = useState(null);
+  const mark = useLoadingMark(!!landed && landed === load?.id);
+  useEffect(() => {
+    if (!mark || !load || load.out) return;
+    const t = setTimeout(finish, MARK_MS + 120);
+    return () => clearTimeout(t);
+  }, [mark, load, finish]);
+  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4800); return () => clearTimeout(t); }, [load, finish]); // never hang if the mark can't load
   return (
     <LoadingCtx.Provider value={loading}>
       {children}
       <Splash />
       {load && (
-        <div className={`${styles.cover} ${load.out ? styles.lift : ''}`} role="status" aria-label="loading">
-          {/* the squares start turning only once the mark has eased in, so the whole two turns are seen */}
-          <video key={load.id} className={styles.mark} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" muted playsInline preload="auto"
-            onAnimationEnd={(e) => { if (e.animationName.includes('markIn')) e.currentTarget.play().catch(finish); }} onEnded={finish} onError={finish} />
+        <div className={`${styles.cover} ${load.out ? styles.lift : ''}`} role="status" aria-label="loading"
+          onAnimationEnd={(e) => { if (e.target === e.currentTarget) setLanded(load.id); }}>
+          {mark && <img key={mark} className={styles.mark} src={mark} alt="" />}
         </div>
       )}
     </LoadingCtx.Provider>

@@ -8,7 +8,8 @@ import GenreGlyph from '../GenreGlyph';
 import { getGame } from '@/lib/data';
 import { titleCase } from '@/lib/titleCase';
 
-// Geist Mono text is sentence case (or title case for game names); Funnel Display text is lowercase
+// Geist Mono text is sentence case (game names in title case), except the action words (reviewed, logged,
+// playing…) which stay lowercase; Funnel Display text is lowercase
 const sentence = (t = '') => t.charAt(0).toUpperCase() + t.slice(1);
 import styles from './Sections.module.css';
 
@@ -79,7 +80,7 @@ export function Activity({ data }) {
                     <span className={`${styles.badge} ${styles['s-' + a.badgeColor]}`}><Icon name={a.badge} size={24} /></span>
                   </div>
                   <p className={styles.line}>
-                    <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{sentence(a.action)}</span>
+                    <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{a.action}</span>
                     <span className={`t-note-underline-12 ${styles.clip}`}>{a.game}</span>
                     <span className={`t-note-semi-bold-12 ${styles.tertiary} ${styles.push}`}>{sentence(a.date)}</span>
                   </p>
@@ -161,7 +162,7 @@ export function Clips({ data }) {
                   <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{sentence(c.date)}</span>
                 </div>
                 <p className={styles.line}>
-                  <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>Playing</span>
+                  <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>playing</span>
                   {gameLink(c.gameId) ? <Link href={gameLink(c.gameId)} className="t-note-underline-12">{titleCase(c.game)}</Link> : <span className="t-note-underline-12">{titleCase(c.game)}</span>}
                 </p>
               </div>
@@ -201,7 +202,7 @@ export function Reviews({ data }) {
                 <div className={styles.stack12}>
                   <span className="t-title-semi-bold-24">{r.user}</span>
                   <p className={styles.line}>
-                    <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>Reviewed</span>
+                    <span className={`t-note-semi-bold-12 ${styles.tertiary}`}>reviewed</span>
                     <span className={`t-note-underline-12 ${styles.clip}`}>{r.game}</span>
                     <span className={`t-note-semi-bold-12 ${styles.tertiary} ${styles.push}`}>{sentence(r.date)}</span>
                   </p>

@@ -4,19 +4,14 @@
 /* splash_loading_3's ending: the green panel slides up (≈450ms, accelerating) and darkens as it goes */
 .wipe { transform: translateY(-100%); filter: brightness(0.45); transition: transform 460ms cubic-bezier(0.55, 0, 0.45, 1), filter 460ms ease-in; pointer-events: none; }
 .splash { cursor: pointer; }
-/* loading: the green panel rises in from below and settles (decelerating), the mark eases in once it has
-   landed, and on the way out the panel keeps going up (accelerating), like the splash, so it travels one way.
-   The mark is a small square crop of the export, centred on the green; its edge is feathered so the video's
-   green and the CSS green can never show a seam. */
-.cover { display: grid; place-items: center; animation: rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes rise { from { transform: translateY(100%); filter: brightness(0.45); } }
-.cover .mark {
-  display: block; width: clamp(200px, 15vw, 280px); aspect-ratio: 1; object-fit: cover;
-  -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%); mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
-  animation: markIn 420ms 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-}
+/* loading: the green panel comes down from the top and settles (decelerating), the mark eases in once it has
+   landed, and on the way out the panel keeps going down (accelerating), so it travels one way, top to bottom.
+   The mark is a transparent image, so it sits straight on the green with nothing around it. */
+.cover { display: grid; place-items: center; animation: drop 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes drop { from { transform: translateY(-100%); filter: brightness(0.45); } }
+.cover .mark { display: block; width: clamp(200px, 15vw, 280px); aspect-ratio: 1; animation: markIn 380ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 @keyframes markIn { from { opacity: 0; transform: scale(0.9); } }
-.lift { transform: translateY(-100%); filter: brightness(0.45); transition: transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms, filter 480ms ease-in 260ms; pointer-events: none; }
-.lift .mark { opacity: 0; transform: translateY(-24px); transition: opacity 240ms var(--ease) 200ms, transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms; }
+.lift { transform: translateY(100%); filter: brightness(0.45); transition: transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms, filter 480ms ease-in 260ms; pointer-events: none; }
+.lift .mark { opacity: 0; transform: translateY(24px); transition: opacity 240ms var(--ease) 200ms, transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms; }
 @keyframes fade { from { opacity: 0; } }
 .tile { display: block; flex: none; object-fit: cover; background: var(--motion-green); }
