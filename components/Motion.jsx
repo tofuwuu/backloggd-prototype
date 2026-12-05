@@ -4,7 +4,8 @@ import styles from './Motion.module.css';
 
 // Motion from the Figma MOTION section (After Effects exports, green background is part of the design):
 //  · splash  (splash_loading_3) — first open of the site, onboarding included; the panel slides up to reveal the page
-//  · loading (loadinggg_2) — while something saves: fades in, loops the squares twice, fades out; also a small square tile for inline spots
+//  · loading (loadinggg_2) — while something saves: the green fades in, the mark settles in, the squares turn twice and
+//    come back to rest, then the panel lifts away like the splash does to reveal what's next; also a small tile for inline spots
 
 // loadinggg_2: one cycle of the squares is 23 frames @ 24fps
 export const TILE_CYCLE_MS = (23 / 24) * 1000;
@@ -14,23 +15,28 @@ export const useLoading = () => useContext(LoadingCtx);
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function MotionProvider({ children }) {
-  const [load, setLoad] = useState(null); // { id, resolve }
-  // full-screen loading: plays the 1.6s loading animation once, then resolves
+  const [load, setLoad] = useState(null); // { id, resolve, out }
+  const loadRef = useRef(null); loadRef.current = load;
   const loading = useCallback(() => new Promise((resolve) => {
     if (reduced()) { setTimeout(resolve, 300); return; }
     setLoad({ id: Date.now(), resolve });
   }), []);
-  const endTimer = useRef(null);
-  const done = () => { clearTimeout(endTimer.current); const r = load?.resolve; setLoad((l) => (l && !l.leaving ? { ...l, leaving: true } : l)); setTimeout(() => { setLoad(null); r?.(); }, 380); };
-  // two full loops of the squares, counted from the first frame actually on screen
-  const playing = () => { if (!endTimer.current) endTimer.current = setTimeout(() => { endTimer.current = null; done(); }, 2 * TILE_CYCLE_MS + 60); };
+  // the clip is exactly two turns of the squares, starting and ending on the resting mark. When it ends the work
+  // resolves (so the next screen renders underneath), the mark holds a beat, then the panel lifts away.
+  const finish = useCallback(() => {
+    const l = loadRef.current; if (!l || l.out) return;
+    setLoad({ ...l, out: true });
+    setTimeout(() => l.resolve(), 120);
+    setTimeout(() => setLoad((cur) => (cur && cur.id === l.id ? null : cur)), 120 + 260 + 480);
+  }, []);
+  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4000); return () => clearTimeout(t); }, [load, finish]); // never hang if the video can't play
   return (
     <LoadingCtx.Provider value={loading}>
       {children}
       <Splash />
       {load && (
-        <div className={`${styles.cover} ${load.leaving ? styles.fadeOut : styles.fadeIn}`} role="status" aria-label="loading">
-          <video key={load.id} className={styles.video} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline loop onPlaying={playing} onError={done} />
+        <div className={`${styles.cover} ${load.out ? styles.lift : ''}`} role="status" aria-label="loading">
+          <video key={load.id} className={styles.video} src="/motion/loading.mp4" poster="/motion/loading-poster.jpg" autoPlay muted playsInline onEnded={finish} onError={finish} />
         </div>
       )}
     </LoadingCtx.Provider>

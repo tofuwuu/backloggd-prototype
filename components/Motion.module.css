@@ -4,9 +4,11 @@
 /* splash_loading_3's ending: the green panel slides up (≈450ms, accelerating) and darkens as it goes */
 .wipe { transform: translateY(-100%); filter: brightness(0.45); transition: transform 460ms cubic-bezier(0.55, 0, 0.45, 1), filter 460ms ease-in; pointer-events: none; }
 .splash { cursor: pointer; }
-.fadeIn { animation: fade 280ms var(--ease) both; }
-.fadeOut { opacity: 0; transition: opacity 380ms var(--ease); }
-.cover .video { animation: settle 600ms var(--ease) both; }
-@keyframes settle { from { transform: scale(1.04); } }
+/* loading: the green comes up first, the mark eases in just after it, and on the way out the panel lifts like the splash */
+.cover { animation: fade 240ms var(--ease) both; }
+.cover .video { animation: markIn 420ms 90ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes markIn { from { opacity: 0; transform: scale(0.92); } }
+.lift { transform: translateY(-100%); filter: brightness(0.45); transition: transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms, filter 480ms ease-in 260ms; pointer-events: none; }
+.lift .video { opacity: 0; transform: translateY(-24px); transition: opacity 240ms var(--ease) 200ms, transform 480ms cubic-bezier(0.55, 0, 0.45, 1) 260ms; }
 @keyframes fade { from { opacity: 0; } }
 .tile { display: block; flex: none; object-fit: cover; background: var(--motion-green); }

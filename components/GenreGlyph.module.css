@@ -4,26 +4,26 @@
 .inset { clip-path: inset(5.33px); }
 
 /* adventure: chevrons climb */
-:global(button:hover) > .adventure .a1 { transform: translateY(-39.7px); }
-:global(button:hover) > .adventure .a2 { transform: translateY(-21px); }
-:global(button:hover) > .adventure .a3 { transform: translateY(-33px); }
+:global(button:hover) > .adventure .a1, :global(button[aria-pressed="true"]) > .adventure .a1 { transform: translateY(-39.7px); }
+:global(button:hover) > .adventure .a2, :global(button[aria-pressed="true"]) > .adventure .a2 { transform: translateY(-21px); }
+:global(button:hover) > .adventure .a3, :global(button[aria-pressed="true"]) > .adventure .a3 { transform: translateY(-33px); }
 
 /* tactical: zooms through, comes back inverted (orange mark on the dark square) */
 .tactical .t2 { fill: var(--genre-tactical); opacity: 0; transform: scale(0.2); }
-:global(button:hover) > .tactical .t1 { transform: scale(10); }
-:global(button:hover) > .tactical .t2 { opacity: 1; transform: none; }
+:global(button:hover) > .tactical .t1, :global(button[aria-pressed="true"]) > .tactical .t1 { transform: scale(10); }
+:global(button:hover) > .tactical .t2, :global(button[aria-pressed="true"]) > .tactical .t2 { opacity: 1; transform: none; }
 
 /* simulation (figma hover): the blades turn 180° while zooming 10× through their centre,
    clipped to the 53.3px inner frame */
-:global(button:hover) > .simulation .s1 { transform: rotate(180deg) scale(10); }
+:global(button:hover) > .simulation .s1, :global(button[aria-pressed="true"]) > .simulation .s1 { transform: rotate(180deg) scale(10); }
 
 /* combat (figma button/genre combat hover, smart animate 300ms ease-out):
    the > slides right and the < slides left, past each other and out of the frame,
    while a fresh > enters from the left edge and a fresh < from the right */
 .combat .clIn { transform: translateX(-32px); } .combat .crIn { transform: translateX(32px); }
-:global(button:hover) > .combat .cl { transform: translateX(59px); }
-:global(button:hover) > .combat .cr { transform: translateX(-59px); }
-:global(button:hover) > .combat .clIn, :global(button:hover) > .combat .crIn { transform: none; }
+:global(button:hover) > .combat .cl, :global(button[aria-pressed="true"]) > .combat .cl { transform: translateX(59px); }
+:global(button:hover) > .combat .cr, :global(button[aria-pressed="true"]) > .combat .cr { transform: translateX(-59px); }
+:global(button:hover) > .combat .clIn, :global(button:hover) > .combat .crIn, :global(button[aria-pressed="true"]) > .combat .clIn, :global(button[aria-pressed="true"]) > .combat .crIn { transform: none; }
 
 /* arcade (4 frames × 180ms) and tabletop (5 frames × 150ms) loop while hovered */
 .frame { opacity: 0; transition: none !important; }
