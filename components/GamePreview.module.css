@@ -6,7 +6,7 @@
   opacity: 0; transform: translateY(4px); transition: opacity 150ms var(--ease), transform 150ms var(--ease);
 }
 .in { opacity: 1; transform: none; transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
-.art { height: 244px; flex: none; overflow: hidden; }
+.art { position: relative; height: 244px; flex: none; overflow: hidden; }
 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px 12px 18px; }
 .body p { margin: 0; }

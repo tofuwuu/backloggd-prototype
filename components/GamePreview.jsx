@@ -2,6 +2,7 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
+import TrailerVideo from './TrailerVideo';
 import { getGame } from '@/lib/data';
 import previews from '@/data/previews.json';
 import styles from './GamePreview.module.css';
@@ -25,6 +26,7 @@ export function previewData(game) {
     year: extra.upcoming ? 'coming soon' : (extra.year || known.year),
     rating: extra.upcoming ? null : (extra.rating ?? known.rating ?? avgFromHistogram(known.histogram)),
     about: known.about || extra.about,
+    steam: extra.steam || known.steam, // optional steam app id, when the title search picks the wrong game
   };
 }
 
@@ -47,7 +49,7 @@ export default function GamePreview({ game, anchor, open }) {
   return createPortal(
     <div className={`${styles.card} ${shown ? styles.in : ''}`} style={{ left: pos.left, top: pos.top }} role="tooltip" aria-hidden={!shown}
       onTransitionEnd={() => { if (!shown) setPos(null); }}>
-      <div className={styles.art}><img src={d.image} alt="" /></div>
+      <div className={styles.art}><img src={d.image} alt="" /><TrailerVideo title={d.title} appid={d.steam} active={open} /></div>
       <div className={styles.body}>
         <div className={styles.chips}>
           {d.genres.map((g) => <span key={g} className={`t-note-semi-bold-12 ${styles.chip} ${styles['g-' + g]}`}><Icon name={`genre-${g}`} size={16} />{g}</span>)}
