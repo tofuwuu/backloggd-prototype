@@ -2,7 +2,8 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
-import TrailerVideo from './TrailerVideo';
+import TrailerVideo, { CLIPS } from './TrailerVideo';
+import { useShot } from '@/lib/shots';
 import { getGame } from '@/lib/data';
 import previews from '@/data/previews.json';
 import styles from './GamePreview.module.css';
@@ -21,12 +22,13 @@ export function previewData(game) {
   return {
     title: game.title || known.title,
     genres: (game.genres || known.genres || []).slice(0, 3),
+    hero: known.hero,
     image: known.hero || game.cover || known.cover,
+    steam: extra.steam || known.steam, // optional steam app id, when the title search picks the wrong game
     studio: extra.studio || known.studio,
     year: extra.upcoming ? 'coming soon' : (extra.year || known.year),
     rating: extra.upcoming ? null : (extra.rating ?? known.rating ?? avgFromHistogram(known.histogram)),
     about: known.about || extra.about,
-    steam: extra.steam || known.steam, // optional steam app id, when the title search picks the wrong game
   };
 }
 
@@ -44,12 +46,14 @@ export default function GamePreview({ game, anchor, open }) {
     const id = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(id);
   }, [open, anchor]);
-  if (!pos || typeof document === 'undefined') return null;
   const d = previewData(game);
+  // no clip and no hero art → an in-game screenshot from Steam instead of the cover
+  const shot = useShot(d.title, d.steam, !!pos && !CLIPS[game.id] && !d.hero);
+  if (!pos || typeof document === 'undefined') return null;
   return createPortal(
     <div className={`${styles.card} ${shown ? styles.in : ''}`} style={{ left: pos.left, top: pos.top }} role="tooltip" aria-hidden={!shown}
       onTransitionEnd={() => { if (!shown) setPos(null); }}>
-      <div className={styles.art}><img src={d.image} alt="" /><TrailerVideo title={d.title} appid={d.steam} active={open} /></div>
+      <div className={styles.art}><img src={d.image} alt="" />{shot && <img src={shot} alt="" className={styles.shot} />}<TrailerVideo id={game.id} active={open} /></div>
       <div className={styles.body}>
         <div className={styles.chips}>
           {d.genres.map((g) => <span key={g} className={`t-note-semi-bold-12 ${styles.chip} ${styles['g-' + g]}`}><Icon name={`genre-${g}`} size={16} />{g}</span>)}

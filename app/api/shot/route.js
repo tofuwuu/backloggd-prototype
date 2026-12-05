@@ -1,6 +1,6 @@
-// GET /api/trailer?q=<game title>[&appid=<steam app id>]
-// Finds the game on Steam and returns one of its store videos (HLS), preferring a gameplay video over a cinematic
-// trailer. Runs on the server (Steam's store API has no CORS), cached for a day so each game is looked up once.
+// GET /api/shot?q=<game title>[&appid=<steam app id>]
+// Finds the game on Steam and returns an in-game screenshot for the hover preview (so it shows the game itself,
+// not the cover). Runs on the server (Steam's store API has no CORS), cached for a day so each game is looked up once.
 export const revalidate = 86400;
 
 const STEAM = 'https://store.steampowered.com';
@@ -17,8 +17,8 @@ async function findApp(q) {
   const r = await fetch(`${STEAM}/api/storesearch/?term=${encodeURIComponent(want)}&cc=US&l=english`, { next: { revalidate } });
   if (!r.ok) return null;
   const items = (await r.json()).items || [];
-  // only accept a result that contains every word of the title (so a game that isn't on Steam gets no video,
-  // not somebody else's); exact names first, then the shortest
+  // only accept a result that contains every word of the title (so a game that isn't on Steam gets nothing,
+  // not somebody else's screenshot); exact names first, then the shortest
   const need = words(q);
   const ok = items.filter((i) => { const have = new Set(words(i.name)); return need.every((w) => have.has(w)); });
   ok.sort((a, b) => (norm(b.name) === want) - (norm(a.name) === want) || words(a.name).length - words(b.name).length);
@@ -29,16 +29,15 @@ export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const q = (searchParams.get('q') || '').slice(0, 120);
   let appid = searchParams.get('appid');
-  const none = Response.json({ video: null }, { headers: { 'Cache-Control': 'public, s-maxage=86400' } });
+  const none = Response.json({ shot: null }, { headers: { 'Cache-Control': 'public, s-maxage=86400' } });
   try {
     if (!appid && q) appid = await findApp(q);
     if (!appid) return none;
-    const r = await fetch(`${STEAM}/api/appdetails?appids=${appid}&filters=movies&cc=US`, { next: { revalidate } });
-    const movies = (await r.json())?.[appid]?.data?.movies || [];
-    if (!movies.length) return none;
-    const pick = movies.find((m) => /gameplay/i.test(m.name)) || movies.find((m) => m.highlight) || movies[0];
+    const r = await fetch(`${STEAM}/api/appdetails?appids=${appid}&filters=screenshots&cc=US`, { next: { revalidate } });
+    const shots = (await r.json())?.[appid]?.data?.screenshots || [];
+    if (!shots.length) return none;
     return Response.json(
-      { appid: Number(appid), name: pick.name, gameplay: /gameplay/i.test(pick.name), hls: pick.hls_h264, poster: pick.thumbnail },
+      { appid: Number(appid), shot: shots[0].path_full, all: shots.slice(0, 6).map((s) => s.path_full) },
       { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } },
     );
   } catch {

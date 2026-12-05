@@ -4,7 +4,9 @@ import { useRouter } from 'next/navigation';
 import { openGame } from '@/lib/viewTransition';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
-import GamePreview from './GamePreview';
+import GamePreview, { previewData } from './GamePreview';
+import { CLIPS } from './TrailerVideo';
+import { prefetchShot } from '@/lib/shots';
 import styles from './GameCard.module.css';
 
 // card/default-game: cover + genre icons. Hover = lavender stroke + glow; after 0.6s the
@@ -23,7 +25,10 @@ export default function GameCard({ game, size = 260, onClick, href, showGenres =
     e.preventDefault(); leave();
     openGame(router, href, ref.current?.querySelector('img'));
   };
-  const enter = () => { if (!preview) return; clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 600); };
+  const enter = () => {
+    if (!preview) return;
+    const d = previewData(game); if (!CLIPS[game.id] && !d.hero) prefetchShot(d.title, d.steam);
+    clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 600); };
   const leave = () => { clearTimeout(timer.current); setOpen(false); };
   useEffect(() => {
     if (!open) return;
