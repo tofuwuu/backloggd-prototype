@@ -7,14 +7,14 @@ const STEAM = 'https://store.steampowered.com';
 const norm = (s) => s.toLowerCase().replace(/[™®©:'’.,!\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 
 // titles Steam's search ranks ambiguously
-const KNOWN = { control: 870780 };
+const KNOWN = { control: 870780, minecraft: null }; // null: not on Steam (search would find a spin-off)
 const STOP = new Set(['the', 'of', 'and', 'a', 'edition']);
 const words = (s) => norm(s).split(' ').filter((w) => w && !STOP.has(w));
 
 async function findApp(q) {
   const want = norm(q);
-  if (KNOWN[want]) return KNOWN[want];
-  const r = await fetch(`${STEAM}/api/storesearch/?term=${encodeURIComponent(q)}&cc=US&l=english`, { next: { revalidate } });
+  if (want in KNOWN) return KNOWN[want];
+  const r = await fetch(`${STEAM}/api/storesearch/?term=${encodeURIComponent(want)}&cc=US&l=english`, { next: { revalidate } });
   if (!r.ok) return null;
   const items = (await r.json()).items || [];
   // only accept a result that contains every word of the title (so a game that isn't on Steam gets no video,
