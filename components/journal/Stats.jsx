@@ -126,9 +126,9 @@ export default function YourStats() {
       <div className={styles.head}>
         <div className={styles.title}>
           <h2 className="t-title-semi-bold-24">your stats</h2>
-          <p className={`t-note-semi-bold-12 ${styles.sub}`}>private by default · toggle “pin to profile” on any chart to show it publicly</p>
+          <p className={`t-note-semi-bold-12 ${styles.sub}`}>Private by default · toggle “Pin to profile” on any chart to show it publicly</p>
         </div>
-        <button className={`t-note-semi-bold-12 ${styles.period}`}>this year ▾</button>
+        <button className={`t-note-semi-bold-12 ${styles.period}`}>This year ▾</button>
       </div>
       <div className={styles.grid2}>
         {CARDS.map(([name, Chart]) => (
@@ -138,7 +138,7 @@ export default function YourStats() {
               <label className={styles.pin}>
                 <input type="checkbox" checked={!!pinned[name]} onChange={() => setPinned((p) => ({ ...p, [name]: !p[name] }))} />
                 <span className={styles.switch} aria-hidden="true" />
-                <span className="t-note-semi-bold-12">pin to profile</span>
+                <span className="t-note-semi-bold-12">Pin to profile</span>
               </label>
             </div>
             <div className={styles.chart}><Chart /></div>

@@ -1,4 +1,5 @@
 'use client';
+import { titleCase } from '@/lib/titleCase';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon';
 import { games, recentlyLogged, options } from '@/lib/data';
@@ -27,13 +28,20 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
   const hoursSoFar = game ? entries.filter((e) => e.gameId === game.id).reduce((t, e) => t + (Number(e.hours) || 0), 0) : 0;
   const [log, setLog] = useState({ status: 'playing', rating: null, platform: null, playedOn: 'today', hours: '1', quickNote: '', privacy: 'public', ...(draft || {}), media: [] });
   const set = (k) => (v) => setLog((l) => ({ ...l, [k]: v }));
-  const [saving, setSaving] = useState(false);
-  const submit = () => setSaving(true); // plays the loading animation in the modal, then logs
-  const finish = () => { onLogged?.(game, log); onClose(); };
-  // after "log game": the loading mark turns twice on the green, then the popup closes
-  const savingMark = useLoadingMark(saving);
+  // after "log game": the green comes down over the sheet (top to bottom), the mark eases in once it has
+  // landed and turns twice, then the mark fades and the green sheet eases down and away
+  const [saving, setSaving] = useState(false);   // false | 'in' | 'out'
+  const [landed, setLanded] = useState(false);
+  const submit = () => setSaving('in');
+  const done = useRef(false);
+  const finish = () => {
+    if (done.current) return; done.current = true;
+    setSaving('out');
+    setTimeout(() => { onLogged?.(game, log); onClose(); }, 520);
+  };
+  const savingMark = useLoadingMark(saving && landed);
   useEffect(() => { if (!savingMark) return; const t = setTimeout(finish, MARK_MS + 120); return () => clearTimeout(t); }, [savingMark]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!saving) return; const t = setTimeout(finish, 4000); return () => clearTimeout(t); }, [saving]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!saving) return; const t = setTimeout(finish, 4500); return () => clearTimeout(t); }, [saving]); // eslint-disable-line react-hooks/exhaustive-deps
   const writeMore = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: game.id, ...log, media: [], logNumber: nextLog }));
     // the sheet grows into the editor; cover and title glide to the sidebar
@@ -58,7 +66,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
 
   return (
     <div className={styles.backdrop} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={styles.modal} data-step={step} role="dialog" aria-modal="true" aria-labelledby="log-title" ref={dialog}>
+      <div className={`${styles.modal} ${saving === 'out' ? styles.leaving : ''}`} data-step={step} role="dialog" aria-modal="true" aria-labelledby="log-title" ref={dialog}>
         <header className={styles.header}>
           {step === 2 && (
             <button className={styles.iconBtn} onClick={() => setStep(1)} aria-label="back to step 1">
@@ -75,7 +83,8 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
         </header>
 
         {saving && (
-          <div className={styles.saving} role="status" aria-label="logging">
+          <div className={`${styles.saving} ${saving === 'out' ? styles.savingOut : ''}`} role="status" aria-label="logging"
+            onAnimationEnd={(e) => { if (e.target === e.currentTarget) setLanded(true); }}>
             {savingMark && <img src={savingMark} alt="" />}
           </div>
         )}
@@ -125,7 +134,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
               <div className={styles.details}>
                 <Field label="rating" optional width={120}><Rating value={log.rating} onChange={set('rating')} /></Field>
                 <Field label="platform" width={122}>
-                  <Dropdown label="platform" value={log.platform} options={options.platforms} onChange={set('platform')} />
+                  <Dropdown label="platform" format={titleCase} value={log.platform} options={options.platforms} onChange={set('platform')} />
                 </Field>
                 <Field label="played on" width={108}>
                   <Dropdown label="played on" align="right" value={log.playedOn} onChange={set('playedOn')}

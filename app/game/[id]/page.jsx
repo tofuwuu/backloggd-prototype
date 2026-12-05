@@ -142,7 +142,7 @@ export default function GamePage({ params }) {
               ))}
             </dl>
             <div className={styles.lists}>
-              {(g.lists || ['–', '–', '–', '–', '–', '–']).map((l, i) => {
+              {(g.lists || ['Lists', 'Reviews', 'Likes', 'average', 'to finish', 'to master'].map((label) => ({ n: '–', label }))).map((l, i) => {
                 const { n, label } = typeof l === 'object' ? l : { n: l, label: 'lists' };
                 return <a key={i} href="#" onClick={(e) => e.preventDefault()} className={styles.list}><span className="t-title-semi-bold-36">{n}</span><span className="t-note-semi-bold-16">{label}</span></a>;
               })}

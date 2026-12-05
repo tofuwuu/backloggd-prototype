@@ -1,3 +1,4 @@
+import { sentence } from '@/lib/titleCase';
 import Link from 'next/link';
 import { Stars } from '../home/Sections';
 import Icon from '../Icon';
@@ -13,7 +14,7 @@ export function SmEntry({ entry, game, href }) {
       <span className={styles.smCover}>
         <img src={game.cover} alt="" />
         <span className={`t-title-semi-bold-36 ${styles.day}`}>{Number(entry.date.slice(8))}</span>
-        <span className={`t-note-semi-bold-16 ${styles.log}`}>log #{entry.log}</span>
+        <span className={`t-note-semi-bold-16 ${styles.log}`}>Log #{entry.log}</span>
       </span>
       <span className={styles.smText}>
         <span className={styles.smTop}>
@@ -38,7 +39,7 @@ export function BigEntry({ entry, game, href }) {
         <span className={styles.bigTop}>
           <span className={styles.bigMeta}>
             <span className={`t-title-semi-bold-24 ${styles.box}`}>{mmddyy(entry.date)}</span>
-            <span className={`t-note-semi-bold-16 ${styles.box} ${styles.boxSm}`}>log #{entry.log}</span>
+            <span className={`t-note-semi-bold-16 ${styles.box} ${styles.boxSm}`}>Log #{entry.log}</span>
           </span>
           <span className={styles.bigStars}><Stars rating={entry.rating} /></span>
         </span>
@@ -59,7 +60,7 @@ export function WideTile({ img, label, corner, href = '#' }) {
   return (
     <a href={href} onClick={href === '#' ? (e) => e.preventDefault() : undefined} className={styles.wide}>
       <img src={img} alt="" />
-      {corner && <span className={`t-note-semi-bold-16 ${styles.corner}`}>{corner}</span>}
+      {corner && <span className={`t-note-semi-bold-16 ${styles.corner}`}>{sentence(corner)}</span>}
       <span className={`t-title-semi-bold-24 ${styles.wideLabel}`}>{label}</span>
     </a>
   );
@@ -69,11 +70,11 @@ export function SquareTile({ img, label }) {
   return (
     <a href="#" onClick={(e) => e.preventDefault()} className={styles.square}>
       <img src={img} alt="" />
-      <span className={`t-note-semi-bold-16 ${styles.squareLabel}`}>{label}</span>
+      <span className={`t-note-semi-bold-16 ${styles.squareLabel}`}>{sentence(label)}</span>
     </a>
   );
 }
 
 export function NewAlbum({ onClick }) {
-  return <button className={`t-note-semi-bold-16 ${styles.newAlbum}`} onClick={onClick}>+ new album</button>;
+  return <button className={`t-note-semi-bold-16 ${styles.newAlbum}`} onClick={onClick}>+ New album</button>;
 }

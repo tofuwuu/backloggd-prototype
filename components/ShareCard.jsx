@@ -1,4 +1,5 @@
 'use client';
+import { titleCase, sentence } from '@/lib/titleCase';
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import styles from './ShareCard.module.css';
@@ -40,14 +41,14 @@ export default function ShareCard({ entry, game, onShared }) {
             <img src={game.cover} alt="" />
             <div>
               <p className={`t-title-semi-bold-16 ${styles.clip}`}>{entry.title}</p>
-              <p className={`t-note-semi-bold-12 ${styles.muted} ${styles.clip}`}>{game.title} · log #{entry.log}</p>
+              <p className={`t-note-semi-bold-12 ${styles.muted} ${styles.clip}`}>{titleCase(game.title)} · Log #{entry.log}</p>
             </div>
           </div>
           <div className={styles.targets}>
             {TARGETS.map((t) => (
               <button key={t} className={styles.target} onClick={() => share(t)}>
                 <span className={styles.box}><Icon name={t} size={24} /></span>
-                <span className="t-note-semi-bold-12">{t}</span>
+                <span className="t-note-semi-bold-12">{t === 'x' ? 'X' : sentence(t)}</span>
               </button>
             ))}
           </div>

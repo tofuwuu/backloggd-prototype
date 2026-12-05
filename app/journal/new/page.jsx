@@ -16,8 +16,8 @@ import styles from '../journal.module.css';
 
 const FALLBACK = { gameId: 'resident-evil-2', status: 'playing', rating: 5, platform: 'windows pc', hours: '2', playedOn: 'today', privacy: 'public' };
 
-// Click-to-type: fields don't take real keystrokes; clicking (or pressing a key)
-// types the scripted text out like someone writing it. Clicking again finishes it.
+// Click-to-fill: fields don't take real keystrokes; clicking (or pressing a key) fills in the scripted text
+// straight away (no typing animation). The body then becomes a normal editable field.
 function useTyper(text, speed) {
   const [n, setN] = useState(0);
   const [state, setState] = useState('idle'); // idle | typing | done
@@ -29,10 +29,7 @@ function useTyper(text, speed) {
     const t = setTimeout(() => setN((x) => x + 1), speed * (0.6 + Math.random() * 0.8) + pause);
     return () => clearTimeout(t);
   }, [state, n, text, speed]);
-  const go = () => {
-    if (state === 'idle') setState('typing');
-    else if (state === 'typing') { setN(text.length); setState('done'); }
-  };
+  const go = () => { if (state !== 'done') { setN(text.length); setState('done'); } };
   return { shown: text.slice(0, n), state, go };
 }
 const typeKey = (go) => (e) => { if (e.key.length === 1 || e.key === 'Enter') { e.preventDefault(); go(); } };
@@ -68,14 +65,14 @@ export default function Journal() {
     const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
   }, [bodyT.state]);
 
-  // "draft saved" feedback while typing
-  const typing = titleT.state === 'typing' || bodyT.state === 'typing';
+  // "draft saved" feedback: a beat of "saving…" whenever something is filled in or added
+  const filled = (titleT.state === 'done') + (bodyT.state === 'done');
   useEffect(() => {
     if (!draft) return;
-    if (typing) { setSaved('saving…'); return; }
+    if (filled || media.length) setSaved('saving…');
     const t = setTimeout(() => setSaved('draft saved'), 500);
     return () => clearTimeout(t);
-  }, [typing, media.length]);
+  }, [filled, media.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!draft) return null;
   const setPrivacy = (privacy) => setDraft((d) => ({ ...d, privacy }));

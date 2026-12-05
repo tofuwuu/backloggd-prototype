@@ -22,7 +22,7 @@
 .square { width: 40px; height: 40px; display: grid; place-items: center; background: var(--neutral-dark-600); color: var(--text-light); transition: color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
 .square:hover { color: var(--brand-lavender); box-shadow: 0 0 10px var(--brand-lavender); }
 .squareOn { color: var(--brand-lavender); }
-.onYour { align-self: flex-start; padding: 2px 6px; background: var(--c); }
+.onYour { align-self: flex-start; padding: 8px 12px; background: var(--c); text-box: trim-both cap alphabetic; }
 .review { display: flex; flex-direction: column; gap: var(--space-8); }
 .platforms { display: flex; flex-direction: column; gap: var(--space-12); }
 .platforms > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -54,7 +54,6 @@
 .title { align-self: flex-start; padding: 24px 12px; white-space: nowrap; background: var(--background-dark); color: var(--text-light); }
 /* breakpoint: when the content column is narrow (the AI panel is open, or a smaller screen) the title drops to hero/semi-bold-48, as in the 5.1.x frames */
 @container content (max-width: 1200px) { .titleRow .title { font-size: 48px; line-height: 50px; padding: 29px 12px; } }
-@container content (max-width: 880px) { .titleRow { flex-direction: column; align-items: flex-start; } .tags { padding-bottom: 0; justify-content: flex-start; } }
 .tags { display: flex; gap: var(--space-8); padding-bottom: 23px; flex-wrap: wrap; justify-content: flex-end; }
 .tag {
   height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--c); color: var(--text-dark);
@@ -65,6 +64,8 @@
 .introText { display: flex; flex-direction: column; gap: var(--space-24); padding: 0 16px; max-width: 1156px; }
 .meta { display: flex; gap: var(--space-48); }
 .meta > * { text-box: trim-both cap alphabetic; } /* flex rows don't get the cap-height trim; trim each piece like figma */
+/* stacked (narrow): title box, tags and the text under them share one left edge. after the base rules so it wins */
+@container content (max-width: 880px) { .titleRow { flex-direction: column; align-items: flex-start; } .tags { padding-bottom: 0; justify-content: flex-start; } .introText { padding: 0; } }
 
 /* trailers + clips share the play disc */
 .trailers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-12); }
@@ -96,7 +97,7 @@
 .counts dt { display: flex; align-items: center; gap: 6px; }
 .lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px 17px; align-content: center; }
 .list {
-  height: 134px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-16); padding: 32px 24px; background: var(--background-surface); color: var(--text-light); text-decoration: none; /* figma card/game-stat 132×134 */
+  height: 134px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-16); padding: 32px 20px; background: var(--background-surface); color: var(--text-light); text-decoration: none; white-space: nowrap; /* figma card/game-stat 132×134 */
   transition: box-shadow var(--dur) var(--ease);
 }
 .list:hover { box-shadow: var(--glow-card); }

@@ -308,7 +308,7 @@ function Status({ shelf, statusOf, setStatus, setAll, rating, setRating, importe
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">where are you with these?</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Tap a status for each game. No dates or hours needed, just a rough idea. Rating is optional.</p></header>
       <div className={styles.setAll}><span className={`t-note-semi-bold-12 ${styles.muted}`}>Set all to</span>
-        <Dropdown label="set all to" size="sm" value={null} placeholder="pick a status" options={STATUSES.map((s) => ({ value: s }))} onChange={setAll} /></div>
+        <Dropdown label="set all to" size="sm" value={null} placeholder="Pick a status" format={(v) => v} options={STATUSES.map((s) => ({ value: s }))} onChange={setAll} /></div>
       <div className={`${styles.rows} ${styles.scrollRows}`}>
         {shelf.map((id) => { const g = catalogGame(id); return (
           <div key={id} className={`${styles.row} ${styles.statusRow}`}>

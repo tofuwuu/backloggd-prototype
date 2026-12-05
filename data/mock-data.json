@@ -132,12 +132,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "6.8K",
+          "label": "Lists"
+        },
+        {
+          "n": "9.1K",
+          "label": "Reviews"
+        },
+        {
+          "n": "14K",
+          "label": "Likes"
+        },
+        {
+          "n": "11h",
+          "label": "average"
+        },
+        {
+          "n": "9h",
+          "label": "to finish"
+        },
+        {
+          "n": "25h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -171,12 +189,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "5.2K",
+          "label": "Lists"
+        },
+        {
+          "n": "7.4K",
+          "label": "Reviews"
+        },
+        {
+          "n": "12K",
+          "label": "Likes"
+        },
+        {
+          "n": "35h",
+          "label": "average"
+        },
+        {
+          "n": "30h",
+          "label": "to finish"
+        },
+        {
+          "n": "60h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -209,12 +245,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "7.1K",
+          "label": "Lists"
+        },
+        {
+          "n": "10K",
+          "label": "Reviews"
+        },
+        {
+          "n": "16K",
+          "label": "Likes"
+        },
+        {
+          "n": "18h",
+          "label": "average"
+        },
+        {
+          "n": "16h",
+          "label": "to finish"
+        },
+        {
+          "n": "30h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -246,12 +300,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "1.2K",
+          "label": "Lists"
+        },
+        {
+          "n": "880",
+          "label": "Reviews"
+        },
+        {
+          "n": "2.4K",
+          "label": "Likes"
+        },
+        {
+          "n": "12h",
+          "label": "average"
+        },
+        {
+          "n": "10h",
+          "label": "to finish"
+        },
+        {
+          "n": "20h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -332,28 +404,28 @@
       ],
       "lists": [
         {
-          "n": "3.4K",
+          "n": "4.2K",
           "label": "Lists"
         },
         {
-          "n": "12.8K",
+          "n": "4.5K",
           "label": "Reviews"
         },
         {
-          "n": "2.1K",
-          "label": "Journals"
+          "n": "5K",
+          "label": "Likes"
         },
         {
-          "n": "860",
-          "label": "Clips"
+          "n": "24h",
+          "label": "average"
         },
         {
-          "n": "412",
-          "label": "Guides"
+          "n": "24h",
+          "label": "to finish"
         },
         {
-          "n": "9.3K",
-          "label": "Favorites"
+          "n": "29h",
+          "label": "to master"
         }
       ],
       "clips": [
@@ -420,12 +492,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "1.9K",
+          "label": "Lists"
+        },
+        {
+          "n": "3.3K",
+          "label": "Reviews"
+        },
+        {
+          "n": "4.1K",
+          "label": "Likes"
+        },
+        {
+          "n": "8h",
+          "label": "average"
+        },
+        {
+          "n": "6h",
+          "label": "to finish"
+        },
+        {
+          "n": "20h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -458,12 +548,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "18K",
+          "label": "Lists"
+        },
+        {
+          "n": "26K",
+          "label": "Reviews"
+        },
+        {
+          "n": "41K",
+          "label": "Likes"
+        },
+        {
+          "n": "80h",
+          "label": "average"
+        },
+        {
+          "n": "58h",
+          "label": "to finish"
+        },
+        {
+          "n": "133h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -496,12 +604,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "12K",
+          "label": "Lists"
+        },
+        {
+          "n": "15K",
+          "label": "Reviews"
+        },
+        {
+          "n": "22K",
+          "label": "Likes"
+        },
+        {
+          "n": "110h",
+          "label": "average"
+        },
+        {
+          "n": "60h",
+          "label": "to finish"
+        },
+        {
+          "n": "200h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -534,12 +660,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "11K",
+          "label": "Lists"
+        },
+        {
+          "n": "14K",
+          "label": "Reviews"
+        },
+        {
+          "n": "23K",
+          "label": "Likes"
+        },
+        {
+          "n": "40h",
+          "label": "average"
+        },
+        {
+          "n": "27h",
+          "label": "to finish"
+        },
+        {
+          "n": "64h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -572,12 +716,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "13K",
+          "label": "Lists"
+        },
+        {
+          "n": "17K",
+          "label": "Reviews"
+        },
+        {
+          "n": "28K",
+          "label": "Likes"
+        },
+        {
+          "n": "50h",
+          "label": "average"
+        },
+        {
+          "n": "22h",
+          "label": "to finish"
+        },
+        {
+          "n": "95h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -610,12 +772,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "5.5K",
+          "label": "Lists"
+        },
+        {
+          "n": "6.2K",
+          "label": "Reviews"
+        },
+        {
+          "n": "9.8K",
+          "label": "Likes"
+        },
+        {
+          "n": "40h",
+          "label": "average"
+        },
+        {
+          "n": "15h",
+          "label": "to finish"
+        },
+        {
+          "n": "140h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -647,12 +827,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "4.7K",
+          "label": "Lists"
+        },
+        {
+          "n": "5.9K",
+          "label": "Reviews"
+        },
+        {
+          "n": "8.3K",
+          "label": "Likes"
+        },
+        {
+          "n": "30h",
+          "label": "average"
+        },
+        {
+          "n": "15h",
+          "label": "to finish"
+        },
+        {
+          "n": "85h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -685,12 +883,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "15K",
+          "label": "Lists"
+        },
+        {
+          "n": "21K",
+          "label": "Reviews"
+        },
+        {
+          "n": "36K",
+          "label": "Likes"
+        },
+        {
+          "n": "100h",
+          "label": "average"
+        },
+        {
+          "n": "75h",
+          "label": "to finish"
+        },
+        {
+          "n": "140h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -722,12 +938,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "10K",
+          "label": "Lists"
+        },
+        {
+          "n": "12K",
+          "label": "Reviews"
+        },
+        {
+          "n": "19K",
+          "label": "Likes"
+        },
+        {
+          "n": "80h",
+          "label": "average"
+        },
+        {
+          "n": "53h",
+          "label": "to finish"
+        },
+        {
+          "n": "160h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -760,12 +994,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "14K",
+          "label": "Lists"
+        },
+        {
+          "n": "19K",
+          "label": "Reviews"
+        },
+        {
+          "n": "31K",
+          "label": "Likes"
+        },
+        {
+          "n": "70h",
+          "label": "average"
+        },
+        {
+          "n": "50h",
+          "label": "to finish"
+        },
+        {
+          "n": "170h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -798,12 +1050,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "3.6K",
+          "label": "Lists"
+        },
+        {
+          "n": "4.8K",
+          "label": "Reviews"
+        },
+        {
+          "n": "7.2K",
+          "label": "Likes"
+        },
+        {
+          "n": "35h",
+          "label": "average"
+        },
+        {
+          "n": "30h",
+          "label": "to finish"
+        },
+        {
+          "n": "55h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -845,12 +1115,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "6.1K",
+          "label": "Lists"
+        },
+        {
+          "n": "7.7K",
+          "label": "Reviews"
+        },
+        {
+          "n": "11K",
+          "label": "Likes"
+        },
+        {
+          "n": "15h",
+          "label": "average"
+        },
+        {
+          "n": "12h",
+          "label": "to finish"
+        },
+        {
+          "n": "27h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -894,12 +1182,30 @@
         "ratings": "11.2K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "5.4K",
+          "label": "Lists"
+        },
+        {
+          "n": "6.6K",
+          "label": "Reviews"
+        },
+        {
+          "n": "10K",
+          "label": "Likes"
+        },
+        {
+          "n": "16h",
+          "label": "average"
+        },
+        {
+          "n": "11h",
+          "label": "to finish"
+        },
+        {
+          "n": "45h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -1000,12 +1306,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "3.9K",
+          "label": "Lists"
+        },
+        {
+          "n": "4.4K",
+          "label": "Reviews"
+        },
+        {
+          "n": "6.3K",
+          "label": "Likes"
+        },
+        {
+          "n": "13h",
+          "label": "average"
+        },
+        {
+          "n": "11h",
+          "label": "to finish"
+        },
+        {
+          "n": "22h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -1047,12 +1371,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "4.3K",
+          "label": "Lists"
+        },
+        {
+          "n": "5.1K",
+          "label": "Reviews"
+        },
+        {
+          "n": "8.9K",
+          "label": "Likes"
+        },
+        {
+          "n": "14h",
+          "label": "average"
+        },
+        {
+          "n": "11h",
+          "label": "to finish"
+        },
+        {
+          "n": "28h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,
@@ -1094,12 +1436,30 @@
         "ratings": "9.4K"
       },
       "lists": [
-        "4.1k",
-        "1.8k",
-        "960",
-        "720",
-        "540",
-        "310"
+        {
+          "n": "4.9K",
+          "label": "Lists"
+        },
+        {
+          "n": "5.8K",
+          "label": "Reviews"
+        },
+        {
+          "n": "9.2K",
+          "label": "Likes"
+        },
+        {
+          "n": "22h",
+          "label": "average"
+        },
+        {
+          "n": "16h",
+          "label": "to finish"
+        },
+        {
+          "n": "45h",
+          "label": "to master"
+        }
       ],
       "histogram": [
         4,

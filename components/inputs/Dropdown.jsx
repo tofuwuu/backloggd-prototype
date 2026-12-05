@@ -2,9 +2,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../Icon';
 import styles from './Dropdown.module.css';
+import { sentence } from '@/lib/titleCase';
 
 // input/dropdown + input/sm-dropdown. Hover outlines it; click opens a menu of input/dropdown-option rows.
-export default function Dropdown({ label, value, options, onChange, placeholder = 'select', icon, up = false, scroll = false, align = 'left', size = 'md', renderMenu }) {
+export default function Dropdown({ label, value, options, onChange, placeholder = 'select', icon, up = false, scroll = false, align = 'left', size = 'md', renderMenu, format = sentence }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -22,7 +23,7 @@ export default function Dropdown({ label, value, options, onChange, placeholder 
       <button type="button" className={`${styles.trigger} ${styles[size]} ${open ? styles.open : ''}`}
         aria-haspopup="listbox" aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}>
         {icon && <Icon name={icon} size={24} />}
-        <span className={`t-note-semi-bold-12 ${styles.value}`}>{value ?? placeholder}</span>
+        <span className={`t-note-semi-bold-12 ${styles.value}`}>{format(String(value ?? placeholder))}</span>
         <Icon name="chevron" size={size === 'sm' ? 24 : 20} />
       </button>
       {open && (
@@ -32,7 +33,7 @@ export default function Dropdown({ label, value, options, onChange, placeholder 
             return (
               <button type="button" key={v} role="option" aria-selected={v === value}
                 className={`t-note-semi-bold-12 ${styles.option} ${v === value ? styles.selected : ''}`} onClick={() => pick(v)}>
-                {o.icon && <Icon name={o.icon} size={20} />}{v}
+                {o.icon && <Icon name={o.icon} size={20} />}{format(String(v))}
               </button>
             );
           })}

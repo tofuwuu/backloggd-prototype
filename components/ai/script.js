@@ -13,6 +13,25 @@ export const TOP5 = [
 ];
 
 export const STEPS = {
+  backlog: {
+    user: 'pick from my backlog',
+    thinking: 'Looking through the 124 games in your backlog…',
+    ai: [
+      { t: 'text', v: "Three from your backlog that fit what you've been playing. Hi-Fi Rush is the quickest, if you want something you can finish this week." },
+      { t: 'list', v: [
+        { id: 'hi-fi-rush', why: 'Stylish combo combat, about 10 hours. The closest in feel to Control Resonant.', match: 88 },
+        { id: 'resident-evil-4', why: "You loved Resident Evil 2's pacing. This one leans more into action.", match: 85 },
+        { id: 'prey', why: 'Strange powers and a station that rewards poking around, like the Oldest House.', match: 80 },
+      ] },
+      { t: 'source', v: 'From your backlog · weighted by your top rated and recent logs' },
+    ],
+    next: [{ label: 'find games like control resonant', go: 'start' }],
+  },
+  session: {
+    user: "log today's session",
+    ai: [{ t: 'text', v: 'Opening a log for Hollow Knight: Silksong, your last session was 2 days ago.' }],
+    action: { log: 'hollow-knight-silksong' },
+  },
   rating: {
     user: 'why is this rated a 4.2?',
     thinking: 'Reading 7.1k ratings and 1.1k reviews of Control Resonant…',
@@ -147,8 +166,8 @@ export const STEPS = {
 
 // Prompts on the empty state
 export const STARTERS = [
-  { title: 'pick from my backlog', sub: '124 games waiting', icon: 'backlog', go: null },
+  { title: 'pick from my backlog', sub: '124 games waiting', icon: 'backlog', go: 'backlog' },
   { title: 'find games like control resonant', sub: 'based on your top rated', icon: 'game', go: 'start' },
-  { title: "log today's session", sub: 'silksong · 2 days ago', icon: 'add', go: null },
+  { title: "log today's session", sub: 'silksong · 2 days ago', icon: 'add', go: 'session' },
 ];
 export const CHIPS = [{ label: 'why is this rated a 4.2?', go: 'rating' }, { label: 'similar games?', go: 'similar' }, { label: 'would i like this game?', go: 'likeit' }];

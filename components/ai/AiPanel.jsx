@@ -50,6 +50,11 @@ export default function AiPanel() {
     await Promise.race([seen, wait(6000)]);
     tileSeen.current = null;
     if (s.action?.status) setStatus(...s.action.status);
+    if (s.action?.log) { // open the quick log for that game, on home
+      try { sessionStorage.setItem('backloggd:draft', JSON.stringify({ gameId: s.action.log })); } catch {}
+      if (path === '/') window.dispatchEvent(new CustomEvent('backloggd:open-log', { detail: { gameId: s.action.log } }));
+      else router.push('/?log=2');
+    }
     if (s.action?.navigate && path !== s.action.navigate) go(s.action.navigate);
     if (s.action?.scrollTo) document.getElementById(s.action.scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setBusy(false);
@@ -59,12 +64,45 @@ export default function AiPanel() {
     if (s.later) laterTimer.current = setTimeout(() => run(s.later.go), s.later.delay);
   };
 
-  // typing anything goes to the next scripted step (the demo is scripted)
-  const send = (e) => {
-    e.preventDefault(); if (!draft.trim()) return;
-    const go = next[0]?.go || (chat.length ? null : 'start');
+  // typed messages are a real conversation (Claude, via /api/ai); the suggestion chips stay scripted.
+  // If the conversation isn't available (no API key set), typing falls back to the next scripted step.
+  const toMessages = (c) => {
+    const msgs = [];
+    for (const m of c) {
+      const role = m.from === 'user' ? 'user' : 'assistant';
+      const content = m.from === 'user' ? m.v : m.t === 'text' ? m.v : m.t === 'list' ? 'Suggested: ' + m.v.map((r) => getGame(r.id)?.title).join(', ') : m.t === 'bullets' ? m.v.map(([k, v]) => `${k}: ${v}`).join('; ') : m.t === 'game' ? `Opened ${getGame(m.v)?.title}` : null;
+      if (!content) continue;
+      if (msgs.length && msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += '\n' + content; else msgs.push({ role, content });
+    }
+    while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    return msgs;
+  };
+  const converse = async (text) => {
+    const history = [...chat, { from: 'user', v: text }];
+    setChat(history); setNext([]); setBusy('Thinking…');
+    const seen = new Promise((r) => { tileSeen.current = r; });
+    let res = null;
+    try {
+      const gameId = getGame(path.split('/').pop())?.id;
+      const r = await fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: toMessages(history), context: { page: context, gameId } }) });
+      res = r.ok ? await r.json() : { status: r.status };
+    } catch { res = { status: 0 }; }
+    await Promise.race([seen, wait(1200)]); tileSeen.current = null;
+    setBusy(false);
+    if (res?.text) {
+      setChat((c) => [...c, { from: 'ai', t: 'text', v: res.text }]);
+      if (res.games?.length) { await wait(250); setChat((c) => [...c, { from: 'ai', t: 'list', v: res.games }]); }
+      return true;
+    }
+    setChat((c) => c.slice(0, -1)); // no conversation available: hand the message to the script instead
+    return false;
+  };
+  const send = async (e) => {
+    e.preventDefault(); if (!draft.trim() || busy) return;
     const text = draft; setDraft(''); setFile(null);
-    if (go) run(go, text); else setChat((c) => [...c, { from: 'user', v: text }, { from: 'ai', t: 'text', v: "In this prototype I can only follow the demo script. Try one of the suggestions." }]);
+    if (await converse(text)) return;
+    const go = next[0]?.go || (chat.length ? null : 'start');
+    if (go) run(go, text); else setChat((c) => [...c, { from: 'user', v: text }, { from: 'ai', t: 'text', v: "I can't chat freely in this copy of the prototype yet. Try one of the suggestions." }]);
   };
 
   return (
@@ -158,7 +196,7 @@ function Message({ m, go, open }) {
             <span className={`t-note-semi-bold-12 ${styles.muted}`}>{g.studio} / {g.year}</span>
             <span className={`t-body-regular-14 ${styles.sub}`}>{r.why}</span>
           </span>
-          <span className={`t-note-semi-bold-12 ${styles.match}`}>{r.match}%</span>
+          {r.match != null && <span className={`t-note-semi-bold-12 ${styles.match}`}>{r.match}%</span>}
         </button></li>
       ); })}
     </ol>

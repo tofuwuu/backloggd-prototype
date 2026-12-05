@@ -2,8 +2,12 @@
 .page { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding-top: 20px; padding-bottom: var(--space-48); }
 .page p, .page h1, .page h2, .page dl, .page dd, .page dt { margin: 0; }
 .cols { width: 100%; display: flex; gap: var(--space-24); align-items: flex-start; }
+/* every month back to the first entry; each month label sticks while its entries scroll under it */
+.month { display: flex; flex-direction: column; gap: var(--space-12); }
+.month + .month { margin-top: var(--space-32); }
+.monthHead { position: sticky; top: -2px; z-index: 2; margin: -2px -16px 0 -4px; padding: 2px 16px 12px 4px; background: var(--background-dark); }
 .list { width: 478px; flex: none; display: flex; flex-direction: column; gap: var(--space-24); position: sticky; top: 131px; }
-.scroll { display: flex; flex-direction: column; gap: var(--space-12); max-height: min(765px, calc(100vh - 315px)); overflow-y: auto; /* figma: the list ends level with the entry panel */ margin: -2px -14px -12px -2px; padding: 2px 14px 12px 2px; }
+.scroll { position: relative; display: flex; flex-direction: column; gap: var(--space-12); max-height: min(813px, calc(100vh - 267px)); scrollbar-width: thin; scrollbar-color: var(--background-surface) transparent; overflow-y: auto; /* figma: the list ends level with the entry panel */ margin: -2px -14px -12px -2px; padding: 2px 14px 12px 2px; }
 .detail { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-12); animation: in 300ms var(--ease); }
 .meta { height: 36px; display: flex; justify-content: space-between; align-items: center; }
 .meta p { display: flex; gap: var(--space-48); }

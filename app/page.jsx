@@ -30,6 +30,10 @@ export default function Home() {
     if (q.get('log') === '1') setLogging(true);
     if (q.get('log') === '2') { try { setReopen(JSON.parse(sessionStorage.getItem('backloggd:draft'))); setLogging(true); } catch {} }
     if (q.toString()) window.history.replaceState(null, '', '/');
+    // loggd ai's "log today's session" opens the quick log right here
+    const openLog = (e) => { setReopen({ gameId: e.detail.gameId }); setLogging(true); };
+    window.addEventListener('backloggd:open-log', openLog);
+    return () => window.removeEventListener('backloggd:open-log', openLog);
   }, []);
 
   // "log game": the game drops onto the front of your shelf
