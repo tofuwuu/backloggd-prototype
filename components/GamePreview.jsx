@@ -1,6 +1,6 @@
 'use client';
 import { createPortal } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import TrailerVideo, { CLIPS } from './TrailerVideo';
 import { useShot } from '@/lib/shots';
@@ -36,10 +36,12 @@ export function previewData(game) {
 export default function GamePreview({ game, anchor, open }) {
   const [shown, setShown] = useState(false);
   const [pos, setPos] = useState(null);
+  const ref = useRef(null);
   useEffect(() => {
     if (!open || !anchor) { setShown(false); return; }
     const r = anchor.getBoundingClientRect();
     // Centred over the card itself, nudged in only where it would leave the viewport.
+    // the height grows with the description, so it's re-measured once rendered (below)
     const W = 434, H = 396, M = 16;
     const left = Math.max(M, Math.min(r.left + r.width / 2 - W / 2, window.innerWidth - W - M));
     const top = Math.max(M, Math.min(r.top + r.height / 2 - H / 2, window.innerHeight - H - M));
@@ -47,12 +49,21 @@ export default function GamePreview({ game, anchor, open }) {
     const id = requestAnimationFrame(() => setShown(true));
     return () => cancelAnimationFrame(id);
   }, [open, anchor]);
+  // re-centre on the real height: longer descriptions make the card taller than 396
+  useLayoutEffect(() => {
+    if (!pos || !ref.current || !anchor) return;
+    const h = ref.current.offsetHeight;
+    if (h <= 396) return;
+    const r = anchor.getBoundingClientRect(), M = 16;
+    const top = Math.max(M, Math.min(r.top + r.height / 2 - h / 2, window.innerHeight - h - M));
+    if (Math.abs(top - pos.top) > 1) setPos((p) => p && { ...p, top });
+  }, [pos, anchor]);
   const d = previewData(game);
   // no clip and no hero art → an in-game screenshot from Steam instead of the cover
   const shot = useShot(d.title, d.steam, !!pos && !CLIPS[game.id] && !d.hero);
   if (!pos || typeof document === 'undefined') return null;
   return createPortal(
-    <div className={`${styles.card} ${shown ? styles.in : ''}`} style={{ left: pos.left, top: pos.top }} role="tooltip" aria-hidden={!shown}
+    <div ref={ref} className={`${styles.card} ${shown ? styles.in : ''}`} style={{ left: pos.left, top: pos.top }} role="tooltip" aria-hidden={!shown}
       onTransitionEnd={() => { if (!shown) setPos(null); }}>
       <div className={styles.art}><img src={d.image} alt="" />{shot && <img src={shot} alt="" className={styles.shot} />}<TrailerVideo id={game.id} active={open} /></div>
       <div className={styles.body}>

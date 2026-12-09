@@ -1,6 +1,6 @@
 /* card/game-detail (hover preview): 434×396, #262629, 1px brand-lavender stroke + "glow" effect */
 .card {
-  position: fixed; z-index: 60; width: 434px; height: 396px; overflow: hidden; pointer-events: none;
+  position: fixed; z-index: 60; width: 434px; min-height: 396px; overflow: hidden; pointer-events: none;
   display: flex; flex-direction: column; background: var(--neutral-dark-600); color: var(--text-light);
   box-shadow: inset 0 0 0 1px var(--brand-lavender), 0 0 28px 1px var(--lavender-700);
   opacity: 0; transform: scale(0.96); transition: opacity 150ms var(--ease), transform 150ms var(--ease);
@@ -22,5 +22,5 @@
 .titles p:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.3em; margin-block: -0.3em; }
 .rating { display: inline-flex; align-items: center; gap: 4px; flex: none; height: 24px; color: var(--brand-lavender); }
 .rating span { color: var(--text-light); }
-.card .about { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-box: none; line-height: 19px; margin-top: -3px !important; }
+.card .about { text-box: none; line-height: 19px; margin-top: -3px !important; }
 @media (prefers-reduced-motion: reduce) { .card, .in { transition: none; transform: none; } }
