@@ -14,7 +14,7 @@ export function SmEntry({ entry, game, href }) {
       <span className={styles.smCover}>
         <img src={game.cover} alt="" />
         <span className={`t-title-semi-bold-36 ${styles.day}`}>{Number(entry.date.slice(8))}</span>
-        <span className={`t-note-semi-bold-16 ${styles.log}`}>Log #{entry.log}</span>
+        <span className={`t-note-semi-bold-16 ${styles.log}`}>log #{entry.log}</span>
       </span>
       <span className={styles.smText}>
         <span className={styles.smTop}>
@@ -39,7 +39,7 @@ export function BigEntry({ entry, game, href }) {
         <span className={styles.bigTop}>
           <span className={styles.bigMeta}>
             <span className={`t-title-semi-bold-24 ${styles.box}`}>{mmddyy(entry.date)}</span>
-            <span className={`t-note-semi-bold-16 ${styles.box} ${styles.boxSm}`}>Log #{entry.log}</span>
+            <span className={`t-note-semi-bold-16 ${styles.box} ${styles.boxSm}`}>log #{entry.log}</span>
           </span>
           <span className={styles.bigStars}><Stars rating={entry.rating} /></span>
         </span>
@@ -76,5 +76,5 @@ export function SquareTile({ img, label }) {
 }
 
 export function NewAlbum({ onClick }) {
-  return <button className={`t-note-semi-bold-16 ${styles.newAlbum}`} onClick={onClick}>+ New album</button>;
+  return <button className={`t-note-semi-bold-16 ${styles.newAlbum}`} onClick={onClick}>+ new album</button>;
 }

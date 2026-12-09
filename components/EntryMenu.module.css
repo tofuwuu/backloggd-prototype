@@ -1,0 +1,24 @@
+.wrap { position: relative; display: flex; }
+.kebab { width: 40px; height: 40px; display: grid; place-items: center; color: var(--icon-light); transition: color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.kebab:hover, .kebab.on { color: var(--brand-lavender); filter: drop-shadow(0 0 6px var(--brand-lavender)); }
+
+/* menu/entry: same surface as the share card so the step into share feels like one panel */
+.menu {
+  position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: 260px;
+  display: flex; flex-direction: column; padding: var(--space-8);
+  background: var(--background-raised); box-shadow: inset 0 0 0 1px var(--border-default), 0 6px 18px rgb(0 0 0 / 0.45);
+  animation: pop 200ms var(--ease);
+}
+.item {
+  height: 44px; display: flex; align-items: center; gap: var(--space-12); padding: 0 var(--space-12);
+  color: var(--text-light); text-align: left; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.item:hover { background: var(--background-hover); box-shadow: inset 0 0 0 1px var(--brand-lavender); }
+.item.picked { color: var(--brand-lavender); }
+.chev { margin-left: auto; }
+.rule { border: 0; height: 1px; background: var(--border-subtle); margin: var(--space-8) 0; }
+.label { color: var(--text-light-tertiary); padding: var(--space-8) var(--space-12) var(--space-4); margin: 0; }
+.share { animation: slide 220ms var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(12px); } }
+@media (prefers-reduced-motion: reduce) { .menu, .share { animation: none; } }

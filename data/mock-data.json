@@ -430,28 +430,28 @@
       ],
       "clips": [
         {
-          "user": "juno",
+          "user": "mothlight",
           "date": "dec 11, 2026",
           "likes": 342,
           "comments": 41,
           "art": "/game/cr-clip-painter.jpg"
         },
         {
-          "user": "kat_m",
+          "user": "tamsin.gg",
           "date": "dec 10, 2026",
           "likes": 188,
           "comments": 12,
           "art": "/game/cr-clip-street.jpg"
         },
         {
-          "user": "elias.plays",
+          "user": "velvetcrit",
           "date": "dec 9, 2026",
           "likes": 97,
           "comments": 8,
           "art": "/game/cr-shot-spiral.jpg"
         },
         {
-          "user": "nova.sav",
+          "user": "quietkeep",
           "date": "dec 7, 2026",
           "likes": 54,
           "comments": 3,
@@ -1164,7 +1164,7 @@
         "arcade"
       ],
       "cover": "/home/devil-may-cry-5.jpg",
-      "hero": "/heroes/devil-may-cry-5.jpg",
+      "hero": "/heroes/devil-may-cry-5-nero.jpg",
       "hours": 15,
       "rating": 4.4,
       "ratings": "11.2k",
@@ -1238,28 +1238,28 @@
       "usersSay": "Players love the combat depth and how different Nero, Dante and V feel to play. Many say the story is thin and mostly sets up fights, and players who replayed on a harder mode rated it highest.",
       "clips": [
         {
-          "user": "juno",
+          "user": "neonfern",
           "date": "dec 8, 2026",
           "likes": 214,
           "comments": 18,
           "art": "/game/dmc-clip-1.jpg"
         },
         {
-          "user": "elias.plays",
+          "user": "sablevox",
           "date": "dec 6, 2026",
           "likes": 96,
           "comments": 7,
           "art": "/game/dmc-clip-2.jpg"
         },
         {
-          "user": "5tet",
+          "user": "marrowmint",
           "date": "dec 3, 2026",
           "likes": 58,
           "comments": 4,
           "art": "/game/dmc-clip-3.jpg"
         },
         {
-          "user": "nova.sav",
+          "user": "ashgrey",
           "date": "nov 29, 2026",
           "likes": 41,
           "comments": 2,
@@ -1278,7 +1278,8 @@
             "id": "dmc-devil-may-cry"
           }
         ]
-      }
+      },
+      "heroPos": "center 22%"
     },
     {
       "id": "alan-wake",
@@ -1605,7 +1606,7 @@
         "text": "Took three weekends and I'd do it again. Once Dante's style switching clicked, every fight felt like a little dance.\n\nPlay all three characters properly before you judge it. V felt weird for an hour and then became my favourite."
       },
       {
-        "user": "elias.plays",
+        "user": "rue.plays",
         "stars": 4.5,
         "status": "completed",
         "platform": "Windows PC",
@@ -1615,7 +1616,7 @@
         "text": "The best pure action game I've played in years. Boss fights are huge and every one of them teaches you something about the combat.\n\nThe story is mostly there to get you to the next fight, and honestly that's fine."
       },
       {
-        "user": "kat_m",
+        "user": "bytebard",
         "stars": 4,
         "status": "completed",
         "platform": "Xbox Series X | S",
@@ -1625,7 +1626,7 @@
         "text": "Mashing gets you through normal, but the game really opens up on Son of Sparda. Went back for a second run right after credits."
       },
       {
-        "user": "nova.sav",
+        "user": "hollowmoth",
         "stars": 3.5,
         "status": "shelved",
         "platform": "Windows PC",
@@ -1635,7 +1636,7 @@
         "text": "Gorgeous and the combat is deep, but I bounced off the combo memorisation. Shelving it until I have more time to practise."
       },
       {
-        "user": "5tet",
+        "user": "crit_happens",
         "stars": 5,
         "status": "completed",
         "platform": "PlayStation 5",

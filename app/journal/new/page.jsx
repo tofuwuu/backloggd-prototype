@@ -81,15 +81,18 @@ export default function Journal() {
     sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
     navigateWithTransition(router, '/?log=2', '[role=dialog][data-step="2"]');
   };
-  const save = async () => {
-    await loading();
+  const save = () => loading(async () => {
     const d = labelToDate(draft.playedOn);
     addEntry({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
       gameId: draft.gameId, status: draft.status, rating: draft.rating, platform: draft.platform, hours: draft.hours,
       title: title || 'untitled entry', body: body.current?.innerText.trim() || '', media, privacy: draft.privacy });
     sessionStorage.removeItem('backloggd:draft');
     router.push(`/?saved=${draft.gameId}&status=${draft.status}`);
-  };
+    // keep the green panel down until home (and its shelf) is on screen underneath
+    const t0 = performance.now();
+    await new Promise((r) => { const check = () => (document.querySelector('[aria-label="your shelf"]') && location.pathname === '/') || performance.now() - t0 > 4000 ? r() : setTimeout(check, 30); check(); });
+    await new Promise((r) => setTimeout(r, 120));
+  });
   const stars = Math.floor(draft.rating ?? 0), half = (draft.rating ?? 0) % 1 !== 0;
 
   return (

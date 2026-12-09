@@ -162,7 +162,7 @@
   "title": "trending clips",
   "items": [
    {
-    "user": "juno",
+    "user": "pixelwren",
     "date": "dec 11, 2026",
     "game": "celeste",
     "likes": 128,
@@ -170,7 +170,7 @@
     "art": "/home/clip-celeste.jpg"
    },
    {
-    "user": "kat_m",
+    "user": "lumen.exe",
     "date": "dec 10, 2026",
     "game": "hades",
     "gameId": "hades",
@@ -179,7 +179,7 @@
     "art": "/home/clip-hades.jpg"
    },
    {
-    "user": "elias.plays",
+    "user": "saltyrook",
     "date": "dec 10, 2026",
     "game": "elden ring",
     "gameId": "elden-ring",
@@ -188,7 +188,7 @@
     "art": "/home/clip-elden-ring.jpg"
    },
    {
-    "user": "nova.sav",
+    "user": "okiro",
     "date": "dec 9, 2026",
     "game": "rocket league",
     "likes": 56,

@@ -6,13 +6,13 @@ import Header from '@/components/Header';
 import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import EntryCard from '@/components/EntryCard';
-import ShareCard from '@/components/ShareCard';
+import EntryMenu from '@/components/EntryMenu';
 import Dropdown from '@/components/inputs/Dropdown';
 import LogButton from '@/components/LogButton';
 import LogEntryModal from '@/components/LogEntryModal';
 import { useApp } from '@/components/AppState';
 import { getGame } from '@/lib/data';
-import { titleCase, sentence } from '@/lib/titleCase';
+import { titleCase, sentence, platformName } from '@/lib/titleCase';
 import styles from './entry.module.css';
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -80,12 +80,10 @@ export default function EntryDetail({ params }) {
 
           <section className={styles.detail} key={e.id}>
             <div className={styles.meta}>
-              <p className="t-note-semi-bold-16"><span>Log #{e.log}</span><span>{fmt(e.date)}</span>{e.time && <span>{e.time}</span>}</p>
+              <p className="t-note-semi-bold-16"><span>log #{e.log}</span><span>{fmt(e.date)}</span>{e.time && <span>{e.time}</span>}</p>
               <div className={styles.metaRight}>
-                <div className={styles.privacy}><Dropdown size="sm" label="who can see this" icon={PRIV[privacy] || 'globe'} value={privacy} align="right"
-                  options={['public', 'friends', 'private']} onChange={setPrivacy} /></div>
-                <button className={styles.icon} aria-label="edit entry" onClick={edit}><Icon name="edit" size={36} /></button>
-                <ShareCard entry={e} game={g} onShared={(t) => { setToast(`shared to ${t} · ${e.title}`); setTimeout(() => setToast(null), 2600); }} />
+                <EntryMenu entry={e} game={g} privacy={privacy} onPrivacy={setPrivacy} onEdit={edit}
+                  onShared={(t) => { setToast(`shared to ${t} · ${e.title}`); setTimeout(() => setToast(null), 2600); }} />
               </div>
             </div>
             <div className={styles.row}>
@@ -96,7 +94,7 @@ export default function EntryDetail({ params }) {
                 <dl className={styles.card}>
                   <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[e.status]}`}>{e.status}</dd></div>
                   <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>{e.rating ? [0, 1, 2, 3, 4].map((k) => <Icon key={k} size={22} name={k < full ? 'star-full' : k === full && half ? 'star-half' : 'star-empty'} />) : '–'}</dd></div>
-                  <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{e.platform ? titleCase(e.platform) : '–'}</dd></div>
+                  <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{e.platform ? platformName(e.platform) : '–'}</dd></div>
                   <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{e.hours ? `${e.hours} ${String(e.hours) === "1" ? "hour" : "hours"}` : '–'}</dd></div>
                 </dl>
               </div>
@@ -104,11 +102,11 @@ export default function EntryDetail({ params }) {
                 <div>
                   <h1 className="t-title-semi-bold-36">{e.title}</h1>
                   <hr />
-                  <p className="t-body-regular-24">{e.body || <span className={styles.muted}>No notes for this session.</span>}</p>
+                  <p className="t-body-regular-24">{e.body || <span className={styles.muted}>no notes for this session.</span>}</p>
                 </div>
                 {e.media?.length > 0 && (
                   <div>
-                    <p className="t-note-semi-bold-16">Media</p>
+                    <p className="t-note-semi-bold-16">media</p>
                     <div className={styles.media}>{e.media.map((m) => <img key={m} src={m} alt="" />)}</div>
                   </div>
                 )}

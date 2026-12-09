@@ -47,3 +47,8 @@
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
 /* trimmed text + clipping: give ascenders/descenders room without changing layout */
 .clip, .card p.clip { padding-block: 0.3em; margin-block: -0.3em; }
+
+/* share card opened from the entry kebab: same card, with a back arrow to the menu */
+.card .title { display: flex !important; align-items: center; gap: var(--space-8) !important; }
+.back { display: grid; place-items: center; color: var(--icon-light); margin-left: -4px; transition: color var(--dur-fast) var(--ease); }
+.back:hover { color: var(--brand-lavender); }

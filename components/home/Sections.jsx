@@ -10,7 +10,7 @@ import { titleCase } from '@/lib/titleCase';
 
 // Geist Mono text is sentence case (game names in title case), except the action words (reviewed, logged,
 // playing…) which stay lowercase; Funnel Display text is lowercase
-const sentence = (t = '') => t.charAt(0).toUpperCase() + t.slice(1);
+const sentence = (t = '') => String(t).toLowerCase(); // labels and dates are lowercase
 import styles from './Sections.module.css';
 
 // carousel header: title + "see all" (button/link)
@@ -129,7 +129,7 @@ export function HiddenGems({ data }) {
                 <div className={styles.between}>
                   <div className={styles.stack10}>
                     <span className="t-title-semi-bold-36">{g.title}</span>
-                    <span className="t-note-semi-bold-16">By {g.by} / {g.year}</span>
+                    <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
                   </div>
                   <span className={styles.rating}><Stars rating={g.rating} tone="green" /><span className="t-note-semi-bold-12">{g.rating} ({g.count})</span></span>
                 </div>

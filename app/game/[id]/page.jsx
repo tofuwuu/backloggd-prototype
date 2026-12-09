@@ -14,12 +14,12 @@ import { Stars } from '@/components/home/Sections';
 import { useApp } from '@/components/AppState';
 import { getGame, reviewsFor } from '@/lib/data';
 import { avatarFor } from '@/lib/avatars';
-import { titleCase } from '@/lib/titleCase';
+import { titleCase, lower } from '@/lib/titleCase';
 
-const sentence = (t = '') => t.charAt(0).toUpperCase() + t.slice(1); // Geist Mono is sentence case
+const sentence = (t = '') => String(t).toLowerCase(); // labels and dates are lowercase
 import styles from './game.module.css';
 
-const STAT_ROWS = [['plays', 'Plays', 'game'], ['playing', 'Playing', 'play-line'], ['backlogs', 'Backlogs', 'backlog'], ['wishlists', 'Wishlists', 'wishlist'], ['ratings', 'Ratings', 'star-solid']];
+const STAT_ROWS = [['plays', 'plays', 'game'], ['playing', 'playing', 'play-line'], ['backlogs', 'backlogs', 'backlog'], ['wishlists', 'wishlists', 'wishlist'], ['ratings', 'ratings', 'star-solid']];
 const FILTERS = [['latest', 198], ['everyone', 198], ['all editions', 336]];
 
 // 5.0.0 Game Detail, laid out 1:1 from the Figma frame
@@ -70,7 +70,7 @@ export default function GamePage({ params }) {
     <>
       <Header />
       <div className={styles.hero} key={g.id} style={{ viewTransitionName: 'game-hero' }}>
-        <img src={g.hero || g.cover} alt="" />
+        <img src={g.hero || g.cover} alt="" style={g.heroPos ? { objectPosition: g.heroPos } : undefined} />
       </div>
       <main className={`page ${styles.main}`} key={`m-${g.id}`} data-game={g.id} style={{ viewTransitionName: 'game-main' }}>
         <aside ref={sideRef} className={styles.side}>
@@ -108,7 +108,7 @@ export default function GamePage({ params }) {
               ))}</div>
             </div>
             <div className={styles.introText}>
-              <p className={`t-note-bold-24 ${styles.meta}`}><span>By {g.studio}</span><span>Released {g.releaseDate || g.year}</span></p>
+              <p className={`t-note-bold-24 ${styles.meta}`}><span>by {g.studio}</span><span>released {lower(g.releaseDate || g.year)}</span></p>
               <p className="t-body-regular-24">{g.about}</p>
             </div>
           </section>
@@ -138,13 +138,13 @@ export default function GamePage({ params }) {
             </div>
             <dl className={styles.counts}>
               {STAT_ROWS.map(([k, label, icon]) => (
-                <div key={k}><dt className="t-note-semi-bold-16"><Icon name={icon} size={24} />{label}</dt><dd className="t-note-semi-bold-16">{g.stats?.[k] ?? '–'}</dd></div>
+                <div key={k}><dt className="t-note-semi-bold-16"><Icon name={icon} size={24} />{label}</dt><dd className="t-note-semi-bold-16">{sentence(g.stats?.[k] ?? '–')}</dd></div>
               ))}
             </dl>
             <div className={styles.lists}>
-              {(g.lists || ['Lists', 'Reviews', 'Likes', 'average', 'to finish', 'to master'].map((label) => ({ n: '–', label }))).map((l, i) => {
+              {(g.lists || ['lists', 'reviews', 'likes', 'average', 'to finish', 'to master'].map((label) => ({ n: '–', label }))).map((l, i) => {
                 const { n, label } = typeof l === 'object' ? l : { n: l, label: 'lists' };
-                return <a key={i} href="#" onClick={(e) => e.preventDefault()} className={styles.list}><span className="t-title-semi-bold-36">{n}</span><span className="t-note-semi-bold-16">{label}</span></a>;
+                return <a key={i} href="#" onClick={(e) => e.preventDefault()} className={styles.list}><span className="t-title-semi-bold-36">{lower(n)}</span><span className="t-note-semi-bold-16">{lower(label)}</span></a>;
               })}
             </div>
           </section>
@@ -192,7 +192,7 @@ export default function GamePage({ params }) {
               {g.usersSay && <>
                 <p className="t-note-bold-24">users say</p>
                 <p className={`t-body-regular-24 ${styles.say}`}>{g.usersSay}</p>
-                <p className={`t-note-semi-bold-16 ${styles.tertiary}`}>AI Generated from text of user reviews</p>
+                <p className={`t-note-semi-bold-16 ${styles.tertiary}`}>ai generated from text of user reviews</p>
               </>}
             </div>
             {!aiOpen && <div><AskAi /></div>}
@@ -207,7 +207,7 @@ export default function GamePage({ params }) {
               <a href="#" onClick={(e) => e.preventDefault()} className="t-title-semi-bold-underline-24">see all</a>
             </div>
             <div className={styles.reviewList}>
-              {reviews.length === 0 && <p className={`t-body-regular-18 ${styles.tertiary}`}>No reviews yet.</p>}
+              {reviews.length === 0 && <p className={`t-body-regular-18 ${styles.tertiary}`}>no reviews yet.</p>}
               {reviews.map((r) => <Review key={r.user} r={r} game={g} />)}
             </div>
           </section>

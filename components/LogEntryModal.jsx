@@ -1,5 +1,5 @@
 'use client';
-import { titleCase } from '@/lib/titleCase';
+import { titleCase, platformName } from '@/lib/titleCase';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './Icon';
 import { games, recentlyLogged, options } from '@/lib/data';
@@ -91,10 +91,10 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
         {step === 1 && (
           <div className={`${styles.body} ${styles.list}`}>
             <label className={styles.search}>
-              <span className="visually-hidden">Search all games</span>
+              <span className="visually-hidden">search all games</span>
               <input
                 className="t-body-regular-18"
-                placeholder="Search all games…"
+                placeholder="search all games…"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -134,7 +134,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
               <div className={styles.details}>
                 <Field label="rating" optional width={120}><Rating value={log.rating} onChange={set('rating')} /></Field>
                 <Field label="platform" width={122}>
-                  <Dropdown label="platform" format={titleCase} value={log.platform} options={options.platforms} onChange={set('platform')} />
+                  <Dropdown label="platform" format={platformName} value={log.platform} options={options.platforms} onChange={set('platform')} />
                 </Field>
                 <Field label="played on" width={108}>
                   <Dropdown label="played on" align="right" value={log.playedOn} onChange={set('playedOn')}
@@ -146,7 +146,7 @@ export default function LogEntryModal({ onClose, onLogged, draft }) {
               </div>
 
               <Field label="quick note" optional>
-                <input className={`t-body-regular-14 ${styles.note}`} placeholder="Write about today’s session…"
+                <input className={`t-body-regular-14 ${styles.note}`} placeholder="write about today’s session…"
                   value={log.quickNote} onChange={(e) => set('quickNote')(e.target.value)} />
               </Field>
 

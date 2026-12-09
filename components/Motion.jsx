@@ -34,17 +34,26 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 export function MotionProvider({ children }) {
   const [load, setLoad] = useState(null); // { id, resolve, out }
   const loadRef = useRef(null); loadRef.current = load;
-  const loading = useCallback(() => new Promise((resolve) => {
-    if (reduced()) { setTimeout(resolve, 300); return; }
-    setLoad({ id: Date.now(), resolve });
+  // loading(work?): the panel comes down and the mark turns. Without `work` the caller's promise resolves and the
+  // panel lifts right away (the next state renders underneath). With `work` (e.g. navigate home and wait for the
+  // shelf), the panel stays put until that's done, so nothing in between ever flashes, then lifts to reveal it.
+  const loading = useCallback((work) => new Promise((resolve) => {
+    if (reduced()) { setTimeout(async () => { if (work) await work(); resolve(); }, 300); return; }
+    setLoad({ id: Date.now(), resolve, work });
   }), []);
-  // the clip is exactly two turns of the squares, starting and ending on the resting mark. When it ends the work
-  // resolves (so the next screen renders underneath), the mark holds a beat, then the panel lifts away.
-  const finish = useCallback(() => {
-    const l = loadRef.current; if (!l || l.out) return;
-    setLoad({ ...l, out: true });
-    setTimeout(() => l.resolve(), 120);
-    setTimeout(() => setLoad((cur) => (cur && cur.id === l.id ? null : cur)), 120 + 260 + 480);
+  const finish = useCallback(async () => {
+    const l = loadRef.current; if (!l || l.out || l.busy) return;
+    const lift = () => {
+      setLoad((cur) => (cur && cur.id === l.id ? { ...cur, out: true } : cur));
+      setTimeout(() => { setLoad((cur) => (cur && cur.id === l.id ? null : cur)); window.dispatchEvent(new CustomEvent('backloggd:revealed')); }, 260 + 480);
+    };
+    if (l.work) {
+      setLoad({ ...l, busy: true });
+      try { await l.work(); } catch {}
+      lift(); setTimeout(() => l.resolve(), 260 + 480);
+    } else {
+      lift(); setTimeout(() => l.resolve(), 120);
+    }
   }, []);
   // fetch the mark once, early, so it's ready the moment the panel lands
   useEffect(() => { const t = setTimeout(() => { markBlob = markBlob || fetch('/motion/loading.webp').then((r) => r.blob()); }, 1500); return () => clearTimeout(t); }, []);
@@ -52,11 +61,11 @@ export function MotionProvider({ children }) {
   const [landed, setLanded] = useState(null);
   const mark = useLoadingMark(!!landed && landed === load?.id);
   useEffect(() => {
-    if (!mark || !load || load.out) return;
+    if (!mark || !load || load.out || load.busy) return;
     const t = setTimeout(finish, MARK_MS + 120);
     return () => clearTimeout(t);
   }, [mark, load, finish]);
-  useEffect(() => { if (!load || load.out) return; const t = setTimeout(finish, 4800); return () => clearTimeout(t); }, [load, finish]); // never hang if the mark can't load
+  useEffect(() => { if (!load || load.out || load.busy) return; const t = setTimeout(finish, 4800); return () => clearTimeout(t); }, [load, finish]); // never hang if the mark can't load
   return (
     <LoadingCtx.Provider value={loading}>
       {children}

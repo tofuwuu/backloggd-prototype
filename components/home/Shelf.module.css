@@ -63,10 +63,11 @@
 .pause:hover { background: var(--lavender-200); box-shadow: 0 0 10px 2px var(--brand-lavender); }
 
 /* a game you just logged drops onto the shelf */
-.arrive .card { animation: arrive 900ms var(--ease) both; }
+.arrive .card { animation: arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 @keyframes arrive {
-  0% { opacity: 0; transform: translateY(-120px) scale(0.8); }
-  60% { opacity: 1; transform: translateY(8px) scale(1.02); box-shadow: 0 0 32px var(--brand-lavender); }
+  0% { opacity: 0; transform: translateY(-96px) scale(0.92); }
+  55% { opacity: 1; transform: translateY(6px) scale(1.01); box-shadow: 0 0 32px var(--brand-lavender); }
+  78% { transform: translateY(-2px); }
   100% { transform: none; box-shadow: 0 0 0 transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } .arrive .card { animation: none; } .front { transform: none; } }

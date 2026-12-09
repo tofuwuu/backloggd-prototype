@@ -7,7 +7,7 @@ export default function EntryCard({ entry, game, href, selected, dim }) {
   const day = Number(entry.date.slice(8));
   return (
     <Link href={href} className={`${styles.card} ${selected ? styles.selected : ''} ${dim ? styles.dim : ''}`} aria-current={selected ? 'page' : undefined}>
-      <span className={styles.day}><span className="t-title-semi-bold-36">{day}</span><span className="t-note-semi-bold-12">Log #{entry.log}</span></span>
+      <span className={styles.day}><span className="t-title-semi-bold-36">{day}</span><span className="t-note-semi-bold-12">log #{entry.log}</span></span>
       <span className={styles.cover}><img src={game.cover} alt="" /><span className={`t-note-semi-bold-16 ${styles.status} ${styles[entry.status]}`}>{entry.status}</span></span>
       <span className={styles.text}>
         <span className={`t-note-semi-bold-12 ${styles.game}`}>{titleCase(game.title)}{game.year ? ` (${game.year})` : ''}</span>

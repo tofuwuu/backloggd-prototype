@@ -64,11 +64,11 @@ export default function Onboarding() {
     <main className={`${styles.wrap} ${step === 'welcome' ? styles.welcomeWrap : ''} ${step === 'status' || step === 'friends' ? styles.wrapFit : ''} ${leaving ? styles.leaving : ''}`}>
       {step !== 'welcome' && step !== 'done' && (
         <nav className={styles.top}>
-          <button className={`t-note-underline-12 ${styles.back}`} onClick={back}><Icon name="arrow-left" size={24} />Back</button>
+          <button className={`t-note-underline-12 ${styles.back}`} onClick={back}><Icon name="arrow-left" size={24} />back</button>
           <ol className={styles.progress} aria-label={`step ${PROGRESS[step]} of 7`}>
             {Array.from({ length: 7 }, (_, i) => <li key={i} className={i < PROGRESS[step] ? styles.done : ''} />)}
           </ol>
-          <button className={`t-note-underline-12 ${styles.skip}`} onClick={next}>Skip for now</button>
+          <button className={`t-note-underline-12 ${styles.skip}`} onClick={next}>skip for now</button>
         </nav>
       )}
 
@@ -114,18 +114,18 @@ function Welcome({ onNext }) {
               <button key={icon} type="button" className={`t-title-semi-bold-24 ${styles.social}`} onClick={onNext}>{label}<Icon name={icon} size={24} /></button>
             ))}
           </div>
-          <p className={`t-note-semi-bold-12 ${styles.or}`}><span>Or</span></p>
-          <Field label="Email"><input className={`t-body-regular-18 ${styles.input}`} type="email" autoComplete="off" {...demoFill(email, setEmail, DEMO.email)} /></Field>
-          <Field label="Password">
+          <p className={`t-note-semi-bold-12 ${styles.or}`}><span>or</span></p>
+          <Field label="email"><input className={`t-body-regular-18 ${styles.input}`} type="email" autoComplete="off" {...demoFill(email, setEmail, DEMO.email)} /></Field>
+          <Field label="password">
             <span className={styles.pw}>
               <input className={`t-body-regular-18 ${styles.input}`} type={show ? 'text' : 'password'} autoComplete="off" {...demoFill(password, setPassword, DEMO.password)} />
               <button type="button" className={`${styles.eye} ${show ? styles.eyeOn : ''}`} onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? 'hide password' : 'show password'}><Icon name="eye" size={24} /></button>
             </span>
           </Field>
           <div className={styles.full}><Button type="submit" size="lg" iconRight="arrow-right">sign up</Button></div>
-          <p className={`t-note-semi-bold-12 ${styles.center}`}>Already have an account? <Link href="/" className={styles.u}>Log in</Link></p>
+          <p className={`t-note-semi-bold-12 ${styles.center}`}>already have an account? <Link href="/" className={styles.u}>log in</Link></p>
         </form>
-        <p className={`t-note-semi-bold-12 ${styles.terms}`}>By clicking “sign up”, you agree to our <a className={styles.u}>Terms of Service</a> and <a className={styles.u}>Privacy Policy</a>.</p>
+        <p className={`t-note-semi-bold-12 ${styles.terms}`}>by clicking “sign up”, you agree to our <a className={styles.u}>Terms of Service</a> and <a className={styles.u}>Privacy Policy</a>.</p>
       </section>
       <div className={styles.collage} aria-hidden="true"><img src="/onboarding/collage.jpg" alt="" /></div>
     </div>
@@ -144,12 +144,12 @@ function Profile({ profile, setProfile, onNext }) {
           {profile.pfp == null
             ? <button className={styles.pfpEmpty} onClick={pickPfp} aria-label="add a profile picture"><Icon name="add" size={48} /></button>
             : <img key={profile.pfp} src={PFPS[profile.pfp]} alt="your profile picture" className={styles.pfp} />}
-          <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={pickPfp}>{profile.pfp == null ? 'Add profile picture' : 'Change profile picture'}</button>
+          <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={pickPfp}>{profile.pfp == null ? 'add profile picture' : 'change profile picture'}</button>
         </div>
         <div className={styles.fields}>
-          <Field label="Username"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('username')} /></Field>
-          <Field label="Display name"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('display')} /></Field>
-          <Field label="Bio" optional><textarea className={`t-body-regular-18 ${styles.input} ${styles.textarea}`} {...field('bio')} /></Field>
+          <Field label="username"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('username')} /></Field>
+          <Field label="display name"><input className={`t-body-regular-18 ${styles.input}`} style={{ width: 434 }} autoComplete="off" {...field('display')} /></Field>
+          <Field label="bio" optional><textarea className={`t-body-regular-18 ${styles.input} ${styles.textarea}`} {...field('bio')} /></Field>
           <div className={styles.right}><Button size="lg" iconRight="arrow-right" onClick={onNext} disabled={!profile.username.trim()}>continue</Button></div>
         </div>
       </div>
@@ -178,7 +178,7 @@ function Connect({ connected, setConnected, onImport, onManual }) {
       </div>
       <p className={`t-note-semi-bold-12 ${styles.muted}`}>We only read your library. We never post for you.</p>
       <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onManual}>I'd rather pick games myself</button>
+        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onManual}>i'd rather pick games myself</button>
         <Button size="lg" iconRight="arrow-right" onClick={onImport} disabled={!count}>{count ? `import ${count} games` : 'connect a platform'}</Button>
       </div>
     </section>
@@ -242,7 +242,7 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
           <p className={`t-body-regular-18 ${styles.sub}`}>Pick at least 3 games to start your shelf. It doesn't have to be everything, you can add more anytime.</p></header>
         <div className={styles.searchWrap}>
           <label className={`${styles.search} ${q ? styles.searching : ''}`}>
-            <input ref={inputRef} className="t-body-regular-24" placeholder="Search 50,000+ games by name" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && clear()} aria-label="search games" />
+            <input ref={inputRef} className="t-body-regular-24" placeholder="search 50,000+ games by name" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && clear()} aria-label="search games" />
             {q
               ? <button type="button" className={styles.clearBtn} onClick={(e) => { e.preventDefault(); clear(); }} aria-label="clear search"><Icon name="close" size={36} /></button>
               : <Icon name="search" size={36} />}
@@ -253,7 +253,7 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
                 <button key={g.id} className={styles.result} onClick={() => { toggle(g.id); }} role="option" aria-selected={on}>
                   {g.cover ? <img src={g.cover} alt="" /> : <span className={styles.noArt}><Icon name="game" size={28} /></span>}
                   <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{g.year} · {g.studio}</span></span>
-                  <span className={`t-note-semi-bold-16 ${styles.resultState} ${on ? styles.lav : ''}`}><Icon name={on ? 'check' : 'add'} size={24} />{on ? 'On your shelf' : 'Add'}</span>
+                  <span className={`t-note-semi-bold-16 ${styles.resultState} ${on ? styles.lav : ''}`}><Icon name={on ? 'check' : 'add'} size={24} />{on ? 'on your shelf' : 'add'}</span>
                 </button>
               ); })}
               {!results.length && <p className={`t-note-semi-bold-12 ${styles.muted}`}>No games match “{q}”.</p>}
@@ -293,7 +293,7 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
         </ul>
         <div className={styles.shelfFoot}>
           <Button size="lg" iconRight="arrow-right" disabled={n < 3 || !!auto} onClick={onNext}>continue with {n} games</Button>
-          <button className={`t-note-underline-12 ${styles.linkBtn} ${styles.muted}`} onClick={onSkip}>Skip, I'll add games later</button>
+          <button className={`t-note-underline-12 ${styles.linkBtn} ${styles.muted}`} onClick={onSkip}>skip, i'll add games later</button>
         </div>
         {imported && <p className={`t-note-semi-bold-12 ${styles.muted}`}>5 picked from your Steam library to start.</p>}
       </aside>
@@ -307,13 +307,13 @@ function Status({ shelf, statusOf, setStatus, setAll, rating, setRating, importe
     <section className={`${styles.step} ${styles.fit}`} style={{ width: 1240 }}>
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">where are you with these?</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Tap a status for each game. No dates or hours needed, just a rough idea. Rating is optional.</p></header>
-      <div className={styles.setAll}><span className={`t-note-semi-bold-12 ${styles.muted}`}>Set all to</span>
-        <Dropdown label="set all to" size="sm" value={null} placeholder="Pick a status" format={(v) => v} options={STATUSES.map((s) => ({ value: s }))} onChange={setAll} /></div>
+      <div className={styles.setAll}><span className={`t-note-semi-bold-12 ${styles.muted}`}>set all to</span>
+        <Dropdown label="set all to" size="sm" value={null} placeholder="pick a status" format={(v) => v} options={STATUSES.map((s) => ({ value: s }))} onChange={setAll} /></div>
       <div className={`${styles.rows} ${styles.scrollRows}`}>
         {shelf.map((id) => { const g = catalogGame(id); return (
           <div key={id} className={`${styles.row} ${styles.statusRow}`}>
             {g.cover ? <img src={g.cover} alt="" className={styles.rowCover} /> : <span className={`${styles.rowCover} ${styles.noArt}`} />}
-            <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{imported && ['resident-evil-2', 'gears-of-war-e-day', 'hollow-knight', 'super-smash-bros-ultimate', 'elden-ring'].includes(id) ? 'From Steam' : 'Just added'}</span></span>
+            <span className={styles.rowText}><span className="t-title-semi-bold-24">{g.title}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{imported && ['resident-evil-2', 'gears-of-war-e-day', 'hollow-knight', 'super-smash-bros-ultimate', 'elden-ring'].includes(id) ? 'from Steam' : 'just added'}</span></span>
             <StatusGroup options={STATUSES} value={statusOf(id)} onChange={(v) => setStatus(id, v)} />
             <Rating value={rating[id] ?? null} onChange={(v) => setRating(id, v)} />
           </div>
@@ -345,7 +345,7 @@ function Top5({ shelf, top5, setTop5, onNext }) {
           : <div key={i} className={`${styles.slot} ${i === top5.indexOf(null) ? styles.slotNext : ''}`}><span className={`t-note-semi-bold-12 ${styles.muted}`}>#{i + 1}</span></div>; })}
       </div>
       <label className={`${styles.search} ${styles.searchSm}`}>
-        <input className="t-body-regular-18" placeholder="Search for a game" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search for a favorite" />
+        <input className="t-body-regular-18" placeholder="search for a game" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search for a favorite" />
         {q ? <button type="button" className={styles.clearBtn} onClick={(e) => { e.preventDefault(); setQ(''); }} aria-label="clear search"><Icon name="close" size={24} /></button> : <Icon name="search" size={24} />}
       </label>
       <h2 className="t-title-semi-bold-24">{q ? 'results' : 'from your shelf'}</h2>
@@ -400,13 +400,13 @@ function Friends({ following, setFollowing, onNext }) {
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">find your people</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Follow players who like what you like, or invite friends with a link.</p></header>
       <div className={styles.filters}>
-        {[['similar', `Similar taste · ${PEOPLE.length}`], ['search', 'Search by username'], ['invite', 'Invite with a link']].map(([k, l]) => (
+        {[['similar', `similar taste · ${PEOPLE.length}`], ['search', 'search by username'], ['invite', 'invite with a link']].map(([k, l]) => (
           <button key={k} className={`t-note-semi-bold-12 ${styles.tab} ${tab === k ? styles.tabOn : ''}`} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
-      {tab === 'search' && <label className={`${styles.search} ${styles.searchSm}`}><input className="t-body-regular-18" placeholder="Search by username" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search by username" autoFocus />{q ? <button type="button" className={styles.clearBtn} onClick={(e) => { e.preventDefault(); setQ(''); }} aria-label="clear search"><Icon name="close" size={24} /></button> : <Icon name="search" size={24} />}</label>}
+      {tab === 'search' && <label className={`${styles.search} ${styles.searchSm}`}><input className="t-body-regular-18" placeholder="search by username" value={q} onChange={(e) => setQ(e.target.value)} aria-label="search by username" autoFocus />{q ? <button type="button" className={styles.clearBtn} onClick={(e) => { e.preventDefault(); setQ(''); }} aria-label="clear search"><Icon name="close" size={24} /></button> : <Icon name="search" size={24} />}</label>}
       {tab === 'invite'
-        ? <div className={styles.row}><span className={styles.rowText}><span className="t-title-semi-bold-24">backloggd.com/invite/player01</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>Anyone with the link can follow you back</span></span>
+        ? <div className={styles.row}><span className={styles.rowText}><span className="t-title-semi-bold-24">backloggd.com/invite/player01</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>anyone with the link can follow you back</span></span>
             <Button variant={copied ? 'outline' : 'fill'} icon={copied ? 'check' : undefined} onClick={() => setCopied(true)}>{copied ? 'copied' : 'copy link'}</Button></div>
         : <div className={`${styles.rows} ${styles.scrollRows}`}>
             {people.map((p) => { const on = following.includes(p.user); return (
@@ -427,7 +427,7 @@ function Friends({ following, setFollowing, onNext }) {
 
 /* 08 privacy */
 function Privacy({ privacy, setPrivacy, onNext }) {
-  const rows = [['journal', 'Your entries, notes and screenshots'], ['profile', 'Favorites, reviews and pinned stats'], ['playtime', 'Show hours played on your profile'], ['activity', "Show what you're playing in friends' feeds"]];
+  const rows = [['journal', 'your entries, notes and screenshots'], ['profile', 'favorites, reviews and pinned stats'], ['playtime', 'show hours played on your profile'], ['activity', "show what you're playing in friends' feeds"]];
   const icon = { public: 'globe', friends: 'friends', private: 'lock' };
   return (
     <section className={styles.step} style={{ width: 1040 }}>
@@ -474,7 +474,7 @@ function Done({ profile, shelf, statusOf, top5, following, onHome }) {
           <span className={styles.rowText}><span className="t-title-semi-bold-24">{profile.display || profile.username || 'your profile'}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{profile.username ? `@${profile.username} · ` : ''}Following {following.length}</span></span>
         </div>
         <div className={styles.stats}>
-          {[[shelf.length, 'Games'], [count('completed'), 'Completed'], [count('playing'), 'Playing'], [count('backlog'), 'In backlog']].map(([n, l]) => (
+          {[[shelf.length, 'games'], [count('completed'), 'completed'], [count('playing'), 'playing'], [count('backlog'), 'in backlog']].map(([n, l]) => (
             <div key={l} className={styles.stat}><span className="t-title-semi-bold-36">{n}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{l}</span></div>
           ))}
         </div>

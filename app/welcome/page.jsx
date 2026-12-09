@@ -66,7 +66,7 @@ export default function Welcome() {
   const onLogged = (game, log) => {
     const playing = log.status === 'playing';
     setShelf((s) => [...(playing ? [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }] : []), ...s.filter((x) => x.id !== game.id)]);
-    setJustAdded(playing ? game.id : null);
+    setJustAdded(playing ? { id: game.id, at: Date.now() } : null);
     setLogged(true);
     say(`logged · ${game.title} · ${log.status}`);
   };
@@ -103,11 +103,11 @@ export default function Welcome() {
   const suggestions = PEOPLE.filter((p) => !following.includes(p.user)).slice(0, 4);
 
   const steps = [
-    { label: 'Set up your profile', done: true },
-    { label: 'Pick your top 5', done: me.top5.length >= 5 },
-    { label: 'Follow 3 players', done: following.length >= 3, progress: `${Math.min(following.length, 3)}/3`, go: () => document.getElementById('people')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
-    { label: 'Log your first session', done: logged, go: () => { setDraft(null); setLogging(true); } },
-    { label: 'Connect a library', done: me.connected.length > 0 },
+    { label: 'set up your profile', done: true },
+    { label: 'pick your top 5', done: me.top5.length >= 5 },
+    { label: 'follow 3 players', done: following.length >= 3, progress: `${Math.min(following.length, 3)}/3`, go: () => document.getElementById('people')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) },
+    { label: 'log your first session', done: logged, go: () => { setDraft(null); setLogging(true); } },
+    { label: 'connect a library', done: me.connected.length > 0 },
   ];
   const doneCount = steps.filter((s) => s.done).length;
 
@@ -151,7 +151,7 @@ export default function Welcome() {
                     <img src={avatarFor(p.user)} alt="" />
                     <div>
                       <p className="t-title-semi-bold-24">{p.user}</p>
-                      <p className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves.split(', ').map((x) => x[0].toUpperCase() + x.slice(1)).join(', ')}</p>
+                      <p className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves.toLowerCase()}</p>
                     </div>
                     <Button variant="outline" iconRight="arrow-right" onClick={() => { follow(p.user); say(`following ${p.user}`); }}>follow</Button>
                   </article>

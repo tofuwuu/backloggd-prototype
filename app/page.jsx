@@ -26,7 +26,13 @@ export default function Home() {
   useEffect(() => {
     try { sessionStorage.setItem('backloggd:home', '/'); } catch {}
     const q = new URLSearchParams(window.location.search);
-    if (q.get('saved')) { const g = getGame(q.get('saved')); if (g) setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 250); }
+    if (q.get('saved')) {
+      const g = getGame(q.get('saved'));
+      if (g) { // wait for the loading panel to slide away, then the game drops onto the shelf
+        let done = false; const land = () => { if (done) return; done = true; setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 80); };
+        window.addEventListener('backloggd:revealed', land, { once: true }); setTimeout(land, 1600);
+      }
+    }
     if (q.get('log') === '1') setLogging(true);
     if (q.get('log') === '2') { try { setReopen(JSON.parse(sessionStorage.getItem('backloggd:draft'))); setLogging(true); } catch {} }
     if (q.toString()) window.history.replaceState(null, '', '/');
@@ -40,8 +46,13 @@ export default function Home() {
   const onLogged = (game, log, verb = 'logged') => {
     // playing → it lands at the front of the shelf; any other status takes it off the shelf
     const playing = log.status === 'playing';
-    setShelf((s) => [...(playing ? [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }] : []), ...s.filter((x) => x.id !== game.id)]);
-    setJustAdded(playing ? game.id : null);
+    // already on the shelf: it stays in its spot (the ring turns to it); new: it joins at the front. Nothing else moves.
+    setShelf((s) => {
+      const entry = { id: game.id, game, status: log.status, lastPlayed: iso(TODAY) };
+      if (!playing) return s.filter((x) => x.id !== game.id);
+      return s.some((x) => x.id === game.id) ? s.map((x) => (x.id === game.id ? { ...x, ...entry } : x)) : [entry, ...s];
+    });
+    setJustAdded(playing ? { id: game.id, at: Date.now() } : null);
     setToast(`${verb} · ${game.title} · ${log.status}`);
     setTimeout(() => setToast(null), 2600);
   };

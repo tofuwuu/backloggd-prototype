@@ -41,8 +41,11 @@ body.ai-open .app { margin-left: 528px; }
 /* the cover and game title fly over the sheet, never under it (the sheet layer would otherwise
    cover them as they land inside the modal, clipping the title and hiding both until the end) */
 ::view-transition-group(log-cover), ::view-transition-group(log-game-title) { z-index: 2; }
-::view-transition-old(log-sheet) { animation: 160ms ease both vt-out; }
-::view-transition-new(log-sheet) { animation: 160ms ease both vt-in; }
+/* the sheet is a solid panel that grows (the group carries the surface); the quick log's contents leave quickly and
+   the editor's arrive once the panel is nearly full size, so nothing is ever shown cropped mid-growth */
+::view-transition-group(log-sheet) { background: var(--background-surface); }
+::view-transition-old(log-sheet) { animation: 120ms ease both vt-out; }
+::view-transition-new(log-sheet) { animation: 260ms 300ms ease both vt-in; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 
@@ -59,17 +62,19 @@ html[data-splash] body::after { content: ''; position: fixed; inset: 0; z-index:
 /* only on one side (e.g. the header-less journal editor): fade as usual */
 ::view-transition-old(site-header):only-child, ::view-transition-old(ai-panel):only-child { animation: 220ms ease both vt-out; }
 ::view-transition-new(site-header):only-child, ::view-transition-new(ai-panel):only-child { animation: 360ms 140ms ease both vt-in; }
-::view-transition-group(game-poster) { animation-duration: 620ms; z-index: 30; }
+::view-transition-group(game-poster) { animation-duration: 560ms; z-index: 30; }
 ::view-transition-old(game-poster), ::view-transition-new(game-poster) { height: 100%; object-fit: cover; }
 ::view-transition-old(game-poster) { animation: 260ms ease both vt-out; }
 ::view-transition-new(game-poster) { animation: 260ms ease both vt-in; }
-::view-transition-old(game-hero) { animation: 500ms ease both vt-out; }
-::view-transition-new(game-hero) { animation: 500ms ease both vt-in; }
+::view-transition-old(game-hero) { animation: 300ms ease both vt-out; }
+::view-transition-new(game-hero) { animation: 520ms 140ms ease both vt-in; }
 /* the game page content (poster, title, tags) is its own layer above the hero: the title row overlaps the
    hero's bottom edge, and as part of root it would sit under the hero layer and get cut off mid-transition */
 ::view-transition-old(game-main):only-child { animation: 220ms ease both vt-out; }
 ::view-transition-new(game-main):only-child { animation: 360ms 140ms ease both vt-in; }
-html[data-vt="game"]::view-transition-old(root) { animation: 280ms ease both vt-out; }
-html[data-vt="game"]::view-transition-new(root),
-html[data-vt="game"]::view-transition-new(game-main):only-child { animation: 480ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise; }
+/* home hands over cleanly (no double exposure): it fades first, the game page rises after; the title layer
+   waits until the travelling cover has nearly landed so the cover never slides across the title */
+html[data-vt="game"]::view-transition-old(root) { animation: 200ms ease both vt-out; }
+html[data-vt="game"]::view-transition-new(root) { animation: 460ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise; }
+html[data-vt="game"]::view-transition-new(game-main):only-child { animation: 420ms 300ms cubic-bezier(0.22, 1, 0.36, 1) both vt-rise; }
 @keyframes vt-rise { from { opacity: 0; transform: translateY(24px); } }

@@ -26,6 +26,7 @@ export default function GameCard({ game, size = 260, onClick, href, showGenres =
     openGame(router, href, ref.current?.querySelector('img'));
   };
   const enter = () => {
+    if (href?.startsWith('/game/')) router.prefetch(href); // so the page is ready the moment it's clicked
     if (!preview) return;
     const d = previewData(game); if (!CLIPS[game.id] && !d.hero) prefetchShot(d.title, d.steam);
     clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(true), 600); };

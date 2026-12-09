@@ -60,7 +60,7 @@ export const STEPS = {
   get similar() { return { ...STEPS.start, user: 'similar games?' }; },
   shortest: {
     user: 'which is shortest?',
-    ai: [{ t: 'text', v: 'Hi-Fi Rush, at about 10 hours. Devil May Cry 5 is close behind at about 15 and has the combat closest to Resonant.' }, { t: 'source', v: 'Hours from player logs' }],
+    ai: [{ t: 'text', v: 'Hi-Fi Rush, at about 10 hours. Devil May Cry 5 is close behind at about 15 and has the combat closest to Resonant.' }, { t: 'source', v: 'hours from player logs' }],
     next: [{ label: 'what are these about?', go: 'about' }, { label: 'i want the closest combat', go: 'pick' }],
   },
   about: {
@@ -95,9 +95,9 @@ export const STEPS = {
   summary: {
     user: 'quick summary',
     ai: [{ t: 'bullets', v: [
-      ['Who you play', 'Nero, Dante and V, and each one fights differently'],
-      ['How it plays', 'Combos and style ranks; mashing earns a low rank'],
-      ['What players love', 'The boss fights and replaying on harder modes'],
+      ['who you play', 'Nero, Dante and V, and each one fights differently'],
+      ['how it plays', 'Combos and style ranks; mashing earns a low rank'],
+      ['what players love', 'The boss fights and replaying on harder modes'],
     ] }],
     next: [{ label: 'open the page', go: 'open', primary: true }],
   },
@@ -123,9 +123,9 @@ export const STEPS = {
     ai: [
       { t: 'text', v: 'What players say, from 2,340 reviews:' },
       { t: 'bullets', v: [
-        ['Loved', 'The combat depth and how different the three characters feel'],
-        ['Mixed', "The story is thin; most say it's there to set up fights"],
-        ['Tip', 'Players who replayed on a harder mode rated it highest'],
+        ['loved', 'The combat depth and how different the three characters feel'],
+        ['mixed', "The story is thin; most say it's there to set up fights"],
+        ['tip', 'Players who replayed on a harder mode rated it highest'],
       ] },
       { t: 'text', v: 'Most people logged it as completed in 12–18 hours. 68% rated it 4 stars or more.' },
       { t: 'source', v: 'Summarised from 2,340 player reviews · spoilers hidden' },
@@ -161,7 +161,7 @@ export const STEPS = {
     ai: [{ t: 'text', v: 'Added Devil May Cry 5 to your backlog. It’s 125 games long now.' }],
     next: [{ label: 'go back to control resonant', go: 'home', primary: true }, { label: 'start over', go: 'restart' }],
   },
-  home: { user: 'go back to control resonant', action: { navigate: '/game/control-resonant' }, ai: [{ t: 'divider', v: 'Opened Control Resonant' }], next: [{ label: 'start over', go: 'restart' }] },
+  home: { user: 'go back to control resonant', action: { navigate: '/game/control-resonant' }, ai: [{ t: 'divider', v: 'opened Control Resonant' }], next: [{ label: 'start over', go: 'restart' }] },
 };
 
 // Prompts on the empty state

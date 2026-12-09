@@ -25,7 +25,7 @@ export default function Header() {
           </nav>
           <label className={styles.search}>
             <span className="visually-hidden">Search</span>
-            <input className="t-body-regular-24" placeholder="Search" />
+            <input className="t-body-regular-24" placeholder="search" />
             <Icon name="search" size={36} />
           </label>
           <div className={styles.actions}>

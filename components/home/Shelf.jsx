@@ -51,7 +51,20 @@ export default function Shelf({ items, start = 0, justAdded, onLog }) {
   const goTo = useCallback((i) => setPos((p) => Math.round(p) + wrap(i - Math.round(p), n)), [n]);
 
   useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true); }, []);
-  useEffect(() => { if (justAdded) goTo(0); }, [justAdded, goTo]);
+  // a logged game: turn the ring to it, then it settles in with the arrive bounce once it's at the front
+  const [landing, setLanding] = useState(null);
+  const itemsRef = useRef(items); itemsRef.current = items;
+  useEffect(() => {
+    if (!justAdded) return;
+    const i = itemsRef.current.findIndex((x) => x.game.id === justAdded.id);
+    if (i < 0) return;
+    setPaused(true);
+    const turns = Math.abs(wrap(i - posRef.current, itemsRef.current.length)) > 0.5;
+    goTo(i);
+    const t = setTimeout(() => setLanding(justAdded.id), turns ? 520 : 0);
+    const u = setTimeout(() => { setLanding(null); setPaused(false); }, (turns ? 520 : 0) + 1100);
+    return () => { clearTimeout(t); clearTimeout(u); };
+  }, [justAdded, goTo]);
   useEffect(() => {
     if (paused || hover || held || n < 2) return;
     const t = setInterval(() => setPos((p) => Math.round(p) + 1), 3500);
@@ -128,7 +141,7 @@ export default function Shelf({ items, start = 0, justAdded, onLog }) {
             const d = wrap(i - pos, n);
             const front = Math.abs(d) < 0.5;
             return (
-              <div key={it.game.id} className={`${styles.slot} ${it.game.id === justAdded ? styles.arrive : ''}`}
+              <div key={it.game.id} className={`${styles.slot} ${it.game.id === landing ? styles.arrive : ''}`}
                 style={place(d)} aria-hidden={Math.abs(d) > 2.5}>
                 <ShelfCard it={it} p={played(it.lastPlayed, it.added)} front={front} live={front && !held}
                   onPick={() => goTo(i)} onLog={() => { setPaused(true); onLog?.(it.game); }} />

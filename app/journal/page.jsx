@@ -1,5 +1,5 @@
 'use client';
-import { titleCase, sentence } from '@/lib/titleCase';
+import { titleCase, sentence, platformName } from '@/lib/titleCase';
 import { useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -18,7 +18,7 @@ const monthKey = (d) => d.slice(0, 7);
 const monthName = (k) => `${MONTHS[Number(k.slice(5)) - 1]} ${k.slice(0, 4)}`;
 const short = (k) => `${MONTHS[Number(k.slice(5)) - 1].slice(0, 3)} ${k.slice(0, 4)}`;
 
-const PINNED = [['favorites', '/game/cr-hero.jpg'], ['recent', '/home/gem-celeste.jpg'], ['videos', '/home/clip-elden-ring.jpg'], ['screenshots', '/heroes/devil-may-cry-5.jpg']];
+const PINNED = [['favorites', '/game/cr-hero.jpg'], ['recent', '/home/gem-celeste.jpg'], ['videos', '/home/clip-elden-ring.jpg'], ['screenshots', '/heroes/devil-may-cry-5-nero.jpg']];
 const ALBUMS = [['recent', '/home/feat-hollow-knight.jpg'], ['videos', '/home/clip-hades.jpg'], ['screenshots', '/home/review-zelda-oot.jpg'], ['with friends', '/home/it-takes-two.jpg'], ['cozy nights', '/home/stardew-valley.jpg']];
 const REDISCOVER = [['hollow-knight', '/home/act-hollow-knight.jpg', 'last played 1 yr ago'], ['minecraft', '/covers/minecraft.jpg', 'last played 8 mo ago'], ['super-smash-bros-ultimate', '/covers/super-smash-bros-ultimate.jpg', 'last played 2 yrs ago'], ['red-dead-redemption-2', '/home/red-dead-redemption-2.jpg', 'last played 1 yr ago']];
 const RATINGS = ['any rating', '5 stars', '4+ stars', '3+ stars'];
@@ -77,12 +77,12 @@ export default function JournalList() {
                 <div style={{ width: 97 }}><Dropdown label="genre" value={genre ?? 'genre'} options={['all genres', ...options.genres]} onChange={(v) => setGenre(v === 'all genres' ? null : v)} /></div>
                 <div style={{ width: 105 }}><Dropdown label="status" format={(v) => (v === 'status' || v === 'all statuses' ? sentence(v) : v)} value={status ?? 'status'} options={['all statuses', ...options.statuses.map((s) => s.id)]} onChange={(v) => setStatus(v === 'all statuses' ? null : v)} /></div>
                 <div style={{ width: 105 }}><Dropdown label="rating" value={rating ?? 'rating'} options={RATINGS} onChange={(v) => setRating(v === 'any rating' ? null : v)} /></div>
-                <div style={{ width: 120 }}><Dropdown label="platform" format={titleCase} value={platform ?? 'platform'} options={['all platforms', ...options.platforms]} onChange={(v) => setPlatform(v === 'all platforms' ? null : v)} /></div>
-                <button className={`t-note-semi-bold-12 ${styles.chip} ${notes ? styles.chipOn : ''}`} aria-pressed={notes} onClick={() => setNotes((x) => !x)}>Has notes</button>
-                <button className={`t-note-semi-bold-12 ${styles.chip} ${shots ? styles.chipOn : ''}`} aria-pressed={shots} onClick={() => setShots((x) => !x)}>Has screenshots</button>
-                {filtered && <button className={`t-note-underline-12 ${styles.clear}`} onClick={() => { setGenre(null); setStatus(null); setRating(null); setPlatform(null); setNotes(false); setShots(false); }}>Clear</button>}
+                <div style={{ width: 120 }}><Dropdown label="platform" format={platformName} value={platform ?? 'platform'} options={['all platforms', ...options.platforms]} onChange={(v) => setPlatform(v === 'all platforms' ? null : v)} /></div>
+                <button className={`t-note-semi-bold-12 ${styles.chip} ${notes ? styles.chipOn : ''}`} aria-pressed={notes} onClick={() => setNotes((x) => !x)}>has notes</button>
+                <button className={`t-note-semi-bold-12 ${styles.chip} ${shots ? styles.chipOn : ''}`} aria-pressed={shots} onClick={() => setShots((x) => !x)}>has screenshots</button>
+                {filtered && <button className={`t-note-underline-12 ${styles.clear}`} onClick={() => { setGenre(null); setStatus(null); setRating(null); setPlatform(null); setNotes(false); setShots(false); }}>clear</button>}
               </div>
-              <div style={{ width: 186 }}><Dropdown label="jump to month" format={titleCase} value={`jump to: ${short(allMonths[0])}`} options={allMonths.map(short)} onChange={jump} align="right" /></div>
+              <div style={{ width: 186 }}><Dropdown label="jump to month" value={`jump to: ${short(allMonths[0])}`} options={allMonths.map(short)} onChange={jump} align="right" /></div>
             </div>
           )}
           {show('logs') && (
@@ -130,7 +130,7 @@ export default function JournalList() {
             <section className={styles.summary}>
               <div className={styles.sumHead}>
                 <h2 className="t-title-semi-bold-24">{monthName(allMonths[0])}</h2>
-                <button className={`t-note-semi-bold-12 ${styles.period}`}>This month <Icon name="chevron" size={16} /></button>
+                <button className={`t-note-semi-bold-12 ${styles.period}`}>this month <Icon name="chevron" size={16} /></button>
               </div>
               <div className={styles.stats}>
                 {[[played, 'games played'], [hours, 'hours'], [cur.length, 'entries written'], [`${started} / ${finished}`, 'started / finished']].map(([v, l]) => (
@@ -138,7 +138,7 @@ export default function JournalList() {
                 ))}
               </div>
               <div className={styles.mix}>
-                <p className={`t-note-semi-bold-12 ${styles.muted}`}>Genre mix</p>
+                <p className={`t-note-semi-bold-12 ${styles.muted}`}>genre mix</p>
                 <div className={styles.bar}>{Object.entries(mix).map(([g, n]) => <span key={g} style={{ flex: n, background: `var(--genre-${g})` }} title={g} />)}</div>
                 <div className={styles.legend}>{Object.entries(mix).map(([g, n]) => (
                   <span key={g} className="t-note-semi-bold-12"><Icon name={`genre-${g}`} size={16} />{sentence(g)} {Math.round((n / mixTotal) * 100)}%</span>
