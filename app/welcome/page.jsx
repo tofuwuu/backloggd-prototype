@@ -59,13 +59,13 @@ export default function Welcome() {
     try { sessionStorage.setItem('backloggd:home', '/welcome'); } catch {}
     setMe(data);
     setFollowing(data.following || []);
-    setShelf(data.shelf.filter((s) => s.status === 'playing').map((s) => ({ ...s, added: true, game: catalogGame(s.id) })).filter((s) => s.game));
+    setShelf(data.shelf.filter((s) => s.status === 'playing').map((s) => ({ ...s, added: true, game: catalogGame(s.id) })).filter((s) => s.game).slice(0, 10)); // the shelf holds 10
   }, []);
 
   const say = (t) => { setToast(t); setTimeout(() => setToast(null), 2600); };
   const onLogged = (game, log) => {
     const playing = log.status === 'playing';
-    setShelf((s) => [...(playing ? [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }] : []), ...s.filter((x) => x.id !== game.id)]);
+    setShelf((s) => [...(playing ? [{ id: game.id, game, status: log.status, lastPlayed: iso(TODAY) }] : []), ...s.filter((x) => x.id !== game.id)].slice(0, 10));
     setJustAdded(playing ? { id: game.id, at: Date.now() } : null);
     setLogged(true);
     say(`logged · ${game.title} · ${log.status}`);

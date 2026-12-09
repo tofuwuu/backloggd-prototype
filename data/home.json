@@ -52,9 +52,46 @@
     "id": "devil-may-cry-5",
     "status": "wishlist",
     "lastPlayed": null
+   },
+   {
+    "id": "resident-evil-4",
+    "status": "playing",
+    "lastPlayed": "2026-12-11"
+   },
+   {
+    "id": "mario-kart-8-deluxe",
+    "status": "playing",
+    "lastPlayed": "2026-12-06"
+   },
+   {
+    "id": "hi-fi-rush",
+    "status": "playing",
+    "lastPlayed": "2026-12-03"
+   },
+   {
+    "id": "super-smash-bros-ultimate",
+    "status": "playing",
+    "lastPlayed": "2026-11-29"
    }
   ],
-  "start": 1
+  "start": 1,
+  "reserve": [
+   {
+    "id": "alan-wake",
+    "status": "playing",
+    "lastPlayed": "2026-11-24"
+   },
+   {
+    "id": "prey",
+    "status": "playing",
+    "lastPlayed": "2026-11-19"
+   },
+   {
+    "id": "control",
+    "status": "playing",
+    "lastPlayed": "2026-11-12"
+   }
+  ]
  },
  "activity": {
   "title": "friends activity",

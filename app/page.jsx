@@ -13,7 +13,11 @@ import styles from './page.module.css';
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 // the shelf only holds games you're actively playing
-const initialShelf = home.shelf.items.filter((s) => s.status === 'playing').map((s) => ({ ...s, game: getGame(s.id) })).filter((s) => s.game);
+// your shelf always holds exactly 10 games you're playing
+const SHELF_SIZE = 10;
+const withGame = (s) => ({ ...s, game: getGame(s.id) });
+const initialShelf = home.shelf.items.filter((s) => s.status === 'playing').map(withGame).filter((s) => s.game).slice(0, SHELF_SIZE);
+const reserve = (home.shelf.reserve || []).map(withGame).filter((s) => s.game);
 
 // 0.0.0 Home, laid out 1:1 from the Figma frame
 export default function Home() {
@@ -47,10 +51,18 @@ export default function Home() {
     // playing → it lands at the front of the shelf; any other status takes it off the shelf
     const playing = log.status === 'playing';
     // already on the shelf: it stays in its spot (the ring turns to it); new: it joins at the front. Nothing else moves.
+    // it always holds 10: a new game bumps the least recently played; a game that leaves is replaced by another you're playing
     setShelf((s) => {
       const entry = { id: game.id, game, status: log.status, lastPlayed: iso(TODAY) };
-      if (!playing) return s.filter((x) => x.id !== game.id);
-      return s.some((x) => x.id === game.id) ? s.map((x) => (x.id === game.id ? { ...x, ...entry } : x)) : [entry, ...s];
+      if (!playing) {
+        if (!s.some((x) => x.id === game.id)) return s;
+        const rest = s.filter((x) => x.id !== game.id);
+        const fill = reserve.find((r) => !rest.some((x) => x.id === r.id) && r.id !== game.id);
+        return fill ? [...rest, fill] : rest;
+      }
+      if (s.some((x) => x.id === game.id)) return s.map((x) => (x.id === game.id ? { ...x, ...entry } : x));
+      const oldest = [...s].sort((a, b) => String(a.lastPlayed || '').localeCompare(String(b.lastPlayed || '')))[0];
+      return [entry, ...s.filter((x) => s.length < SHELF_SIZE || x !== oldest)];
     });
     setJustAdded(playing ? { id: game.id, at: Date.now() } : null);
     setToast(`${verb} · ${game.title} · ${log.status}`);
