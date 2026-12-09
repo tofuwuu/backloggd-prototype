@@ -185,7 +185,7 @@
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
 .confetti i { position: absolute; top: -20px; animation: fall linear forwards; }
 @keyframes fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(105vh) rotate(var(--rot)); opacity: 0; } }
-.doneLogo { display: block; }
+.doneLogo { display: block; width: 180px; height: 79px; } /* same size as the nav logo */
 .card { display: flex; flex-direction: column; gap: 24px; padding: 40px; background: var(--background-surface); animation: stepIn 500ms 200ms var(--ease) both; }
 .who { display: flex; align-items: center; gap: 24px; }
 .whoPfp { width: 88px; height: 88px; object-fit: cover; }

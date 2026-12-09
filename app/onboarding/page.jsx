@@ -465,7 +465,7 @@ function Done({ profile, shelf, statusOf, top5, following, onHome }) {
       <div className={styles.confetti} aria-hidden="true">
         {confetti.map((c, i) => <i key={i} style={{ left: `${c.left}%`, width: c.size, height: c.size, background: c.color, animationDelay: `${c.delay}s`, animationDuration: `${c.dur}s`, '--rot': `${c.rot}deg` }} />)}
       </div>
-      <img src="/logo.svg" alt="backloggd" className={styles.doneLogo} width={102} height={44} />
+      <img src="/logo.svg" alt="backloggd" className={styles.doneLogo} width={180} height={79} />
       <header className={styles.heading}><h1 className="t-title-semi-bold-36">{profile.display || profile.username ? `you're all set, ${profile.display || profile.username}!` : "you're all set!"}</h1>
         <p className={`t-body-regular-18 ${styles.sub}`}>Your shelf has a head start. Keep adding games whenever you remember one.</p></header>
       <div className={styles.card}>
