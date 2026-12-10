@@ -66,8 +66,12 @@ a.card:hover, .clipCard:hover, .activity:hover, .gem:hover, .review:hover { box-
 .chips { display: flex; gap: var(--space-12); }
 
 /* hidden gems */
-.gemArt { position: relative; height: 288px; }
-.gemArt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gemArt { position: relative; aspect-ratio: 1 / 1; } /* square: the whole box art fits */
+.gemArt > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.gemPlay { opacity: 0; object-position: 0% 50%; transition: opacity 400ms var(--ease); }
+.gem:hover .gemPlay, .gem:focus-visible .gemPlay { opacity: 1; animation: gem-pan 7s linear infinite alternate; }
+@keyframes gem-pan { from { object-position: 0% 50%; } to { object-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .gem:hover .gemPlay { animation: none; object-position: 50% 50%; } }
 .gemChips { position: absolute; left: 25px; bottom: -10px; z-index: 1; display: flex; gap: var(--space-8); }
 .gemInfo { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-24); background: var(--brand-lavender); color: var(--text-dark); flex: 1; }
 .gemInfo .between { align-items: flex-start; }

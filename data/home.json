@@ -164,7 +164,7 @@
      "arcade",
      "combat"
     ],
-    "art": "/home/gem-cuphead.jpg"
+    "art": "/home/gem-cuphead-cover.jpg", "play": "/home/gem-cuphead-play.jpg"
    },
    {
     "title": "celeste",
@@ -177,7 +177,7 @@
      "arcade",
      "adventure"
     ],
-    "art": "/home/gem-celeste.jpg"
+    "art": "/home/gem-celeste-cover.jpg", "play": "/home/gem-celeste-play.jpg"
    },
    {
     "title": "hades",
@@ -191,7 +191,7 @@
      "arcade",
      "combat"
     ],
-    "art": "/home/gem-hades.jpg"
+    "art": "/home/gem-hades-cover.jpg", "play": "/home/gem-hades-play.jpg"
    }
   ]
  },

@@ -32,7 +32,10 @@ export default function Home() {
     const q = new URLSearchParams(window.location.search);
     if (q.get('saved')) {
       const g = getGame(q.get('saved'));
-      if (g) { // wait for the loading panel to slide away, then the game drops onto the shelf
+      if (g && q.get('fly')) { // the cover was carried over from the editor: it flies straight onto the shelf
+        let fly = null; try { fly = JSON.parse(sessionStorage.getItem('backloggd:fly')); sessionStorage.removeItem('backloggd:fly'); } catch {}
+        onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', fly && fly.id === g.id ? fly : null);
+      } else if (g) { // wait for the loading panel to slide away, then the game drops onto the shelf
         let done = false; const land = () => { if (done) return; done = true; setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 80); };
         window.addEventListener('backloggd:revealed', land, { once: true }); setTimeout(land, 1600);
       }
@@ -47,7 +50,7 @@ export default function Home() {
   }, []);
 
   // "log game": the game drops onto the front of your shelf
-  const onLogged = (game, log, verb = 'logged') => {
+  const onLogged = (game, log, verb = 'logged', fly = null) => {
     // playing → it lands at the front of the shelf; any other status takes it off the shelf
     const playing = log.status === 'playing';
     // already on the shelf: it stays in its spot (the ring turns to it); new: it joins at the front. Nothing else moves.
@@ -64,9 +67,9 @@ export default function Home() {
       const oldest = [...s].sort((a, b) => String(a.lastPlayed || '').localeCompare(String(b.lastPlayed || '')))[0];
       return [entry, ...s.filter((x) => s.length < SHELF_SIZE || x !== oldest)];
     });
-    setJustAdded(playing ? { id: game.id, at: Date.now() } : null);
-    setToast(`${verb} · ${game.title} · ${log.status}`);
-    setTimeout(() => setToast(null), 2600);
+    setJustAdded(playing ? { id: game.id, at: Date.now(), fly } : null);
+    const showToast = () => { setToast(`${verb} · ${game.title} · ${log.status}`); setTimeout(() => setToast(null), 2600); };
+    if (fly) setTimeout(showToast, 1250); else showToast(); // a flying cover gets its toast once it has landed
   };
 
   const render = (key) => {

@@ -8,6 +8,9 @@ const ARCADE = [
   'M38.8799 53.7061L33.1201 57.5469L27.3594 53.7061V46.0264H38.8799V53.7061ZM22.4531 41.1201H11.7861L6.45313 33.1201L11.7861 25.1201L22.4531 25.1201L22.4531 41.1201ZM59.7861 33.1201L54.4531 41.1201H43.7861L43.7861 25.1201L54.4531 25.1201L59.7861 33.1201ZM41.1201 11.7861V22.4531L25.1201 22.4531L25.1201 11.7861L33.1201 6.45312L41.1201 11.7861Z',
   'M38.8804 54.4536L30.8804 59.7866L22.8804 54.4536L22.8804 43.7866L38.8804 43.7866V54.4536ZM57.5464 33.1206L52.2134 41.1206H41.5464L41.5464 25.1206H52.2134L57.5464 33.1206ZM17.9731 38.8804H10.2935L6.45361 33.1206L10.2935 27.3599L17.9731 27.3599L17.9731 38.8804ZM38.8804 11.7866V22.4536L22.8804 22.4536L22.8804 11.7866L30.8804 6.45361L38.8804 11.7866Z',
 ];
+// each pressed frame was drawn nudged ~1.12px off-centre; these offsets put the un-pressed arms back exactly on the rest pose,
+// so only the pressed arm moves (no wobble while the loop plays)
+const ARCADE_FIX = ['translate(1.12 1.12)', 'translate(-1.12 1.12)', 'translate(-1.12 -1.12)', 'translate(1.12 -1.12)'];
 const ARCADE_REST = 'M40.0002 53.3334L32.0002 58.6664L24.0002 53.3334V42.6664H40.0002V53.3334ZM21.3333 40.0004H10.6663L5.33325 32.0004L10.6663 24.0004H21.3333V40.0004ZM58.6663 32.0004L53.3333 40.0004H42.6663V24.0004H53.3333L58.6663 32.0004ZM40.0002 10.6664V21.3334H24.0002V10.6664L32.0002 5.33337L40.0002 10.6664Z';
 const DIE = 'M58.6663 58.6664H5.33325V5.33337H58.6663V58.6664Z';
 const PIP = { tl: 'M13.3333 13.3334V24.0004H24.0002V13.3334Z', tr: 'M40.0002 13.3334V24.0004H50.6663V13.3334Z', ml: 'M13.3333 26.6664V37.3334H24.0002V26.6664Z', mr: 'M40.0002 26.6664V37.3334H50.6663V26.6664Z', c: 'M26.6663 26.6664V37.3334H37.3333V26.6664Z', bl: 'M13.3333 40.0004V50.6664H24.0002V40.0004Z', br: 'M40.0002 40.0004V50.6664H50.6663V40.0004Z' };
@@ -37,7 +40,7 @@ export default function GenreGlyph({ genre, size = 64 }) {
         <path className={styles.clIn} d={COMBAT_L} /><path className={styles.crIn} d={COMBAT_R} />
       </>);
     case 'arcade': // the d-pad gets pressed in a loop
-      return svg(<><path className={styles.rest} d={ARCADE_REST} />{ARCADE.map((d, i) => <path key={i} className={`${styles.frame} ${styles['f' + i]}`} d={d} />)}</>, styles.loop4);
+      return svg(<><path className={styles.rest} d={ARCADE_REST} />{ARCADE.map((d, i) => <path key={i} className={`${styles.frame} ${styles['f' + i]}`} d={d} transform={ARCADE_FIX[i]} />)}</>, styles.loop4);
     case 'tabletop': // the die rolls through its faces
       return svg(<><path className={styles.rest} d={face(FACES[0])} fillRule="evenodd" />
         {FACES.slice(1).map((f, i) => <path key={i} className={`${styles.frame} ${styles['f' + i]}`} d={face(f)} fillRule="evenodd" />)}</>, styles.loop5);

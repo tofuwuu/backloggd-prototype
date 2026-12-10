@@ -53,3 +53,8 @@
 .text :global(.spoiler):hover { background: var(--background-hover); color: var(--text-light); }
 
 @media (max-width: 1024px) { .body { flex-direction: column; } .sidebar { width: 100%; } }
+
+/* save entry (playing): everything clears away except the cover, which lifts off the page — home carries it to the shelf */
+.leaving > * { transition: opacity 320ms var(--ease), transform 320ms var(--ease); }
+.leaving .top, .leaving .body > :not(.sidebar), .leaving .sidebar > :not(.cover) { opacity: 0; transform: translateY(12px); }
+.leaving .cover { transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms var(--ease); transform: translateY(-10px) scale(1.04); box-shadow: 0 0 0 1px var(--brand-lavender), 0 18px 48px rgb(208 173 249 / 0.45); }

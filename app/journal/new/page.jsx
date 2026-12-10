@@ -43,6 +43,8 @@ export default function Journal() {
   const [media, setMedia] = useState([]);
   const [saved, setSaved] = useState('draft saved');
   const body = useRef(null);
+  const coverRef = useRef(null);
+  const [leaving, setLeaving] = useState(false); // save → the page clears and the cover lifts, ready to fly to the shelf
 
   useEffect(() => {
     let d = null;
@@ -81,23 +83,39 @@ export default function Journal() {
     sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
     navigateWithTransition(router, '/?log=2', '[role=dialog][data-step="2"]');
   };
-  const save = () => loading(async () => {
+  const record = () => {
     const d = labelToDate(draft.playedOn);
     addEntry({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
       gameId: draft.gameId, status: draft.status, rating: draft.rating, platform: draft.platform, hours: draft.hours,
       title: title || 'untitled entry', body: body.current?.innerText.trim() || '', media, privacy: draft.privacy });
     sessionStorage.removeItem('backloggd:draft');
-    router.push(`/?saved=${draft.gameId}&status=${draft.status}`);
-    // keep the green panel down until home (and its shelf) is on screen underneath
-    const t0 = performance.now();
-    await new Promise((r) => { const check = () => (document.querySelector('[aria-label="your shelf"]') && location.pathname === '/') || performance.now() - t0 > 4000 ? r() : setTimeout(check, 30); check(); });
-    await new Promise((r) => setTimeout(r, 120));
-  });
+  };
+  const save = () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // playing: the cover itself gets carried to the shelf (home picks up the flight from where the cover sits now)
+    if (draft.status === 'playing' && coverRef.current && !reduce) {
+      record();
+      const r = coverRef.current.getBoundingClientRect();
+      try { sessionStorage.setItem('backloggd:fly', JSON.stringify({ id: draft.gameId, src: coverRef.current.currentSrc || coverRef.current.src,
+        rect: { x: r.left, y: Math.max(r.top, 96), w: r.width, h: r.height }, at: Date.now() })); } catch {}
+      setLeaving(true);
+      setTimeout(() => router.push(`/?saved=${draft.gameId}&status=${draft.status}&fly=1`), 420);
+      return;
+    }
+    loading(async () => {
+      record();
+      router.push(`/?saved=${draft.gameId}&status=${draft.status}`);
+      // keep the green panel down until home (and its shelf) is on screen underneath
+      const t0 = performance.now();
+      await new Promise((r) => { const check = () => (document.querySelector('[aria-label="your shelf"]') && location.pathname === '/') || performance.now() - t0 > 4000 ? r() : setTimeout(check, 30); check(); });
+      await new Promise((r) => setTimeout(r, 120));
+    });
+  };
   const stars = Math.floor(draft.rating ?? 0), half = (draft.rating ?? 0) % 1 !== 0;
 
   return (
     <>
-      <main className={`page ${styles.page}`} data-editor>
+      <main className={`page ${styles.page} ${leaving ? styles.leaving : ''}`} data-editor>
         <div className={styles.top}>
           <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
           <p className={`t-note-semi-bold-16 ${styles.meta}`}>
@@ -114,11 +132,11 @@ export default function Journal() {
 
         <div className={styles.body}>
           <aside className={styles.sidebar}>
-            <img src={game.cover} alt={game.title} className={styles.cover} />
+            <img ref={coverRef} src={game.cover} alt={game.title} className={styles.cover} />
             <div className={styles.genres}>{game.genres.map((g) => <Icon key={g} name={`genre-${g}`} size={48} label={g} />)}</div>
             <p className={styles.gameTitle}><span className="t-title-semi-bold-28">{game.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{game.year ?? ''}</span></p>
             <dl className={styles.summary}>
-              <div className={styles.summaryHead}><p className={`t-note-semi-bold-12 ${styles.muted}`}>carried over from quick log</p><button className={styles.editBtn} aria-label="edit in quick log" onClick={backToLog}><Icon name="edit" size={36} /></button></div>
+              <div className={styles.summaryHead}><p className={`t-note-semi-bold-16 ${styles.muted}`}>carried over from quick log</p><button className={styles.editBtn} aria-label="edit in quick log" onClick={backToLog}><Icon name="edit" size={36} /></button></div>
               <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[draft.status]}`}>{draft.status}</dd></div>
               <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>
                 {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={22} />) : <span className="t-note-semi-bold-20">–</span>}

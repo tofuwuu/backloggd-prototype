@@ -123,6 +123,8 @@ export function HiddenGems({ data }) {
             <Tag key={g.title} href={href} className={`${styles.card} ${styles.gem}`}>
               <div className={styles.gemArt}>
                 <img src={g.art} alt="" />
+                {/* hover: the box art gives way to gameplay, panning slowly across the shot like a clip */}
+                {g.play && <img src={g.play} alt="" className={styles.gemPlay} />}
                 <span className={styles.gemChips}>{g.genres.map((x) => <Chip key={x} genre={x} />)}</span>
               </div>
               <div className={styles.gemInfo}>

@@ -1,7 +1,7 @@
 .menu { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-12); width: 236px; }
-.chips { display: flex; gap: var(--space-8); }
-.chip { padding: 4px 8px; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-light); }
-.chip:hover { background: var(--background-hover); }
+.chips { display: flex; gap: var(--space-12); }
+.chip { padding: 8px 12px; box-shadow: inset 0 0 0 1px var(--border-default); color: var(--text-light); }
+.chip:hover { box-shadow: inset 0 0 0 1px var(--brand-lavender); }
 .chip.on { background: var(--brand-lavender); color: var(--text-dark); box-shadow: none; }
 .chip.on:hover { background: var(--lavender-300); }
 .month { margin: 0; text-align: center; }
