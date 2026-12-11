@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ArrowSlide from '../ArrowSlide';
 import Icon from '../Icon';
 import GameCard from '../GameCard';
@@ -110,12 +110,24 @@ export function GenreRow({ data }) {
   );
 }
 
-// carousel/hidden-gems: card/featured-game
+// carousel/hidden-gems: card/featured-game, four to a view; the arrows page through the rest
 export function HiddenGems({ data }) {
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: data.items.length <= 4 });
+  const update = () => { const t = track.current; if (!t) return; setEdge({ start: t.scrollLeft < 4, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 4 }); };
+  useEffect(() => { update(); }, []);
+  const page = (dir) => { const t = track.current; const card = t.firstElementChild; const step = card ? card.getBoundingClientRect().width + 24 : t.clientWidth; t.scrollBy({ left: dir * step, behavior: 'smooth' }); };
   return (
     <section className={styles.section}>
-      <Head title={data.title} />
-      <div className={styles.grid3}>
+      <div className={styles.head}>
+        <h2 className="t-title-semi-bold-24">{data.title}</h2>
+        <div className={styles.headActions}>
+          <button className={styles.pager} onClick={() => page(-1)} disabled={edge.start} aria-label="previous hidden gems"><Icon name="arrow-left" size={24} /></button>
+          <button className={styles.pager} onClick={() => page(1)} disabled={edge.end} aria-label="more hidden gems"><Icon name="arrow-right" size={24} /></button>
+          <a href="#" className={`t-title-semi-bold-underline-24 ${styles.seeAll}`} onClick={(e) => e.preventDefault()}>see all</a>
+        </div>
+      </div>
+      <div ref={track} className={styles.gemTrack} onScroll={update}>
         {data.items.map((g) => {
           const href = gameLink(g.id);
           const Tag = href ? Link : 'article';
@@ -128,14 +140,12 @@ export function HiddenGems({ data }) {
                 <span className={styles.gemChips}>{g.genres.map((x) => <Chip key={x} genre={x} />)}</span>
               </div>
               <div className={styles.gemInfo}>
-                <div className={styles.between}>
-                  <div className={styles.stack10}>
-                    <span className="t-title-semi-bold-36">{g.title}</span>
-                    <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
-                  </div>
-                  <span className={styles.rating}><Stars rating={g.rating} tone="green" /><span className="t-note-semi-bold-12">{g.rating} ({g.count})</span></span>
+                <div className={styles.stack10}>
+                  <span className="t-title-semi-bold-28">{g.title}</span>
+                  <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
                 </div>
-                <p className="t-body-regular-18">{g.about}</p>
+                <span className={styles.rating}><Stars rating={g.rating} tone="green" /><span className="t-note-semi-bold-12">{g.rating}{g.count ? ` (${g.count})` : ''}</span></span>
+                <p className={`t-body-regular-18 ${styles.gemAbout}`}>{g.about}</p>
               </div>
             </Tag>
           );

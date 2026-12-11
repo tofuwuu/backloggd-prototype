@@ -1,5 +1,6 @@
 'use client';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { useApp } from '@/components/AppState';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import LogButton from '@/components/LogButton';
@@ -32,9 +33,8 @@ export default function Home() {
     const q = new URLSearchParams(window.location.search);
     if (q.get('saved')) {
       const g = getGame(q.get('saved'));
-      if (g && q.get('fly')) { // the cover was carried over from the editor: it flies straight onto the shelf
-        let fly = null; try { fly = JSON.parse(sessionStorage.getItem('backloggd:fly')); sessionStorage.removeItem('backloggd:fly'); } catch {}
-        onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', fly && fly.id === g.id ? fly : null);
+      if (g && q.get('fly')) { // straight from the editor: the game slides onto the shelf
+        onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', true);
       } else if (g) { // wait for the loading panel to slide away, then the game drops onto the shelf
         let done = false; const land = () => { if (done) return; done = true; setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 80); };
         window.addEventListener('backloggd:revealed', land, { once: true }); setTimeout(land, 1600);
@@ -50,9 +50,16 @@ export default function Home() {
   }, []);
 
   // "log game": the game drops onto the front of your shelf
+  const { removeLatestEntry } = useApp();
+  const shelfRef = useRef(shelf); shelfRef.current = shelf;
+  const toastTimer = useRef(null);
+  const showToast = (t, ms = 2600) => { clearTimeout(toastTimer.current); setToast(t); toastTimer.current = setTimeout(() => setToast(null), ms); };
+
   const onLogged = (game, log, verb = 'logged', fly = null) => {
     // playing → it lands at the front of the shelf; any other status takes it off the shelf
     const playing = log.status === 'playing';
+    const before = shelfRef.current;
+    const wasOn = before.some((x) => x.id === game.id);
     // already on the shelf: it stays in its spot (the ring turns to it); new: it joins at the front. Nothing else moves.
     // it always holds 10: a new game bumps the least recently played; a game that leaves is replaced by another you're playing
     setShelf((s) => {
@@ -68,8 +75,15 @@ export default function Home() {
       return [entry, ...s.filter((x) => s.length < SHELF_SIZE || x !== oldest)];
     });
     setJustAdded(playing ? { id: game.id, at: Date.now(), fly } : null);
-    const showToast = () => { setToast(`${verb} · ${game.title} · ${log.status}`); setTimeout(() => setToast(null), 2600); };
-    if (fly) setTimeout(showToast, 1250); else showToast(); // a flying cover gets its toast once it has landed
+    // say where the game went, and offer an undo (puts the shelf back, and drops the entry if one was saved)
+    const where = !playing && wasOn ? ' · moved off your shelf' : '';
+    const undo = () => {
+      setShelf(before); setJustAdded(null);
+      if (verb === 'entry saved') removeLatestEntry(game.id);
+      showToast({ text: `undone · ${game.title}` }, 1800);
+    };
+    const t = { text: `${verb} · ${game.title} · ${log.status}${where}`, undo };
+    if (fly) setTimeout(() => showToast(t, 5000), 800); else showToast(t, 5000); // straight from the editor: the toast waits for the card to settle
   };
 
   const render = (key) => {
@@ -103,7 +117,8 @@ export default function Home() {
 
       <LogButton open={logging} onClick={() => { if (logging) { setLogging(false); setReopen(null); } else setLogging(true); }} />
       {logging && <LogEntryModal key={reopen?.gameId || 'new'} draft={reopen} onClose={() => { setLogging(false); setReopen(null); }} onLogged={onLogged} />}
-      {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast}</p>}
+      {toast && <p role="status" className={`t-note-semi-bold-16 ${styles.toast}`}>{toast.text}
+        {toast.undo && <button className={styles.undo} onClick={toast.undo}>undo</button>}</p>}
     </>
   );
 }

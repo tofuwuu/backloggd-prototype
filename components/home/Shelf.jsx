@@ -36,28 +36,6 @@ const wrap = (d, n) => { let x = ((d % n) + n) % n; if (x >= n / 2) x -= n; retu
 
 // "your shelf": a turning ring of the games you're playing. It auto-advances; drag or flick it (or scroll
 // sideways, or use the arrow keys) to spin it, click a side card to bring it forward, click the front card to log it.
-// save entry → the cover you were writing next to is lifted off the editor and carried onto the shelf:
-// it rises, arcs over, and drops into its slot with a small squash, then the real card takes over.
-function flyCover(fly, to, done) {
-  const from = fly.rect;
-  const el = document.createElement('img');
-  el.src = fly.src; el.alt = '';
-  Object.assign(el.style, { position: 'fixed', left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`,
-    objectFit: 'cover', zIndex: 60, pointerEvents: 'none', transformOrigin: '0 0', willChange: 'transform' });
-  document.body.appendChild(el);
-  const sx = from.w / to.width, sy = from.h / to.height;
-  const dx = from.x - to.left, dy = from.y - to.top;
-  const glow = '0 0 0 1px var(--brand-lavender), 0 24px 60px rgb(208 173 249 / 0.5)';
-  const a = el.animate([
-    { transform: `translate(${dx}px, ${dy - 10}px) scale(${sx * 1.04}, ${sy * 1.04})`, boxShadow: glow },
-    { transform: `translate(${dx * 0.45}px, ${Math.min(dy, 0) - 90}px) scale(${(sx + 1) / 2 * 1.06}) rotate(-5deg)`, boxShadow: glow, offset: 0.42 },
-    { transform: 'translate(0, 6px) scale(1.02, 0.97) rotate(1deg)', boxShadow: glow, offset: 0.82 },
-    { transform: 'translate(0, -2px) scale(0.99, 1.01)', offset: 0.92 },
-    { transform: 'none', boxShadow: '0 0 0 0 transparent' },
-  ], { duration: 1100, easing: 'cubic-bezier(0.45, 0, 0.2, 1)', fill: 'forwards' });
-  a.finished.then(() => { done(); requestAnimationFrame(() => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished.then(() => el.remove())); });
-}
-
 export default function Shelf({ items, start = 0, justAdded, onLog }) {
   const n = items.length;
   const [pos, setPos] = useState(start);      // fractional: which card is at the front
@@ -76,8 +54,6 @@ export default function Shelf({ items, start = 0, justAdded, onLog }) {
   // a logged game: turn the ring to it, then it settles in with the arrive bounce once it's at the front
   const [landing, setLanding] = useState(null);
   const itemsRef = useRef(items); itemsRef.current = items;
-  const [hidden, setHidden] = useState(null);   // the slot a flying cover is headed for stays empty until it lands
-  const [stamped, setStamped] = useState(null);  // "shelved" stamp on the card that just landed
   useEffect(() => {
     if (!justAdded) return;
     const i = itemsRef.current.findIndex((x) => x.game.id === justAdded.id);
@@ -85,19 +61,10 @@ export default function Shelf({ items, start = 0, justAdded, onLog }) {
     setPaused(true);
     const timers = [];
     if (justAdded.fly) {
-      // put the game at the front straight away (no turn), then carry the editor's cover into its slot
-      setHeld(true); setPos(i); setHidden(justAdded.id);
-      timers.push(setTimeout(() => {
-        setHeld(false);
-        const card = stage.current?.querySelector(`[data-shelf-id="${justAdded.id}"] button`);
-        if (!card) { setHidden(null); return; }
-        const done = () => {
-          setHidden(null); setLanding(justAdded.id); setStamped(justAdded.id);
-          timers.push(setTimeout(() => setLanding(null), 700));
-          timers.push(setTimeout(() => { setStamped(null); setPaused(false); }, 2200));
-        };
-        flyCover(justAdded.fly, card.getBoundingClientRect(), done);
-      }, 90));
+      // from the editor: the game is placed at the front straight away (no turn) and its cover slides down into the slot
+      setHeld(true); setPos(i); setLanding(justAdded.id);
+      timers.push(setTimeout(() => setHeld(false), 60));
+      timers.push(setTimeout(() => { setLanding(null); setPaused(false); }, 1000));
       return () => timers.forEach(clearTimeout);
     }
     const turns = Math.abs(wrap(i - posRef.current, itemsRef.current.length)) > 0.5;
@@ -183,9 +150,8 @@ export default function Shelf({ items, start = 0, justAdded, onLog }) {
             const front = Math.abs(d) < 0.5;
             return (
               <div key={it.game.id} data-shelf-id={it.game.id}
-                className={`${styles.slot} ${it.game.id === landing ? (justAdded?.fly ? styles.thunk : styles.arrive) : ''} ${it.game.id === hidden ? styles.waiting : ''}`}
+                className={`${styles.slot} ${it.game.id === landing ? styles.arrive : ''}`}
                 style={place(d)} aria-hidden={Math.abs(d) > 2.5}>
-                {it.game.id === stamped && <span className={`t-note-bold-24 ${styles.stamp}`} aria-hidden="true">shelved</span>}
                 <ShelfCard it={it} p={played(it.lastPlayed, it.added)} front={front} live={front && !held}
                   onPick={() => goTo(i)} onLog={() => { setPaused(true); onLog?.(it.game); }} />
               </div>
@@ -226,7 +192,8 @@ function ShelfCard({ it, p, front, live, onPick, onLog }) {
         <span className={`${styles.status} ${styles[status]}`}>{status}</span>
         <span className={styles.name}>{game.title}</span>
       </span>
-      <span className={styles.go}><Icon name="arrow-right" size={40} /></span>
+      {/* front card: hovering spells out what a click does */}
+      <span className={styles.go}>{front && <span className={styles.goLabel}>log a session</span>}<span className={styles.goIcon}><Icon name="arrow-right" size={40} /></span></span>
     </>
   );
   return front

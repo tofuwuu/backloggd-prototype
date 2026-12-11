@@ -164,7 +164,8 @@
      "arcade",
      "combat"
     ],
-    "art": "/home/gem-cuphead-cover.jpg", "play": "/home/gem-cuphead-play.jpg"
+    "art": "/home/gem-cuphead-cover.jpg",
+    "play": "/home/gem-cuphead-play.jpg"
    },
    {
     "title": "celeste",
@@ -177,7 +178,8 @@
      "arcade",
      "adventure"
     ],
-    "art": "/home/gem-celeste-cover.jpg", "play": "/home/gem-celeste-play.jpg"
+    "art": "/home/gem-celeste-cover.jpg",
+    "play": "/home/gem-celeste-play.jpg"
    },
    {
     "title": "hades",
@@ -191,7 +193,36 @@
      "arcade",
      "combat"
     ],
-    "art": "/home/gem-hades-cover.jpg", "play": "/home/gem-hades-play.jpg"
+    "art": "/home/gem-hades-cover.jpg",
+    "play": "/home/gem-hades-play.jpg"
+   },
+   {
+    "title": "katana zero",
+    "id": "katana-zero",
+    "by": "Askiisoft",
+    "year": 2019,
+    "rating": 4.3,
+    "about": "A stylish neo-noir action platformer where every hit is lethal, for you and for enemies. Plan each room, slice through it, and if it goes wrong, rewind and try again as part of the story.",
+    "genres": [
+     "arcade",
+     "combat"
+    ],
+    "art": "/home/gem-katana-zero-cover.jpg",
+    "play": "/home/gem-katana-zero-play.jpg"
+   },
+   {
+    "title": "vampire survivors",
+    "id": "vampire-survivors",
+    "by": "poncle",
+    "year": 2022,
+    "rating": 4.1,
+    "about": "Survive 30-minute waves of monsters with weapons that fire on their own. Stack upgrades and evolutions into absurd, screen-filling builds, and unlock more characters with every run.",
+    "genres": [
+     "arcade",
+     "combat"
+    ],
+    "art": "/home/gem-vampire-survivors-cover.jpg",
+    "play": "/home/gem-vampire-survivors-play.jpg"
    }
   ]
  },

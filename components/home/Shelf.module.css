@@ -52,8 +52,14 @@
 .playing { --c: var(--status-playing); } .completed { --c: var(--status-completed); } .shelved { --c: var(--status-shelved); }
 .abandoned { --c: var(--status-abandoned); } .wishlist { --c: var(--status-wishlist); } .backlog { --c: var(--status-backlog); }
 .name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); font-size: calc(32px * var(--s)); line-height: calc(26px * var(--s)); text-transform: lowercase; }
-.go { position: absolute; right: 0; bottom: 0; width: calc(64px * var(--s)); height: calc(64px * var(--s)); display: grid; place-items: center; background: var(--genre-arcade); color: var(--text-dark); }
-.go svg { width: 100%; height: 100%; }
+.go { position: absolute; right: 0; bottom: 0; height: calc(64px * var(--s)); display: flex; align-items: center; background: var(--genre-arcade); color: var(--text-dark); }
+/* the hint sits just above the arrow box so it never covers the game's name */
+.goIcon { width: calc(64px * var(--s)); height: calc(64px * var(--s)); display: grid; place-items: center; flex: none; }
+.goIcon svg { width: 100%; height: 100%; }
+.goLabel { position: absolute; right: 0; bottom: 100%; white-space: nowrap; padding: calc(10px * var(--s)) calc(12px * var(--s));
+  background: var(--genre-arcade); color: var(--text-dark); font-family: var(--font-mono); font-weight: 600; font-size: calc(22px * var(--s)); line-height: 1;
+  opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); pointer-events: none; }
+.front:hover .goLabel, .front:focus-visible .goLabel { opacity: 1; transform: none; }
 
 .pause {
   position: absolute; left: 34px; bottom: 34px; z-index: 5; width: 48px; height: 48px; border-radius: var(--radius-full);
@@ -63,32 +69,11 @@
 .pause:hover { background: var(--lavender-200); box-shadow: 0 0 10px 2px var(--brand-lavender); }
 
 /* a game you just logged drops onto the shelf */
-.arrive .card { animation: arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.arrive .card { animation: arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* a logged game enters from the top of the shelf and settles into its slot: one smooth ease, no bounce */
 @keyframes arrive {
-  0% { opacity: 0; transform: translateY(-96px) scale(0.92); }
-  55% { opacity: 1; transform: translateY(6px) scale(1.01); box-shadow: 0 0 32px var(--brand-lavender); }
-  78% { transform: translateY(-2px); }
-  100% { transform: none; box-shadow: 0 0 0 transparent; }
+  0% { opacity: 0; transform: translateY(-120%); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } .arrive .card { animation: none; } .front { transform: none; } }
-
-/* save entry → the cover flies in from the editor (see flyCover): its slot waits empty, then lands with a thunk + "shelved" stamp */
-.waiting .card { opacity: 0; }
-.thunk .card { animation: thunk 600ms cubic-bezier(0.22, 1, 0.36, 1); }
-@keyframes thunk {
-  0% { box-shadow: 0 0 0 1px var(--brand-lavender), 0 0 48px 8px rgb(208 173 249 / 0.7); }
-  100% { box-shadow: 0 0 0 0 transparent; }
-}
-.stamp {
-  position: absolute; top: 44%; left: 50%; z-index: 3; padding: 12px 18px; pointer-events: none;
-  background: var(--brand-lavender); color: var(--text-dark); box-shadow: 0 0 24px rgb(208 173 249 / 0.6);
-  animation: stamp 2200ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes stamp {
-  0% { opacity: 0; transform: translateX(-50%) rotate(-8deg) scale(1.8); }
-  14% { opacity: 1; transform: translateX(-50%) rotate(-8deg) scale(0.94); }
-  22% { transform: translateX(-50%) rotate(-8deg) scale(1); }
-  80% { opacity: 1; transform: translateX(-50%) rotate(-8deg) scale(1); }
-  100% { opacity: 0; transform: translateX(-50%) translateY(-12px) rotate(-8deg) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .stamp, .thunk .card { animation: none; } }

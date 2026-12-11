@@ -6,7 +6,10 @@ import Button from '@/components/Button';
 import Toolbar from '@/components/Toolbar';
 import Dropdown from '@/components/inputs/Dropdown';
 import Dropzone from '@/components/inputs/Dropzone';
-import { getGame } from '@/lib/data';
+import StatusGroup from '@/components/inputs/StatusGroup';
+import Rating from '@/components/inputs/Rating';
+import { platformName } from '@/lib/titleCase';
+import { getGame, options } from '@/lib/data';
 import { labelToDate, shortDate } from '@/lib/today';
 import { useApp } from '@/components/AppState';
 import { entryScript } from '@/lib/entryScripts';
@@ -43,8 +46,7 @@ export default function Journal() {
   const [media, setMedia] = useState([]);
   const [saved, setSaved] = useState('draft saved');
   const body = useRef(null);
-  const coverRef = useRef(null);
-  const [leaving, setLeaving] = useState(false); // save → the page clears and the cover lifts, ready to fly to the shelf
+  const [leaving, setLeaving] = useState(false); // save → the page clears and the cover lifts, before home shelves the game
 
   useEffect(() => {
     let d = null;
@@ -78,6 +80,7 @@ export default function Journal() {
 
   if (!draft) return null;
   const setPrivacy = (privacy) => setDraft((d) => ({ ...d, privacy }));
+  const setField = (k) => (v) => setDraft((d) => ({ ...d, [k]: v }));
 
   const backToLog = () => {
     sessionStorage.setItem('backloggd:draft', JSON.stringify(draft));
@@ -92,14 +95,11 @@ export default function Journal() {
   };
   const save = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // playing: the cover itself gets carried to the shelf (home picks up the flight from where the cover sits now)
-    if (draft.status === 'playing' && coverRef.current && !reduce) {
+    // playing: the page clears and home slides the game down onto the shelf (no loading panel in between)
+    if (draft.status === 'playing' && !reduce) {
       record();
-      const r = coverRef.current.getBoundingClientRect();
-      try { sessionStorage.setItem('backloggd:fly', JSON.stringify({ id: draft.gameId, src: coverRef.current.currentSrc || coverRef.current.src,
-        rect: { x: r.left, y: Math.max(r.top, 96), w: r.width, h: r.height }, at: Date.now() })); } catch {}
       setLeaving(true);
-      setTimeout(() => router.push(`/?saved=${draft.gameId}&status=${draft.status}&fly=1`), 420);
+      setTimeout(() => router.push(`/?saved=${draft.gameId}&status=${draft.status}&fly=1`), 300);
       return;
     }
     loading(async () => {
@@ -111,7 +111,6 @@ export default function Journal() {
       await new Promise((r) => setTimeout(r, 120));
     });
   };
-  const stars = Math.floor(draft.rating ?? 0), half = (draft.rating ?? 0) % 1 !== 0;
 
   return (
     <>
@@ -132,17 +131,20 @@ export default function Journal() {
 
         <div className={styles.body}>
           <aside className={styles.sidebar}>
-            <img ref={coverRef} src={game.cover} alt={game.title} className={styles.cover} />
+            <img src={game.cover} alt={game.title} className={styles.cover} />
             <div className={styles.genres}>{game.genres.map((g) => <Icon key={g} name={`genre-${g}`} size={48} label={g} />)}</div>
             <p className={styles.gameTitle}><span className="t-title-semi-bold-28">{game.title}</span><span className={`t-note-semi-bold-16 ${styles.muted}`}>{game.year ?? ''}</span></p>
+            {/* what you picked in the quick log, editable right here (no trip back needed) */}
             <dl className={styles.summary}>
-              <div className={styles.summaryHead}><p className={`t-note-semi-bold-16 ${styles.muted}`}>carried over from quick log</p><button className={styles.editBtn} aria-label="edit in quick log" onClick={backToLog}><Icon name="edit" size={36} /></button></div>
-              <div><dt className="t-title-semi-bold-20">status:</dt><dd className={`t-note-semi-bold-16 ${styles.status} ${styles[draft.status]}`}>{draft.status}</dd></div>
-              <div><dt className="t-title-semi-bold-20">rating:</dt><dd className={styles.stars}>
-                {draft.rating ? [0, 1, 2, 3, 4].map((i) => <Icon key={i} name={i < stars ? 'star-full' : i === stars && half ? 'star-half' : 'star-empty'} size={22} />) : <span className="t-note-semi-bold-20">–</span>}
-              </dd></div>
-              <div><dt className="t-title-semi-bold-20">platform:</dt><dd className="t-note-semi-bold-20">{draft.platform ?? '–'}</dd></div>
-              <div><dt className="t-title-semi-bold-20">duration:</dt><dd className="t-note-semi-bold-20">{draft.hours ? `${draft.hours} ${String(draft.hours) === "1" ? "hour" : "hours"}` : '–'}</dd></div>
+              <p className={`t-note-semi-bold-16 ${styles.muted}`}>from your quick log</p>
+              <div className={styles.stackRow}><dt className="t-title-semi-bold-20">status:</dt>
+                <dd><StatusGroup options={options.logStatuses} value={draft.status} onChange={setField('status')} /></dd></div>
+              <div><dt className="t-title-semi-bold-20">rating:</dt><dd><Rating value={draft.rating} onChange={setField('rating')} size={22} /></dd></div>
+              <div><dt className="t-title-semi-bold-20">platform:</dt><dd>
+                <Dropdown label="platform" format={platformName} value={draft.platform} options={options.platforms} onChange={setField('platform')} /></dd></div>
+              <div><dt className="t-title-semi-bold-20">duration:</dt><dd>
+                <Dropdown label="hours" value={draft.hours} placeholder="–" options={options.hours} onChange={setField('hours')} scroll
+                  format={(h) => (h && h !== '–' ? `${h} ${String(h) === '1' ? 'hour' : 'hours'}` : '–')} /></dd></div>
             </dl>
           </aside>
 

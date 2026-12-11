@@ -19,6 +19,8 @@ export function AppState({ children }) {
     resetAi: () => { setChat([]); setStep('start'); },
     entries,
     addEntry: (e) => setEntries((x) => [{ ...e, id: `new-${Date.now()}`, log: Math.max(...x.map((y) => y.log)) + 1 }, ...x]),
+    // undo for "entry saved": drops the newest entry you wrote for that game this session
+    removeLatestEntry: (gameId) => setEntries((x) => { const i = x.findIndex((y) => String(y.id).startsWith('new-') && y.gameId === gameId); return i < 0 ? x : [...x.slice(0, i), ...x.slice(i + 1)]; }),
   };
   const [flash, setFlash] = useState(false);
   const router = useRouter();
