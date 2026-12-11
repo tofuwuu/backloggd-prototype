@@ -119,7 +119,7 @@ function Welcome({ onNext }) {
           <Field label="password">
             <span className={styles.pw}>
               <input className={`t-body-regular-18 ${styles.input}`} type={show ? 'text' : 'password'} autoComplete="off" {...demoFill(password, setPassword, DEMO.password)} />
-              <button type="button" className={`${styles.eye} ${show ? styles.eyeOn : ''}`} onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? 'hide password' : 'show password'}><Icon name="eye" size={24} /></button>
+              <button type="button" className={`${styles.eye} ${show ? styles.eyeOn : ''}`} onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? 'hide password' : 'show password'}><Icon name={show ? 'eye-off' : 'eye'} size={24} /></button>
             </span>
           </Field>
           <div className={styles.full}><Button type="submit" size="lg" iconRight="arrow-right">sign up</Button></div>
@@ -127,7 +127,7 @@ function Welcome({ onNext }) {
         </form>
         <p className={`t-note-semi-bold-12 ${styles.terms}`}>by clicking “sign up”, you agree to our <a className={styles.u}>Terms of Service</a> and <a className={styles.u}>Privacy Policy</a>.</p>
       </section>
-      <div className={styles.collage} aria-hidden="true"><img src="/onboarding/collage.jpg" alt="" /></div>
+      <div className={styles.collage} aria-hidden="true"><video ref={(v) => { if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause(); }} src="/onboarding/collage.mp4" poster="/onboarding/collage-poster.jpg" autoPlay muted loop playsInline preload="auto" /></div>
     </div>
   );
 }

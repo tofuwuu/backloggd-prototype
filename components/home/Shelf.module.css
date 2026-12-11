@@ -14,6 +14,12 @@
 .empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--text-light-tertiary); }
 .title, .count { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: var(--text-light); z-index: 5; }
 .title { top: 30px; animation: titleIn 260ms var(--ease) both; }
+/* the dark top band sits over the cards, so a game arriving from above slides in underneath the title
+   instead of across it; it fades out just above where the cards rest, so settled cards are untouched */
+.stage::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 72px; z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg, #0a080d 0%, #0a080d 62%, rgba(10, 8, 13, 0) 100%);
+}
 @keyframes titleIn { from { opacity: 0; transform: translateY(4px); } }
 .count { bottom: 22px; }
 
