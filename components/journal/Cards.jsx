@@ -47,7 +47,7 @@ export function BigEntry({ entry, game, href }) {
       <span className={styles.bigText}>
         <span className={`t-note-semi-bold-16 ${styles.status} ${styles[entry.status]}`}>{entry.status}</span>
         <span className={styles.bigBody}>
-          <span className={`t-title-semi-bold-36 ${styles.clamp2}`}>{entry.title}</span>
+          <span className={`t-title-semi-bold-24 ${styles.line1}`}>{entry.title}</span>
           <span className={`${styles.body18} ${styles.clamp3}`}>{entry.body}</span>
         </span>
       </span>

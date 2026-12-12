@@ -35,7 +35,7 @@
 .clamp3.body18 { margin-block: -3.6px -4px; }
 
 /* card/entry 398×391 */
-.big { display: flex; flex-direction: column; height: 391px; background: var(--background-raised); }
+.big { display: flex; flex-direction: column; align-self: start; padding-bottom: 20px; background: var(--background-raised); } /* hugs its content */
 .bigArt { position: relative; height: 207px; flex: none; }
 .bigArt img { width: 100%; height: 100%; object-fit: cover; }
 .bigTop { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; }
@@ -45,9 +45,10 @@
 .bigStars { display: flex; padding: 2px; background: var(--background-raised); }
 .bigStars > span { gap: 2px; }
 /* figma card/entry: status overlaps the art by 16, then 16 / title 36/38 / 20 / excerpt 18/20 */
-.bigText { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 0 16px; margin-top: -16px; position: relative; }
+.bigText { display: flex; flex-direction: column; gap: 16px; padding: 0 16px; margin-top: -16px; position: relative; }
 .bigBody { display: flex; flex-direction: column; gap: 20px; }
-.bigBody .clamp2 { line-height: 38px; margin-block: -6.2px -7px; }
+/* one line, cut with an ellipsis */
+.line1 { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-box: none; line-height: 30px; margin-block: -4px; }
 
 /* album tiles */
 .wide { display: block; height: 266px; overflow: hidden; }
