@@ -33,6 +33,7 @@ const LATELY = {
   'nova.sav': ['logged', 'elden-ring', '/home/clip-elden-ring.jpg', 'play-line', 'playing'],
 };
 const NAMES = { celeste: 'Celeste', 'wuthering-waves': 'Wuthering Waves' };
+const YEARS = { celeste: 2018, 'wuthering-waves': 2024 };
 
 // someone arriving here without going through onboarding gets a typical new account
 const FALLBACK = {
@@ -45,6 +46,11 @@ const FALLBACK = {
 // the games they're playing, the genres they like and the people they followed — plus a short checklist.
 export default function Welcome() {
   const [me, setMe] = useState(null);
+  // the setup banner can be dismissed; it stays gone for this browser tab (sessionStorage), so a fresh demo brings it back
+  const [setupHidden, setSetupHidden] = useState(false);
+  const [setupLeaving, setSetupLeaving] = useState(false);
+  useEffect(() => { try { if (sessionStorage.getItem('backloggd.setupHidden') === '1') setSetupHidden(true); } catch {} }, []);
+  const dismissSetup = () => { setSetupLeaving(true); try { sessionStorage.setItem('backloggd.setupHidden', '1'); } catch {} setTimeout(() => setSetupHidden(true), 420); };
   const [shelf, setShelf] = useState([]);
   const [following, setFollowing] = useState([]);
   const [logged, setLogged] = useState(false);
@@ -97,7 +103,7 @@ export default function Welcome() {
     items: following.filter((u) => LATELY[u]).slice(0, 4).map((user) => {
       const [action, id, art, badge, badgeColor] = LATELY[user];
       const g = catalogGame(id);
-      return { user, avatar: avatarFor(user), action, game: g ? titleCase(g.title) : NAMES[id], gameId: getGame(id) ? id : undefined, art, date: ACT_DATE, badge, badgeColor };
+      return { user, avatar: avatarFor(user), action, game: g ? titleCase(g.title) : NAMES[id], year: g?.year ?? getGame(id)?.year ?? YEARS[id], gameId: getGame(id) ? id : undefined, art, date: ACT_DATE, badge, badgeColor };
     }),
   };
   const suggestions = PEOPLE.filter((p) => !following.includes(p.user)).slice(0, 4);
@@ -115,10 +121,13 @@ export default function Welcome() {
     <>
       <Header />
       <main className={`page ${pageStyles.main}`}>
-        <section className={styles.checklist}>
+        {!setupHidden && <div className={`${styles.checkWrap} ${setupLeaving ? styles.checkLeaving : ''}`}><section className={styles.checklist}>
           <div className={styles.checkHead}>
             <h2 className="t-title-semi-bold-24">finish setting up</h2>
-            <p className={`t-note-semi-bold-16 ${styles.muted}`}>{doneCount} of {steps.length} done</p>
+            <div className={styles.checkMeta}>
+              <p className={`t-note-semi-bold-16 ${styles.muted}`}>{doneCount} of {steps.length} done</p>
+              <button className={styles.dismiss} onClick={dismissSetup} aria-label="dismiss finish setting up"><Icon name="close" size={24} /></button>
+            </div>
           </div>
           <span className={styles.progress}><span style={{ width: `${(doneCount / steps.length) * 100}%` }} /></span>
           <div className={styles.steps}>
@@ -131,7 +140,7 @@ export default function Welcome() {
               </button>
             ))}
           </div>
-        </section>
+        </section></div>}
 
         <Shelf items={shelf} start={0} justAdded={justAdded} onLog={(g) => { setDraft({ gameId: g.id }); setLogging(true); }} />
 

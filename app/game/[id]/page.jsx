@@ -1,4 +1,5 @@
 'use client';
+import { withYear } from '@/lib/withYear';
 import Link from 'next/link';
 import { use, useState, useRef, useEffect } from 'react';
 import Header from '@/components/Header';
@@ -158,7 +159,7 @@ export default function GamePage({ params }) {
                   <button className={styles.clipArt} aria-label={`play ${c.user}'s clip`}><img src={c.art} alt="" /><span className={styles.play}><Icon name="play" size={52} /></span></button>
                   <div className={styles.clipInfo}>
                     <div className={styles.between}><span className="t-title-semi-bold-24">{c.user}</span><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>{sentence(c.date)}</span></div>
-                    <p className={styles.line}><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>playing</span><span className="t-note-underline-12">{titleCase(g.title)}</span></p>
+                    <p className={styles.line}><span className={`t-note-semi-bold-12 ${styles.tertiary}`}>playing</span><span className="t-note-underline-12">{withYear(titleCase(g.title), g.year)}</span></p>
                     <Counts likes={c.likes} comments={c.comments} />
                   </div>
                 </article>

@@ -46,7 +46,6 @@ export default function Journal() {
   const [media, setMedia] = useState([]);
   const [saved, setSaved] = useState('draft saved');
   const body = useRef(null);
-  const [leaving, setLeaving] = useState(false); // save → the page clears and the cover lifts, before home shelves the game
 
   useEffect(() => {
     let d = null;
@@ -95,16 +94,11 @@ export default function Journal() {
   };
   const save = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // playing: the page clears and home slides the game down onto the shelf (no loading panel in between)
-    if (draft.status === 'playing' && !reduce) {
-      record();
-      setLeaving(true);
-      setTimeout(() => router.push(`/?saved=${draft.gameId}&status=${draft.status}&fly=1`), 300);
-      return;
-    }
+    // a full journal entry always gets the loading panel; for playing, the game then slides down onto the shelf
+    const fly = draft.status === 'playing' && !reduce;
     loading(async () => {
       record();
-      router.push(`/?saved=${draft.gameId}&status=${draft.status}`);
+      router.push(`/?saved=${draft.gameId}&status=${draft.status}${fly ? '&fly=1' : ''}`);
       // keep the green panel down until home (and its shelf) is on screen underneath
       const t0 = performance.now();
       await new Promise((r) => { const check = () => (document.querySelector('[aria-label="your shelf"]') && location.pathname === '/') || performance.now() - t0 > 4000 ? r() : setTimeout(check, 30); check(); });
@@ -114,7 +108,7 @@ export default function Journal() {
 
   return (
     <>
-      <main className={`page ${styles.page} ${leaving ? styles.leaving : ''}`} data-editor>
+      <main className={`page ${styles.page}`} data-editor>
         <div className={styles.top}>
           <Button variant="outline" size="lg" icon="collapse" onClick={backToLog}>back to quick log</Button>
           <p className={`t-note-semi-bold-16 ${styles.meta}`}>
