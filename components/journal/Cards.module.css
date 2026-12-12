@@ -56,7 +56,7 @@
 .wideLabel { position: absolute; left: 0; bottom: 0; padding: 10px; background: var(--neutral-dark-700); }
 .corner { position: absolute; right: 0; top: 0; padding: 10px; background: var(--neutral-dark-700); }
 .square { display: block; aspect-ratio: 1; overflow: hidden; }
-.squareLabel { position: absolute; left: 0; top: 0; padding: 10px; background: var(--neutral-light-50); color: var(--background-dark); }
+.squareLabel { position: absolute; left: 0; top: 0; padding: 10px; background: var(--neutral-dark-700); color: var(--text-light); }
 .newAlbum {
   aspect-ratio: 1; display: grid; place-items: center; color: var(--text-light);
   border: 2px dashed var(--text-light-secondary); transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
