@@ -9,7 +9,7 @@ import StatusGroup from '@/components/inputs/StatusGroup';
 import Rating from '@/components/inputs/Rating';
 import Dropdown from '@/components/inputs/Dropdown';
 import Field from '@/components/inputs/Field';
-import { avatarFor } from '@/lib/avatars';
+import { avatarFor, YOUR_PFPS } from '@/lib/avatars';
 import { POPULAR_ALL, TRENDING_ALL, STEAM_IMPORT, PEOPLE, catalogGame, searchCatalog } from '@/lib/onboarding';
 import { useLoading } from '@/components/Motion';
 import styles from './onboarding.module.css';
@@ -23,7 +23,7 @@ const STATUSES = ['playing', 'completed', 'backlog', 'shelved', 'abandoned'];
 const GENRES = ['adventure', 'combat', 'tactical', 'simulation', 'tabletop', 'arcade'];
 // genre buttons start dark, like the status chips' resting state (same palette steps)
 const GENRE_DIM = { adventure: ['--mint-700', '--mint-800'], combat: ['--red-800', '--red-900'], tactical: ['--orange-700', '--orange-800'], simulation: ['--blue-800', '--blue-900'], tabletop: ['--violet-800', '--violet-900'], arcade: ['--yellow-700', '--yellow-800'] };
-const PFPS = [1, 5, 13, 21, 26, 33].map((n) => `/avatars/pfp-${String(n).padStart(2, '0')}.jpg`);
+const PFPS = YOUR_PFPS;
 const DEMO = { email: 'player01@gmail.com', password: 'hornet4ever', username: 'player01', display: 'player01', bio: 'Soulslikes, cozy farm sims and anything with a good map. Currently losing to Hornet.' };
 // prototype shortcut: every field starts empty and fills with its demo text the moment it's clicked, so nobody has to type
 const demoFill = (value, set, demo) => ({ value, onChange: (e) => set(e.target.value), onFocus: () => { if (!value) set(demo); } });
