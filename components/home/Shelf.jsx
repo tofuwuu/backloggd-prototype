@@ -193,7 +193,7 @@ function ShelfCard({ it, p, front, live, onPick, onLog }) {
         <span className={styles.name}>{game.title}</span>
       </span>
       {/* front card: hovering spells out what a click does */}
-      <span className={styles.go}>{front && <span className={styles.goLabel}>log a session</span>}<span className={styles.goIcon}><Icon name="arrow-right" size={40} /></span></span>
+      <span className={styles.go}><span className={styles.goIcon}><Icon name="arrow-right" size={40} /></span></span>
     </>
   );
   return front
