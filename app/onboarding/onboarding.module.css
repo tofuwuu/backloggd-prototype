@@ -214,3 +214,6 @@
   .step, .gamesStep, .card, .pfp, .slotFilled, .shelfItem, .mixBar span, .rows > *, .favs img, .stat, .slotNext { animation: none; }
   .confetti { display: none; }
 }
+
+/* follow and following share one fixed box so the row never shifts when you toggle */
+.followBtn { width: 92px; flex: none; justify-content: center; }

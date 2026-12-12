@@ -413,7 +413,7 @@ function Friends({ following, setFollowing, onNext }) {
               <div key={p.user} className={styles.row}>
                 <img src={avatarFor(p.user)} alt="" className={styles.avatar} />
                 <span className={styles.rowText}><span className="t-title-semi-bold-24">{p.user}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves}</span></span>
-                <Button variant={on ? 'outline' : 'fill'} iconRight={on ? undefined : 'arrow-right'} aria-pressed={on} onClick={() => toggle(p.user)}>{on ? 'following' : 'follow'}</Button>
+                <Button className={styles.followBtn} hug={false} variant={on ? 'outline' : 'fill'} iconRight={on ? undefined : 'arrow-right'} aria-pressed={on} onClick={() => toggle(p.user)}>{on ? 'following' : 'follow'}</Button>
               </div>
             ); })}
           </div>}
