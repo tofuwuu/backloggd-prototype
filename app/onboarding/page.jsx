@@ -125,7 +125,7 @@ function Welcome({ onNext }) {
           <div className={styles.full}><Button type="submit" size="lg" iconRight="arrow-right">sign up</Button></div>
           <p className={`t-note-semi-bold-12 ${styles.center}`}>already have an account? <Link href="/" className={styles.u}>log in</Link></p>
         </form>
-        <p className={`t-note-semi-bold-12 ${styles.terms}`}>by clicking “sign up”, you agree to our <a className={styles.u}>Terms of Service</a> and <a className={styles.u}>Privacy Policy</a>.</p>
+        <p className={`t-note-semi-bold-12 ${styles.terms}`}>by clicking “sign up”, you agree to our <a className={styles.u}>terms of service</a> and <a className={styles.u}>privacy policy</a>.</p>
       </section>
       <div className={styles.collage} aria-hidden="true"><video ref={(v) => { if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause(); }} src="/onboarding/collage.mp4" poster="/onboarding/collage-poster.jpg" autoPlay muted loop playsInline preload="auto" /></div>
     </div>
@@ -159,7 +159,7 @@ function Profile({ profile, setProfile, onNext }) {
 
 /* 03 connect platforms */
 function Connect({ connected, setConnected, onImport, onManual }) {
-  const rows = [['steam', 'Games · hours · achievements'], ['playstation', 'Games · trophies · hours'], ['xbox', 'Games · achievements · hours'], ['nintendo', 'No library sync · pick games manually']];
+  const rows = [['steam', 'games · hours · achievements'], ['playstation', 'games · trophies · hours'], ['xbox', 'games · achievements · hours'], ['nintendo', 'no library sync · pick games manually']];
   const count = (connected.steam ? 214 : 0) + (connected.playstation ? 38 : 0) + (connected.xbox ? 12 : 0);
   return (
     <section className={styles.step} style={{ width: 1040 }}>
@@ -176,7 +176,7 @@ function Connect({ connected, setConnected, onImport, onManual }) {
           </div>
         ))}
       </div>
-      <p className={`t-note-semi-bold-12 ${styles.muted}`}>We only read your library. We never post for you.</p>
+      <p className={`t-note-semi-bold-12 ${styles.muted}`}>we only read your library. we never post for you.</p>
       <div className={styles.footer}>
         <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={onManual}>i'd rather pick games myself</button>
         <Button size="lg" iconRight="arrow-right" onClick={onImport} disabled={!count}>{count ? `import ${count} games` : 'connect a platform'}</Button>
@@ -257,12 +257,12 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
                 </button>
               ); })}
               {!results.length && <p className={`t-note-semi-bold-12 ${styles.muted}`}>No games match “{q}”.</p>}
-              <a className={`t-note-underline-12 ${styles.muted}`}>Can't find it? Request a game →</a>
+              <a className={`t-note-underline-12 ${styles.muted}`}>can't find it? request a game →</a>
             </div>
           )}
         </div>
         <div className={styles.filters}>
-          {['popular', 'trending'].map((t) => <button key={t} className={`t-note-semi-bold-12 ${styles.tab} ${tab === t ? styles.tabOn : ''}`} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+          {['popular', 'trending'].map((t) => <button key={t} className={`t-note-semi-bold-12 ${styles.tab} ${tab === t ? styles.tabOn : ''}`} onClick={() => setTab(t)}>{t}</button>)}
           <Dropdown label="genre" size="sm" value={genre} placeholder="genre" options={['all genres', ...GENRES]} onChange={(v) => setGenre(v === 'all genres' ? null : v)} />
         </div>
         <div className={`${styles.grid} ${q ? styles.dim : ''} ${auto ? styles.busy : ''}`}>
@@ -276,12 +276,12 @@ function Games({ shelf, toggle, add, imported, onNext, onSkip }) {
         </div>
         {list.length < all.length
           ? <span ref={sentinel} className={styles.sentinel} aria-hidden="true" />
-          : <p className={`t-note-semi-bold-12 ${styles.muted}`}>That's every cover for now. Search to find anything else.</p>}
+          : <p className={`t-note-semi-bold-12 ${styles.muted}`}>that's every cover for now. search to find anything else.</p>}
       </div>
       <aside className={styles.shelfPanel}>
         <div className={styles.between}><h2 className="t-title-semi-bold-24">your shelf</h2><span className={`t-note-semi-bold-12 ${styles.lav}`}>{n} {n === 1 ? 'game' : 'games'}</span></div>
         <span className={styles.meter}><span style={{ width: `${Math.min(100, (n / 8) * 100)}%` }} /></span>
-        <p className={`t-note-semi-bold-12 ${styles.muted}`}>{n < 3 ? `Pick ${3 - n} more to start your shelf.` : `Nice! ${n} games added. The more you add, the better your recommendations.`}</p>
+        <p className={`t-note-semi-bold-12 ${styles.muted}`}>{n < 3 ? `pick ${3 - n} more to start your shelf.` : `nice! ${n} games added. the more you add, the better your recommendations.`}</p>
         <ul className={styles.shelfList} ref={listRef}>
           {shelf.map((id) => { const g = catalogGame(id); return (
             <li key={id} className={styles.shelfItem}>
@@ -320,7 +320,7 @@ function Status({ shelf, statusOf, setStatus, setAll, rating, setRating, importe
         ); })}
         {!shelf.length && <p className={`t-body-regular-18 ${styles.muted}`}>Your shelf is empty. Go back to add a few games, or skip for now.</p>}
       </div>
-      <div className={styles.footer}><p className={`t-note-semi-bold-12 ${styles.muted}`}>You can change any of these later from your library.</p>
+      <div className={styles.footer}><p className={`t-note-semi-bold-12 ${styles.muted}`}>you can change any of these later from your library.</p>
         <Button size="lg" iconRight="arrow-right" onClick={onNext}>continue</Button></div>
     </section>
   );
@@ -412,13 +412,13 @@ function Friends({ following, setFollowing, onNext }) {
             {people.map((p) => { const on = following.includes(p.user); return (
               <div key={p.user} className={styles.row}>
                 <img src={avatarFor(p.user)} alt="" className={styles.avatar} />
-                <span className={styles.rowText}><span className="t-title-semi-bold-24">{p.user}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves.replace(/\b[a-z]/g, (c) => c.toUpperCase())}</span></span>
+                <span className={styles.rowText}><span className="t-title-semi-bold-24">{p.user}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{p.common} games in common · loves {p.loves}</span></span>
                 <Button variant={on ? 'outline' : 'fill'} iconRight={on ? undefined : 'arrow-right'} aria-pressed={on} onClick={() => toggle(p.user)}>{on ? 'following' : 'follow'}</Button>
               </div>
             ); })}
           </div>}
       <div className={styles.footer}>
-        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={() => setFollowing(PEOPLE.map((p) => p.user))}>Follow all {PEOPLE.length}</button>
+        <button className={`t-note-underline-12 ${styles.linkBtn}`} onClick={() => setFollowing(PEOPLE.map((p) => p.user))}>follow all {PEOPLE.length}</button>
         <Button size="lg" iconRight="arrow-right" onClick={onNext}>continue</Button>
       </div>
     </section>
@@ -471,7 +471,7 @@ function Done({ profile, shelf, statusOf, top5, following, onHome }) {
       <div className={styles.card}>
         <div className={styles.who}>
           {profile.pfp == null ? <span className={`${styles.whoPfp} ${styles.whoPfpEmpty}`}><Icon name="profile" size={36} /></span> : <img src={PFPS[profile.pfp]} alt="" className={styles.whoPfp} />}
-          <span className={styles.rowText}><span className="t-title-semi-bold-24">{profile.display || profile.username || 'your profile'}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{profile.username ? `@${profile.username} · ` : ''}Following {following.length}</span></span>
+          <span className={styles.rowText}><span className="t-title-semi-bold-24">{profile.display || profile.username || 'your profile'}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{profile.username ? `@${profile.username} · ` : ''}following {following.length}</span></span>
         </div>
         <div className={styles.stats}>
           {[[shelf.length, 'games'], [count('completed'), 'completed'], [count('playing'), 'playing'], [count('backlog'), 'in backlog']].map(([n, l]) => (
@@ -484,7 +484,7 @@ function Done({ profile, shelf, statusOf, top5, following, onHome }) {
           : <p className={`t-body-regular-18 ${styles.sub}`}>No favorites yet. Pick them anytime from your profile.</p>}
         {mix.length > 0 && <>
           <span className={styles.mixBar}>{mix.map(([g, p]) => <span key={g} style={{ width: `${p}%`, background: `var(--genre-${g})` }} />)}</span>
-          <p className={`t-note-semi-bold-12 ${styles.muted}`}>Genre mix · {mix.slice(0, 4).map(([g, p]) => `${g[0].toUpperCase() + g.slice(1)} ${p}%`).join(' · ')}</p>
+          <p className={`t-note-semi-bold-12 ${styles.muted}`}>genre mix · {mix.slice(0, 4).map(([g, p]) => `${g} ${p}%`).join(' · ')}</p>
         </>}
       </div>
       <div className={styles.right}><Button size="lg" iconRight="arrow-right" onClick={onHome}>start exploring</Button></div>

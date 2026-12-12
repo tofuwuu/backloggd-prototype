@@ -15,7 +15,7 @@ export const TOP5 = [
 export const STEPS = {
   backlog: {
     user: 'pick from my backlog',
-    thinking: 'Looking through the 124 games in your backlog…',
+    thinking: 'looking through the 124 games in your backlog…',
     ai: [
       { t: 'text', v: "Three from your backlog that fit what you've been playing. Hi-Fi Rush is the quickest, if you want something you can finish this week." },
       { t: 'list', v: [
@@ -23,7 +23,7 @@ export const STEPS = {
         { id: 'resident-evil-4', why: "You loved Resident Evil 2's pacing. This one leans more into action.", match: 85 },
         { id: 'prey', why: 'Strange powers and a station that rewards poking around, like the Oldest House.', match: 80 },
       ] },
-      { t: 'source', v: 'From your backlog · weighted by your top rated and recent logs' },
+      { t: 'source', v: 'from your backlog · weighted by your top rated and recent logs' },
     ],
     next: [{ label: 'find games like control resonant', go: 'start' }],
   },
@@ -34,11 +34,11 @@ export const STEPS = {
   },
   rating: {
     user: 'why is this rated a 4.2?',
-    thinking: 'Reading 7.1k ratings and 1.1k reviews of Control Resonant…',
+    thinking: 'reading 7.1k ratings and 1.1k reviews of Control Resonant…',
     ai: [
       { t: 'text', v: 'Most players rate it 4 or 5 stars. They love the switch to fast melee combat and how Manhattan folds and rearranges itself between fights.' },
       { t: 'text', v: "The lower scores mostly say the same two things: they miss the Service Weapon from Control, and the last few bosses spike in difficulty." },
-      { t: 'source', v: 'From 7.1k ratings · 1.1k written reviews · spoilers hidden' },
+      { t: 'source', v: 'from 7.1k ratings · 1.1k written reviews · spoilers hidden' },
     ],
     next: [{ label: 'similar games?', go: 'similar' }, { label: 'would i like this game?', go: 'likeit' }],
   },
@@ -49,11 +49,11 @@ export const STEPS = {
   },
   start: {
     user: 'find games like control resonant',
-    thinking: 'Matching Control Resonant against your top rated and 7.1k player logs…',
+    thinking: 'matching Control Resonant against your top rated and 7.1k player logs…',
     ai: [
       { t: 'text', v: 'Here are 5 games that play like Control Resonant. I weighted them toward fast, close-up combat, since you rated Elden Ring and Hollow Knight 5 stars.' },
       { t: 'list', v: TOP5 },
-      { t: 'source', v: 'From your logs + 7.1k players who logged Control Resonant' },
+      { t: 'source', v: 'from your logs + 7.1k players who logged Control Resonant' },
     ],
     next: [{ label: 'what are these about?', go: 'about' }, { label: 'which is shortest?', go: 'shortest' }],
   },
@@ -74,7 +74,7 @@ export const STEPS = {
         ['Hi-Fi Rush', 'Every attack lands on the beat in a fight against a robot corporation. ~10 hrs'],
         ['Prey', 'Use alien powers against the aliens on an overrun space station. ~16 hrs'],
       ] },
-      { t: 'source', v: 'Hours from player logs · summaries from game pages' },
+      { t: 'source', v: 'hours from player logs · summaries from game pages' },
     ],
     next: [{ label: 'i want the closest combat', go: 'pick' }, { label: 'i want the best story', go: 'story' }, { label: 'surprise me', go: 'pick' }],
   },
@@ -105,7 +105,7 @@ export const STEPS = {
     user: 'open the page',
     action: { navigate: '/game/devil-may-cry-5' },
     ai: [
-      { t: 'divider', v: 'Opened Devil May Cry 5' },
+      { t: 'divider', v: 'opened Devil May Cry 5' },
       { t: 'text', v: "Here's Devil May Cry 5. Scroll around, I'll stay here if you have questions." },
     ],
     // after a short wait (or reaching reviews) the ai offers the next step
@@ -128,7 +128,7 @@ export const STEPS = {
         ['tip', 'Players who replayed on a harder mode rated it highest'],
       ] },
       { t: 'text', v: 'Most people logged it as completed in 12–18 hours. 68% rated it 4 stars or more.' },
-      { t: 'source', v: 'Summarised from 2,340 player reviews · spoilers hidden' },
+      { t: 'source', v: 'summarised from 2,340 player reviews · spoilers hidden' },
       { t: 'text', v: 'Your friend Juno has a public journal for it, 6 entries.' },
     ],
     next: [{ label: "read juno's journal", go: 'juno', primary: true }, { label: 'see all reviews', go: 'allreviews' }],
@@ -138,12 +138,12 @@ export const STEPS = {
     user: "read juno's journal",
     action: { navigate: '/u/juno/devil-may-cry-5' },
     ai: [
-      { t: 'divider', v: "Opened Juno's journal" },
+      { t: 'divider', v: "opened juno's journal" },
       { t: 'text', v: 'Juno played it across 3 weekends and rated it 5 stars. Their entries track learning one character at a time, and entry 4 is where it clicked.' },
     ],
     next: [{ label: 'would i like it as much?', go: 'match' }, { label: 'take me back to the game', go: 'back' }],
   },
-  back: { user: 'take me back to the game', action: { navigate: '/game/devil-may-cry-5' }, ai: [{ t: 'divider', v: 'Opened Devil May Cry 5' }], next: [{ label: 'would i like it as much?', go: 'match' }] },
+  back: { user: 'take me back to the game', action: { navigate: '/game/devil-may-cry-5' }, ai: [{ t: 'divider', v: 'opened Devil May Cry 5' }], next: [{ label: 'would i like it as much?', go: 'match' }] },
   match: {
     user: 'would i like it as much?',
     ai: [{ t: 'text', v: 'Probably. You and Juno both rated Hollow Knight and Resident Evil 2 highly, and you finish games this length about as often. Want me to add it to your list?' }],

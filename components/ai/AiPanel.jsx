@@ -79,7 +79,7 @@ export default function AiPanel() {
   };
   const converse = async (text) => {
     const history = [...chat, { from: 'user', v: text }];
-    setChat(history); setNext([]); setBusy('Thinking…');
+    setChat(history); setNext([]); setBusy('thinking…');
     const seen = new Promise((r) => { tileSeen.current = r; });
     let res = null;
     try {
@@ -141,7 +141,7 @@ export default function AiPanel() {
             {chat.map((m, i) => <Message key={i} m={m} go={go} open={next.some((n) => n.go === 'open') ? () => run('open') : null} />)}
             {busy && (
               <div className={styles.thinking}><LoadingTile size={40} cycles={typeof busy === 'string' ? 2 : 1} onCycles={() => tileSeen.current?.()} />
-                <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'Thinking…'}</span>
+                <span className={`t-note-semi-bold-12 ${styles.muted}`}>{typeof busy === 'string' ? busy : 'thinking…'}</span>
               </div>
             )}
             {next.length > 0 && (
