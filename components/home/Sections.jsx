@@ -141,7 +141,7 @@ export function HiddenGems({ data }) {
                 <span className={styles.gemChips}>{g.genres.map((x) => <Chip key={x} genre={x} />)}</span>
               </div>
               <div className={styles.gemInfo}>
-                <div className={styles.stack10}>
+                <div className={styles.gemHead}>
                   <span className="t-title-semi-bold-28">{g.title}</span>
                   <span className="t-note-semi-bold-16">by {g.by} / {g.year}</span>
                 </div>
