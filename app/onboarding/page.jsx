@@ -168,7 +168,7 @@ function Connect({ connected, setConnected, onImport, onManual }) {
       <div className={styles.rows}>
         {rows.map(([p, meta]) => (
           <div key={p} className={styles.row}>
-            <span className={styles.mark}>{p === 'steam' ? <Icon name="steam" size={28} /> : <span className="t-note-semi-bold-16">{p.slice(0, 2)}</span>}</span>
+            <span className={styles.mark}><Icon name={p} size={28} /></span>
             <span className={styles.rowText}><span className="t-title-semi-bold-24">{p}</span><span className={`t-note-semi-bold-12 ${styles.muted}`}>{meta}</span></span>
             {p === 'nintendo'
               ? <Button variant="outline" onClick={onManual}>add manually</Button>
