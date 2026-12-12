@@ -37,7 +37,13 @@ export default function Home() {
       if (g && q.get('fly') && !covered) { // straight from the editor: the game slides onto the shelf
         onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', true);
       } else if (g && q.get('fly')) { // a long entry: the loading panel finishes first, then the game slides onto the shelf
-        let done = false; const land = () => { if (done) return; done = true; onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', true); };
+        // never start while any part of the panel is still on screen: wait for it to be gone, then a short beat
+        let done = false;
+        const land = () => {
+          if (done) return;
+          if (document.querySelector('[role="status"][aria-label="loading"]')) { setTimeout(land, 50); return; }
+          done = true; setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved', true), 150);
+        };
         window.addEventListener('backloggd:revealed', land, { once: true }); setTimeout(land, 1600);
       } else if (g) { // wait for the loading panel to slide away, then the game drops onto the shelf
         let done = false; const land = () => { if (done) return; done = true; setTimeout(() => onLogged(g, { status: q.get('status') || 'playing' }, 'entry saved'), 80); };
